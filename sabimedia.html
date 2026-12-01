@@ -329,6 +329,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .plan-cost small{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
 .plan-cost strong{font-family:var(--display);font-size:2.5rem;line-height:1.05;color:var(--accent);letter-spacing:-.04em}
 .plan-cost span{font-size:.85rem;color:var(--ink-soft)}
+.plan-adjust{justify-self:start;margin-top:.35rem;font-size:.85rem;font-weight:600;color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px}
+.plan.featured .plan-adjust{color:inherit}
 .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;flex:1;align-content:start}
 .plan li{display:flex;gap:.6rem;line-height:1.45}
 .plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:.1rem;border-radius:50%;background:#f2ede6;color:var(--ink);font-size:.72rem;font-weight:700}
@@ -780,7 +782,7 @@ main:focus{outline:none}
       <div class="faq">
         <details id="faq-1" open><summary>Får jag en egen design?</summary><p>Ja. Varje hemsida skräddarsys efter ditt företag – dina färger, din logga, dina bilder och dina texter.</p></details>
         <details id="faq-2"><summary>Hur lång tid tar det?</summary><p>Första utkastet får du inom 24 timmar från att vi fått ditt material. Hela hemsidan tar allt från några dagar upp till några veckor, beroende på <a href="/priser">vilket paket</a> och vilka funktioner du väljer. Tiden räknas från att vi fått ditt material (logga, bilder, produkter och priser).</p></details>
-        <details id="faq-3"><summary>Vilka kostnader kan komma senare?</summary><p>Inga som du inte känner till. Du säger ja till en summa före bygget, och den ändras bara om du själv beställer något mer. Domän och webbhotell köper du av en leverantör vid sidan av, så de räkningarna går inte via oss. <a href="/priser">Jämför paketen</a>.</p></details>
+        <details id="faq-3"><summary>Vilka kostnader kan komma senare?</summary><p>Inga som du inte känner till. Du säger ja till en summa före bygget, och den ändras bara om du själv beställer något mer. Domän och webbhotell köper du av en leverantör vid sidan av, så de räkningarna går inte via oss. <a href="/priser">Jämför paketen</a>. Har du redan domän eller logga kan du <a href="/priser#anpassa">kryssa ur det och se ditt pris</a>.</p></details>
         <details id="faq-16"><summary>Vad kostar en extra sida?</summary><p>200 kr exkl. moms per sida. Start har upp till 4 sidor och Business upp till 12. Behöver du fler lägger vi till dem för 200 kr styck, och du godkänner priset innan vi börjar. <a href="/priser">Jämför paketen</a>.</p></details>
         <details id="faq-17"><summary>Vad händer om jag inte gillar resultatet?</summary><p>I början av processen börjar vi med att gå igenom dina krav och önskemål tillsammans, så att första utkastet bygger på det du faktiskt behöver. När du har fått utkastet kommenterar du det du vill ändra på, och vi justerar innan vi tar fram den slutliga versionen. Inget publiceras förrän du är nöjd. Efter lansering ingår dessutom support, 1 månad med Start och 2 månader med Business och Pro, så om något inte känns rätt hjälper vi dig utan extra kostnad. Vill du ändra något efter det ingår 4 ändringar per år med våra <a href="/priser">uppdateringsavtal</a>.</p></details>
         <details id="faq-18"><summary>Ingår SEO i paketen?</summary><p>Ja, grundläggande SEO ingår i alla paket. Det handlar inte om att fylla sidan med sökord, utan om hur hemsidan är byggd. Vi designar den med fokus på UX och UI så att den både hittas på Google och får besökaren att stanna och faktiskt boka eller köpa. Vill du ha mer omfattande SEO kan du köpa till vår <a href="/seo-tjanst">SEO-tjänst</a>. <a href="/grundlaggande-seo">Se exakt vad som ingår</a>.</p></details>
@@ -977,7 +979,7 @@ if (!$("#plans").children.length) $("#plans").innerHTML = CONFIG.plans.map(p => 
   <article class="plan${p.featured ? " featured" : ""}" id="paket-${p.name.toLowerCase()}">
     ${p.featured ? `<span class="pill">${esc(p.featured)}</span>` : ""}
     <div class="plan-head">${p.kicker ? `<span class="plan-kicker">${esc(p.kicker)}</span>` : ""}<h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p></div>
-    <div class="plan-cost"><strong${!p.price ? ' class="quote"' : ""}>${esc(priceText(p))}</strong><span>${esc(p.terms)}</span></div>
+    <div class="plan-cost"><strong${!p.price ? ' class="quote"' : ""}>${esc(priceText(p))}</strong><span>${esc(p.terms)}</span><a class="plan-adjust" href="/priser#anpassa">Har du redan domän eller logga? Sänk priset →</a></div>
     <p class="plan-lead">${esc(p.lead)}</p>
     <ul>${p.items.map(x => `<li>${typeof x === "string" ? esc(x) : `<a href="${esc(x.href)}">${esc(x.text)}</a>`}</li>`).join("")}</ul>
     <p class="plan-fit">${esc(p.fit)}</p>

@@ -348,6 +348,8 @@ for name, p in PAGES.items():
     # Osynlig mellanrubrik så att rubriknivåerna följer varandra (h1, h2, h3)
     for before, text in (('<div class="features">', "Det här ingår"), ('<div class="plans" id="plans">', "Paketen")):
         body = body.replace(before, f'<h2 class="only-sr">{text}</h2>\n      {before}', 1)
+    if name == "priser":  # knapp högst upp till "Ta bort det du redan har"
+        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></div>\n', body, count=1, flags=re.S)
     if name == "priser":  # "Ta bort det du redan har" direkt under paketkorten
         body = one(body, '  <section class="section" id="vad-kostar" style="padding-top:0">',
                    BYGG + '  <section class="section" id="vad-kostar">')
