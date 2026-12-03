@@ -16,7 +16,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
 <link rel="icon" type="image/png" sizes="96x96" href="/bilder/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png">
 <link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
-<meta name="theme-color" content="#191919">
+<meta name="theme-color" content="#FCF9EC">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="Sabimedia">
@@ -41,7 +41,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
 </style>
 <style>
 /* Samma grund som sabimedia.html: varma neutrala toner, mörk plommon-grafit och rött från loggan som accent. */
-:root{--bg:#f7f4ef;--paper:#fff;--ink:#1b1620;--ink-soft:#57505c;--line:#e8e1d7;--accent:#d42c33;--accent-deep:#b8232a;--accent-soft:#fbe8e6;--gold:#f5a524;--plum:#241a2b;--radius:16px;--display:"Inter Tight","Inter Tight Reserv","Inter",system-ui,sans-serif;--body:"Inter","Inter Reserv",system-ui,sans-serif}
+:root{--bg:#FCF9EC;--paper:#fff;--ink:#1b1620;--ink-soft:#57505c;--line:#e5dfec;--accent:#00105B;--accent-deep:#000a3d;--accent-soft:#EFE7F6;--accent-2:#6061B6;--lavender:#C9B5E0;--gold:#f5a524;--plum:#00105B;--radius:16px;--display:"Inter Tight","Inter Tight Reserv","Inter",system-ui,sans-serif;--body:"Inter","Inter Reserv",system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -69,7 +69,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
   .nav-links li:last-child{margin-right:auto;display:flex;align-items:center;padding-left:1.6rem;border-left:1px solid rgba(255,255,255,.2)}
   .nav-links li:last-child a{font-size:1rem;padding:.75rem 1.5rem}
   .nav-links a:not(.btn):not(.cta){position:relative;padding:.3rem 0;transition:color .2s ease}
-  .nav-links a:not(.btn):not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .nav-links a:not(.btn):not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent-2);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
   .nav-links a:not(.btn):not(.cta):hover,.nav-links a:not(.btn):not(.cta):focus-visible{color:#fff}
   .nav-links a:not(.btn):not(.cta):hover::after,.nav-links a:not(.btn):not(.cta):focus-visible::after,.nav-links a:not(.btn):not(.cta)[aria-current]::after{transform:scaleX(1)}
 }
@@ -79,9 +79,9 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
   .nav-links.open{clip-path:inset(0 0 -40px 0);visibility:visible}
   .nav-links li a{display:block;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:1.1rem}
   .nav-links li:last-child a{border:0;margin-top:.8rem;text-align:center}
-  .nav-links li:last-child a.btn,.nav-links li:last-child a.cta,.nav-links li:last-child a.btn:hover,.nav-links li:last-child a.cta:hover{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;padding:1rem;border-radius:12px;box-shadow:0 0 0 3px rgba(212,44,51,.55);transform:none}
+  .nav-links li:last-child a.btn,.nav-links li:last-child a.cta,.nav-links li:last-child a.btn:hover,.nav-links li:last-child a.cta:hover{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;padding:1rem;border-radius:12px;box-shadow:0 0 0 3px rgba(96,97,182,.55);transform:none}
   .nav-links li:last-child a.btn::after,.nav-links li:last-child a.cta::after{content:"→";color:var(--accent);font-size:1.15rem}
-  .nav-links li:last-child a.btn:active,.nav-links li:last-child a.cta:active{background:#f2ede6}
+  .nav-links li:last-child a.btn:active,.nav-links li:last-child a.cta:active{background:#F1ECF7}
   .nav-links .cta{display:flex;padding:.9rem 1rem;font-size:1rem}
   .nav-links li:not(:last-child) a{position:relative;transition:padding-left .25s ease,color .2s ease}
   .nav-links li:not(:last-child) a::before{content:"";position:absolute;left:0;top:50%;width:16px;height:2px;background:var(--accent);transform:translateY(-50%) scaleX(0);transform-origin:left;transition:transform .25s ease}
@@ -92,8 +92,9 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
   .nav-cta:active{background:var(--accent-deep)}
 }
 .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent)}
-.hl{font-family:"Fraunces","Fraunces Reserv",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--accent)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent-2)}
+.hl{font:inherit;font-style:normal;letter-spacing:inherit;color:var(--accent-2)}
+.hl-it{font:inherit;font-style:italic;letter-spacing:inherit}
 .page{padding-top:56px;padding-bottom:80px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:.85rem 1.4rem;font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
 .btn-ink{background:var(--ink);color:#fff}
@@ -127,9 +128,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 /* ---------- Contact ---------- */
 .contact{background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
 .contact h1{font-size:clamp(2rem,4.4vw,3.2rem);margin:.8rem 0 1rem}
-.contact .eyebrow{color:#b9adbf}
-.contact .lead{color:#b9adbf}
-.contact-sub{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;letter-spacing:-.02em;color:#b9adbf;margin:-.4rem 0 1.2rem}
+.contact .eyebrow{color:#C9B5E0}
+.contact .lead{color:#C9B5E0}
+.contact-sub{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;letter-spacing:-.02em;color:#C9B5E0;margin:-.4rem 0 1.2rem}
 .contact-alt{display:grid;gap:.8rem;margin-top:2rem}
 .contact-alt a{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff;font-weight:500}
 .contact-alt a span{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}
@@ -137,11 +138,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:clamp(20px,3vw,32px)}
 .field{display:grid;gap:.35rem;align-content:start}
 .field label{font-weight:600;font-size:.9rem}
-.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:.8rem .95rem;font-size:1rem}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:.8rem .95rem;font-size:1rem}
 .field textarea{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-note{font-size:.85rem;color:var(--ink-soft)}
-.reply-note{display:flex;align-items:center;gap:.6rem;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--bg);border-radius:12px;padding:.7rem .9rem}
+.reply-note{display:flex;align-items:center;gap:.6rem;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:12px;padding:.7rem .9rem}
 .reply-note svg{width:20px;height:20px;flex:none;color:var(--ink)}
 .form-error{font-size:.9rem;font-weight:600;color:var(--accent-deep)}
 .field .req{color:var(--accent)}
@@ -151,7 +152,7 @@ form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radiu
 .svc-opts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
 .check{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.9rem;cursor:pointer;width:fit-content}
 .check input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-.field input[aria-invalid="true"]{border-color:var(--accent);background:#fff5f5}
+.field input[aria-invalid="true"]{border-color:var(--accent);background:#F6F1FA}
 .field-error{font-size:.82rem;font-weight:600;color:var(--accent-deep)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 form button[disabled]{opacity:.7;cursor:wait}
@@ -172,7 +173,7 @@ form button[disabled]{opacity:.7;cursor:wait}
 .cal-nav:disabled{opacity:.35;cursor:default}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
 .cal .dow{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:.2rem 0}
-.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--bg);font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s}
+.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--accent-soft);font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s}
 .cal button:hover:not(:disabled){background:var(--accent-soft)}
 .cal button:disabled{background:transparent;color:#736a75;text-decoration:line-through;text-decoration-color:rgba(113,106,117,.45);cursor:default;font-weight:400}
 .cal button.today{box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -183,7 +184,7 @@ form button[disabled]{opacity:.7;cursor:wait}
 .slots button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .hint{color:var(--ink-soft);font-size:.92rem}
 .meet-note{font-size:.9rem;color:var(--ink-soft)}
-.picked{display:flex;align-items:center;gap:.6rem;background:var(--bg);border-radius:12px;padding:.7rem .9rem;font-weight:600;font-size:.95rem}
+.picked{display:flex;align-items:center;gap:.6rem;background:var(--accent-soft);border-radius:12px;padding:.7rem .9rem;font-weight:600;font-size:.95rem}
 .picked svg{width:20px;height:20px;color:var(--ink);flex:none}
 .alt-time{color:var(--ink-soft);font-size:.88rem}
 .alt-time a{color:var(--accent-deep);font-weight:600}
@@ -191,13 +192,13 @@ form button[disabled]{opacity:.7;cursor:wait}
 @media (prefers-reduced-motion:reduce){.nav-links a,.nav-links a::before,.nav-links a::after{transition:none!important}}
 .foot-ig{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;vertical-align:bottom}
 .foot-ig svg{width:18px;height:18px;flex:none}
-.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#1b1620;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #d42c33}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#1b1620;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #00105B}
 .skip:focus{top:12px}
 main:focus{outline:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 /* Animationer: korten glider in när man scrollar fram till dem */
 .values article,.member{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
-.values article:hover,.member:hover{translate:0 -3px;box-shadow:0 18px 36px -24px rgba(15,15,20,.28);border-color:#d8d0c5}
+.values article:hover,.member:hover{translate:0 -3px;box-shadow:0 18px 36px -24px rgba(15,15,20,.28);border-color:#cfc5dc}
 .member-photo{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .member:hover .member-photo{transform:scale(1.05) rotate(-3deg)}
 .js-anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -211,7 +212,7 @@ html,body{overflow-x:clip}
 .page{padding-top:32px}
 .contact{margin-bottom:clamp(56px,8vw,96px)}
 .how{list-style:none;counter-reset:how;margin:2rem 0 0;padding:1.8rem 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:1.2rem}
-.how li{counter-increment:how;position:relative;padding-left:56px;min-height:40px;color:#b9adbf}
+.how li{counter-increment:how;position:relative;padding-left:56px;min-height:40px;color:#C9B5E0}
 .how li::before{content:counter(how);position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;display:grid;place-items:center}
 .how b{display:block;color:#fff;font-weight:600}
 @media (min-width:861px){.contact > div{position:sticky;top:108px;align-self:start}}
@@ -258,15 +259,174 @@ html,body{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){.has-sub .sub{transition:none}}
 </style>
+<style id="typsnitt-text">
+/* Libre Baskerville (SIL Open Font License, se typsnitt/libre-baskerville-OFL.txt). Test: bara startsidans huvudrubrik. Brödtext i Inter, rubriker i Inter Tight. */
+@font-face{font-family:"Libre Baskerville";src:url(typsnitt/libre-baskerville-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Baskerville";src:url(typsnitt/libre-baskerville-bold.woff2) format("woff2");font-weight:600 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Baskerville";src:url(typsnitt/libre-baskerville-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Baskerville Reserv";src:local("Georgia");size-adjust:110%;ascent-override:88%;descent-override:24.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Långa knappar får radbrytas i mobilen i stället för att göra sidan för bred */
+.btn{max-width:100%}
+@media (max-width:600px){.btn{white-space:normal;text-align:center}}
+/* Alla H1 och H2 i Libre Baskerville, fetstil */
+h1,h2{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif!important;font-weight:700!important;letter-spacing:-.02em!important}
+</style>
+<script id="topbar-js">
+/* Loggan ligger kvar högst upp och scrollar bort. När man har scrollat ner krymper menylisten
+   och glider till mitten av sidan (--nav-shift flyttar den från mitten av ytan mellan loggan och sökknappen). */
+document.addEventListener("DOMContentLoaded", () => {
+  const brand = document.querySelector(".nav .brand"), navIn = document.querySelector(".nav .nav-in");
+  if (!brand || !navIn) return;
+  const root = document.documentElement;
+  let queued = false;
+  const pill = navIn.querySelector(".nav-links");
+  // Sök, Kontakt och menyknappen samlas i en egen list (syns som list bara i mobilen)
+  const tools = document.createElement("div"), parts = [".sok-btn", ".nav-cta", ".menu-btn"].map(s => navIn.querySelector(s)).filter(Boolean);
+  tools.className = "nav-tools";
+  if (parts.length) { parts[0].before(tools); tools.append(...parts); }
+  let topW = 0;
+  const shift = () => {
+    const sok = navIn.querySelector(".sok-btn"), gap = parseFloat(getComputedStyle(navIn).columnGap) || 0;
+    if (innerWidth <= 900) {
+      // Mobil: listen med knapparna glider till mitten när man har scrollat
+      root.style.setProperty("--tools-shift", Math.round(navIn.clientWidth / 2 - (tools.offsetLeft + tools.offsetWidth / 2)) + "px");
+      return;
+    }
+    if (!sok || !pill) return;
+    if (!root.classList.contains("nav-liten") || !topW) topW = pill.offsetWidth;
+    const left = brand.offsetLeft + brand.offsetWidth + gap, right = sok.offsetLeft - gap;
+    const area = (left + right) / 2, mid = navIn.clientWidth / 2;
+    // Högst upp: i mitten av sidan, men aldrig in över loggan eller sökknappen
+    const s = Math.min(Math.max(mid - area, left + topW / 2 - area), right - topW / 2 - area);
+    root.style.setProperty("--nav-shift", Math.round(s) + "px");
+    // Scrollat: loggan är borta, så listen kan alltid stå i mitten
+    root.style.setProperty("--nav-shift-liten", Math.round(mid - area) + "px");
+  };
+  const place = () => {
+    queued = false;
+    const y = Math.max(0, Math.min(scrollY, 120));
+    brand.style.transform = y ? `translateY(${-y}px)` : "";
+    brand.style.visibility = y >= 120 ? "hidden" : "";
+    const small = y >= 120;
+    if (small !== root.classList.contains("nav-liten")) {
+      if (small) shift();
+      root.classList.toggle("nav-liten", small);
+      setTimeout(shift, 520); // sökknappen ändrar storlek under animationen
+    }
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(place); } }, { passive: true });
+  addEventListener("resize", shift, { passive: true });
+  addEventListener("load", shift);
+  shift();
+  place();
+});
+</script>
+<style id="topbar">
+/* Topbaren: loggan fritt till vänster, menyn i en rundad och genomskinligt vit list med Kontakt längst till höger */
+html{scroll-padding-top:92px}
+.nav{background:transparent;border-bottom:0;padding:10px 12px 0}
+.nav .nav-in{max-width:1240px;height:64px;position:relative}
+.nav .brand-sub{color:var(--ink)}
+.nav .nav-links a,.nav .nav-links a[aria-current]{color:var(--ink)}
+.nav .nav-links a:hover,.nav .nav-links a:focus-visible,.nav .nav-links a:not(.btn):not(.cta):hover,.nav .nav-links a:not(.btn):not(.cta):focus-visible{color:var(--accent-2)}
+.nav .nav-links a.btn,.nav .nav-links a.btn:hover,.nav .nav-links a.cta,.nav .nav-links a.cta:hover{color:#fff}
+.nav .sok-btn,.nav .menu-btn{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.1);color:var(--ink);box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+.nav .sok-btn:hover{border-color:var(--ink);color:var(--ink)}
+.nav .menu-btn span{background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+@media (min-width:901px){
+  .nav .nav-in{display:flex;align-items:center;gap:16px}
+  .nav .brand{margin-right:0}
+  /* Listen står i mitten av sidan i alla bredder (--nav-shift räknas ut i topbar-js) */
+  .nav .nav-links{margin:0 auto!important;transform:translateX(var(--nav-shift,0px))}
+  .nav-liten .nav .nav-links{transform:translateX(var(--nav-shift-liten,0px))}
+  .nav .nav-links{flex:none;margin:0;display:flex;align-items:center;gap:1.6rem;height:58px;padding:5px 5px 5px 28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+  .nav .nav-links li,.nav .nav-links li:first-child{order:0!important;margin:0}
+  .nav .nav-links li:last-child{order:1!important;margin:0 0 0 .3rem;padding-left:0;border-left:0}
+  .nav .nav-links li:last-child a{padding:.7rem 1.4rem;border-radius:999px}
+  .nav .sok-btn{margin:0;height:58px;min-width:58px;border-radius:999px;padding:0 1.1rem}
+  .nav .has-sub .sub{background:#fff;border-color:var(--line);box-shadow:0 24px 50px -24px rgba(27,22,32,.35)}
+  .nav .nav-links .has-sub .sub a{color:var(--ink)}
+  .nav .nav-links .has-sub .sub a:hover,.nav .nav-links .has-sub .sub a:focus-visible{background:var(--accent-soft);color:var(--accent-2)}
+  /* Animationen när man scrollar */
+  .nav .nav-links,.nav .sok-btn,.nav .nav-links li:last-child a{transition:max-width .5s cubic-bezier(.22,.8,.24,1),height .5s cubic-bezier(.22,.8,.24,1),padding .5s cubic-bezier(.22,.8,.24,1),gap .5s cubic-bezier(.22,.8,.24,1),transform .5s cubic-bezier(.22,.8,.24,1),font-size .5s ease,min-width .5s ease,box-shadow .5s ease}
+  .nav-liten .nav .nav-links{height:44px;box-shadow:0 14px 34px -18px rgba(27,22,32,.45)}
+  .nav-liten .nav .sok-btn{height:44px;min-width:44px}
+}
+/* Stor skärm: listen har samma längd (800 px) oavsett skärmbredd och står i mitten av sidan, med luft mellan länkarna och Kontakt längst till höger */
+@media (min-width:1101px){
+  .nav .nav-in{max-width:1400px;height:58px}
+  .nav .nav-links{flex:1 1 auto;min-width:0;max-width:800px;position:relative;justify-content:center;gap:2.6rem;height:52px;padding:4px 120px}
+  .nav .nav-links li:last-child{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0}
+  .nav .nav-links li:last-child a{padding:.6rem 1.4rem}
+  .nav .sok-btn{height:52px;min-width:52px}
+  /* Scrollat: kortare, lite lägre och i mitten av sidan */
+  .nav-liten .nav .nav-links{max-width:680px;height:42px;gap:1.7rem;padding:3px 104px;font-size:.95rem}
+  .nav-liten .nav .nav-links li:last-child a{padding:.45rem 1.15rem}
+  .nav-liten .nav .sok-btn{height:42px;min-width:42px}
+}
+@media (min-width:901px) and (max-width:1100px){
+  .nav .nav-links{gap:1.1rem;padding-left:20px}
+  .nav .sok-btn span{display:none}
+  .nav .sok-btn{padding:0;width:58px}
+  .nav-liten .nav .sok-btn{width:44px}
+}
+@media (prefers-reduced-motion:reduce){.nav .nav-links,.nav .sok-btn,.nav .nav-links li:last-child a{transition:none}}
+@media (max-width:900px){
+  html{scroll-padding-top:84px}
+  .nav{padding:8px 10px 0}
+  .nav .nav-in{height:60px;padding:0 2px}
+  .nav .sok-btn,.nav .menu-btn{border-radius:999px}
+  .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+  .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(27,22,32,.45)}
+  .nav .nav-links li a{border-bottom-color:rgba(27,22,32,.1)}
+  .nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{color:var(--accent-2)}
+  .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:var(--accent);color:#fff;box-shadow:none}
+  .nav .nav-links li:last-child a.btn::after,.nav .nav-links li:last-child a.cta::after{color:#fff}
+  .nav .nav-links li:last-child a.btn:active,.nav .nav-links li:last-child a.cta:active{background:var(--accent-deep)}
+}
+/* Mobil: sök, Kontakt och menyknappen i en rundad list som glider till mitten när man scrollar */
+.nav-tools{display:contents}
+@media (max-width:900px){
+  .nav .nav-tools{display:flex;align-items:center;gap:4px;margin-left:auto;padding:5px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4);transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+  .nav .nav-tools .sok-btn,.nav .nav-tools .menu-btn{margin:0;width:42px;min-width:42px;height:42px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav .nav-tools .nav-cta{margin:0;height:42px;box-shadow:none}
+  .nav-liten .nav .nav-tools{transform:translateX(var(--tools-shift,0px))}
+  /* Ordning: Kontakt, Sök och Meny, med text bredvid ikonerna */
+  .nav .nav-tools .nav-cta{order:-1;padding:0 1rem;font-size:.9rem}
+  .nav .nav-tools .sok-btn,.nav .nav-tools .menu-btn{width:auto;min-width:0;padding:0 .7rem;gap:.4rem;font-size:.9rem;font-weight:600;color:var(--ink)}
+  .nav .nav-tools .sok-btn span{display:inline}
+  .nav .nav-tools .menu-btn{display:inline-flex;align-items:center;padding-left:.85rem}
+  .nav .nav-tools .menu-btn::after{content:"Meny";font:600 .9rem/1 var(--body);color:var(--ink);margin-left:.35rem}
+  .nav .nav-tools .sok-btn:hover,.nav .nav-tools .menu-btn:hover{color:var(--accent-2)}
+}
+@media (max-width:410px){
+  .nav .nav-tools{gap:2px;padding:4px}
+  .nav .nav-tools .nav-cta{padding:0 .75rem}
+  .nav .nav-tools .sok-btn,.nav .nav-tools .menu-btn{padding:0 .5rem}
+  .nav .nav-tools .menu-btn{padding-left:.65rem}
+}
+@media (max-width:350px){
+  .nav .nav-tools .sok-btn span{display:none}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.nav .nav-tools{transition:none}}
+/* Kontakt-knappen i topbaren i mörkblått */
+.nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-cta{background:#00105B;color:#fff}
+.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover,.nav .nav-cta:hover{background:#000a3d;color:#fff}
+@media (max-width:900px){
+  .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:#00105B}
+  .nav .nav-links li:last-child a.btn:active,.nav .nav-links li:last-child a.cta:active,.nav .nav-cta:active{background:#000a3d}
+}
+@media (prefers-reduced-transparency:reduce){.nav .nav-links,.nav .sok-btn,.nav .menu-btn{background:#fff}}
+</style>
 </head>
 <body>
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo.png" srcset="bilder/sabi-logo-220.webp 220w, bilder/sabi-logo-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
+    <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/">Hem</a></li>
-      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><a href="/tjanster"><b>Webbdesign</b><small>Hemsidor till fast pris</small></a><a href="/seo-tjanst"><b>SEO</b><small>Synas på fler sökningar</small></a><a href="/hjalp-med-befintlig-hemsida"><b>Befintlig hemsida</b><small>Hjälp från 300 kr/timme</small></a></div></li>
+      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><a href="/tjanster"><b>Webbdesign</b><small>Hemsidor till fast pris</small></a><a href="/seo-tjanst"><b>SEO</b><small>Synas på fler sökningar</small></a><a href="/hjalp-med-befintlig-hemsida"><b>Befintlig hemsida</b><small>Från 300 kr/tim exkl. moms</small></a></div></li>
       <li><a href="/branscher">Branscher</a></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss">Om oss</a></li>
@@ -330,7 +490,7 @@ html,body{overflow-x:clip}
 
       <section class="care" id="omtanke">
         <span class="eyebrow">Så tar vi hand om dig</span>
-        <h2 class="sec-h">Trygg hela vägen, <em class="hl">även efteråt.</em></h2>
+        <h2 class="sec-h">Trygg hela vägen, även efteråt.</h2>
         <div class="values">
           <article><h3>Vi lyssnar först</h3><p>Vi börjar med dina behov, din målgrupp och vad du vill att hemsidan ska göra. Sedan föreslår vi en lösning.</p></article>
           <article><h3>Inga prisöverraskningar</h3><p>Du ser summan i förväg och bestämmer själv om du vill gå vidare. Vi tar ingen månadsavgift.</p></article>
@@ -343,7 +503,7 @@ html,body{overflow-x:clip}
 
       <section class="team-wrap" id="team">
         <span class="eyebrow">Team</span>
-        <h2 class="sec-h">Personerna bakom <em class="hl">Sabi.</em></h2>
+        <h2 class="sec-h">Personerna bakom Sabi.</h2>
         <p class="lead">Du pratar direkt med oss som bygger din sida, från första samtalet till lanseringen och efteråt.</p>
         <div class="team">
           <article class="member">

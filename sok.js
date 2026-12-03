@@ -156,7 +156,7 @@
 .sok-list em{grid-row:1;grid-column:2;font-style:normal;font-size:.75rem;font-weight:600;color:var(--accent-deep);background:var(--bg);border-radius:999px;padding:.15rem .6rem;align-self:start;white-space:nowrap}
 .sok-list [aria-selected="true"] a,.sok-list a:hover{background:var(--bg)}
 .sok-list [aria-selected="true"] a{box-shadow:inset 3px 0 0 var(--accent)}
-.sok-list mark{background:rgba(212,44,51,.14);color:inherit;border-radius:3px;padding:0 1px}
+.sok-list mark{background:rgba(96,97,182,.14);color:inherit;border-radius:3px;padding:0 1px}
 .sok-empty{padding:22px 12px;color:var(--ink-soft)}
 .sok-empty a{color:var(--accent-deep);font-weight:600}
 @media (max-width:600px){.sok-panel{margin-top:12px}.sok-body{max-height:calc(100dvh - 120px)}}
