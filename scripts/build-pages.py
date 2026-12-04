@@ -313,7 +313,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 def only(text, keep):
     for tag in ("bara-hem", "bara-priser", "bara-tjanster"):
         text, n = re.subn(r"[ \t]*<!-- %s\b.*?-->\n(.*?)[ \t]*<!-- /%s -->\n" % (tag, tag), (lambda m: m[1]) if tag == keep else "", text, flags=re.S)
-        if n > 1: raise SystemExit("build-pages: dubbla märken " + tag)
+        if f"<!-- {tag}" in text or f"<!-- /{tag}" in text: raise SystemExit("build-pages: märket saknar sin motsvarighet: " + tag)
     return text
 
 main0, main1 = src.index('<main id="top"'), src.index("</main>")
