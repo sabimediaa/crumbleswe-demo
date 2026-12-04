@@ -16,7 +16,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
 <link rel="icon" type="image/png" sizes="96x96" href="/bilder/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png">
 <link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
-<meta name="theme-color" content="#FCF9EC">
+<meta name="theme-color" content="#f4f8f9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="Sabimedia">
@@ -41,7 +41,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
 </style>
 <style>
 /* Samma grund som sabimedia.html: varma neutrala toner, mörk plommon-grafit och rött från loggan som accent. */
-:root{--bg:#FCF9EC;--paper:#fff;--ink:#1b1620;--ink-soft:#57505c;--line:#e5dfec;--accent:#00105B;--accent-deep:#000a3d;--accent-soft:#EFE7F6;--accent-2:#6061B6;--lavender:#C9B5E0;--plum:#00105B;--display:"Inter Tight","Inter Tight Reserv","Inter",system-ui,sans-serif;--body:"Inter","Inter Reserv",system-ui,sans-serif}
+:root{--bg:#F4F8F9;--paper:#fff;--ink:#0b1a23;--ink-soft:#4b5f68;--line:#dce7eb;--accent:#00105B;--accent-deep:#000a3d;--accent-soft:#E4F0F2;--accent-2:#2b7484;--lavender:#8CCFD3;--plum:#0e2230;--display:"Inter Tight","Inter Tight Reserv","Inter",system-ui,sans-serif;--body:"Inter","Inter Reserv",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -78,9 +78,9 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
   .nav-links.open{clip-path:inset(0 0 -40px 0);visibility:visible}
   .nav-links li a{display:block;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:1.1rem}
   .nav-links li:last-child a{border:0;margin-top:.8rem;text-align:center}
-  .nav-links li:last-child a.btn,.nav-links li:last-child a.cta,.nav-links li:last-child a.btn:hover,.nav-links li:last-child a.cta:hover{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;padding:1rem;border-radius:12px;box-shadow:0 0 0 3px rgba(96,97,182,.55);transform:none}
+  .nav-links li:last-child a.btn,.nav-links li:last-child a.cta,.nav-links li:last-child a.btn:hover,.nav-links li:last-child a.cta:hover{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;padding:1rem;border-radius:12px;box-shadow:0 0 0 3px rgba(43,116,132,.55);transform:none}
   .nav-links li:last-child a.btn::after,.nav-links li:last-child a.cta::after{content:"→";color:var(--accent);font-size:1.15rem}
-  .nav-links li:last-child a.btn:active,.nav-links li:last-child a.cta:active{background:#F1ECF7}
+  .nav-links li:last-child a.btn:active,.nav-links li:last-child a.cta:active{background:#e6f1f3}
   .nav-links .cta{display:flex;padding:.9rem 1rem;font-size:1rem}
   .nav-links li:not(:last-child) a{position:relative;transition:padding-left .25s ease,color .2s ease}
   .nav-links li:not(:last-child) a::before{content:"";position:absolute;left:0;top:50%;width:16px;height:2px;background:var(--accent);transform:translateY(-50%) scaleX(0);transform-origin:left;transition:transform .25s ease}
@@ -99,7 +99,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
 .layout{display:grid;grid-template-columns:250px 1fr;gap:48px;align-items:start;padding-bottom:80px}
 .toc{position:sticky;top:96px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .toc b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.6rem}
-.toc ol{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.93rem}
+.toc ol{margin:0;padding-left:1.6rem;list-style:decimal-leading-zero;display:grid;gap:.35rem;font-size:.93rem}
 .toc a{color:var(--ink);text-decoration:none}
 .toc a:hover{color:var(--accent-deep)}
 article{display:grid;gap:18px}
@@ -127,11 +127,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area
   td:first-child{font-weight:700}
 }
 /* Tillgänglighet: platshållartext med tillräcklig kontrast */
-::placeholder{color:#736a75;opacity:1}
+::placeholder{color:#66767d;opacity:1}
 @media (prefers-reduced-motion:reduce){.nav-links a,.nav-links a::before,.nav-links a::after{transition:none!important}}
 .foot-ig{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;vertical-align:bottom}
 .foot-ig svg{width:18px;height:18px;flex:none}
-.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#1b1620;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #00105B}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#0b1a23;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #00105B}
 .skip:focus{top:12px}
 main:focus{outline:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -172,13 +172,47 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .has-sub .sub small{display:none}
 }
 @media (prefers-reduced-motion:reduce){.has-sub .sub{transition:none}}
+/* Tjänster-menyn: lika bred som listen, numrerade tjänster med kort text och Webbdesigns paket till höger */
+.has-sub .sub a{display:flex;align-items:baseline;gap:.75rem}
+.has-sub .sub a>span:last-child{display:grid;gap:1px}
+.has-sub .sub .nr{flex:none;font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.04em;color:var(--accent-2);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.has-sub .sub-paket,.has-sub .sub-seo,.has-sub .sub-video{display:none}}
+@media (min-width:901px){
+  .nav .nav-links{position:relative}
+  .nav .nav-links .has-sub{position:static}
+  .nav .has-sub .sub{left:0;right:0;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;padding:8px;border-radius:22px;transform:translateY(6px);font-size:1rem}
+  .nav .has-sub:hover .sub,.nav .has-sub:focus-within .sub{transform:none}
+  .nav .has-sub .sub-list,.nav .has-sub .sub-paket{display:grid;gap:2px;align-content:start}
+  .nav .has-sub .sub-paket{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px}
+  .nav .has-sub .sub-rubrik{margin:0;padding:.55rem .8rem .35rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .nav .nav-links .has-sub .sub a{white-space:normal;padding:.7rem .8rem}
+  .nav .nav-links .has-sub .sub-paket a:hover,.nav .nav-links .has-sub .sub-paket a:focus-visible{background:#fff}
+  .nav .nav-links .has-sub .sub .sub-alla{display:block;margin-top:2px;font-weight:600;font-size:.88rem;color:var(--accent-2)}
+  /* Höger del: en liten kopia av startsidans video tills man pekar på Webbdesign, då visas paketen */
+  .nav .has-sub .sub-list{grid-column:1;grid-row:1}
+  .nav .has-sub .sub-paket,.nav .has-sub .sub-video{grid-column:2;grid-row:1;transition:opacity .25s ease,visibility .25s}
+  .nav .has-sub .sub-paket{opacity:0;visibility:hidden}
+  .nav .nav-links .has-sub .sub .sub-video{position:relative;display:block;padding:0;border-radius:16px;overflow:hidden;background:#04141a;min-height:100%;color:#fff}
+  .nav .has-sub .sub-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.25)}
+  .nav .has-sub .sub-video::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,8,30,.05) 30%,rgba(0,8,30,.7))}
+  .nav .has-sub .sub-video-txt{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:.35rem}
+  .nav .has-sub .sub-video-txt b{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#fff}
+  .nav .has-sub .sub-video-txt small{font-size:.82rem;font-weight:600;color:#d3e4e8}
+  .nav .has-sub .sub:has(.sub-list a[href="/tjanster"]:is(:hover,:focus-visible)) .sub-paket,.nav .has-sub .sub-paket:is(:hover,:focus-within){opacity:1;visibility:visible}
+  .nav .has-sub .sub:has(.sub-list a[href="/tjanster"]:is(:hover,:focus-visible)) .sub-video,.nav .has-sub .sub:has(.sub-paket:is(:hover,:focus-within)) .sub-video{opacity:0;visibility:hidden}
+  /* SEO: två vägar, för kunder och för dig som inte är kund */
+  .nav .has-sub .sub-seo{grid-column:2;grid-row:1;display:grid;gap:2px;align-content:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+  .nav .nav-links .has-sub .sub-seo a:hover,.nav .nav-links .has-sub .sub-seo a:focus-visible{background:#fff}
+  .nav .has-sub .sub:has(.sub-list a[href="/seo-tjanst"]:is(:hover,:focus-visible)) .sub-seo,.nav .has-sub .sub-seo:is(:hover,:focus-within){opacity:1;visibility:visible}
+  .nav .has-sub .sub:has(.sub-list a[href="/seo-tjanst"]:is(:hover,:focus-visible)) .sub-video,.nav .has-sub .sub:has(.sub-seo:is(:hover,:focus-within)) .sub-video{opacity:0;visibility:hidden}
+}
 </style>
 <style>
 /* Boka tid-knapp som följer med nere till höger */
-.fab-book{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.5rem;background:#00105B;color:#fff;font:700 .98rem/1 "Inter","Inter Reserv",system-ui,sans-serif;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px -10px rgba(96,97,182,.55),0 4px 12px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s}
+.fab-book{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.5rem;background:#00105B;color:#fff;font:700 .98rem/1 "Inter","Inter Reserv",system-ui,sans-serif;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px -10px rgba(43,116,132,.55),0 4px 12px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s}
 .fab-book.show{opacity:1;visibility:visible;transform:none}
 .fab-book:hover{background:#000a3d;color:#fff}
-.fab-book:focus-visible{outline:3px solid #1b1620;outline-offset:3px}
+.fab-book:focus-visible{outline:3px solid #0b1a23;outline-offset:3px}
 .fab-book svg{width:18px;height:18px;flex:none}
 @media (max-width:600px){.fab-book{padding:.8rem 1rem;font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){.fab-book{transition:none}}
@@ -255,7 +289,7 @@ html{scroll-padding-top:92px}
 .nav .nav-links a,.nav .nav-links a[aria-current]{color:var(--ink)}
 .nav .nav-links a:hover,.nav .nav-links a:focus-visible,.nav .nav-links a:not(.btn):not(.cta):hover,.nav .nav-links a:not(.btn):not(.cta):focus-visible{color:var(--accent-2)}
 .nav .nav-links a.btn,.nav .nav-links a.btn:hover,.nav .nav-links a.cta,.nav .nav-links a.cta:hover{color:#fff}
-.nav .sok-btn,.nav .menu-btn{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.1);color:var(--ink);box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+.nav .sok-btn,.nav .menu-btn{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.1);color:var(--ink);box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
 .nav .sok-btn:hover{border-color:var(--ink);color:var(--ink)}
 .nav .menu-btn span{background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
 @media (min-width:901px){
@@ -264,28 +298,29 @@ html{scroll-padding-top:92px}
   /* Listen står i mitten av sidan i alla bredder (--nav-shift räknas ut i topbar-js) */
   .nav .nav-links{margin:0 auto!important;transform:translateX(var(--nav-shift,0px))}
   .nav-liten .nav .nav-links{transform:translateX(var(--nav-shift-liten,0px))}
-  .nav .nav-links{flex:none;margin:0;display:flex;align-items:center;gap:1.6rem;height:58px;padding:5px 5px 5px 28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+  .nav .nav-links{flex:none;margin:0;display:flex;align-items:center;gap:1.6rem;height:58px;padding:5px 5px 5px 28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
   .nav .nav-links li,.nav .nav-links li:first-child{order:0!important;margin:0}
   .nav .nav-links li:last-child{order:1!important;margin:0 0 0 .3rem;padding-left:0;border-left:0}
   .nav .nav-links li:last-child a{padding:.7rem 1.4rem;border-radius:999px}
   .nav .sok-btn{margin:0;height:58px;min-width:58px;border-radius:999px;padding:0 1.1rem}
-  .nav .has-sub .sub{background:#fff;border-color:var(--line);box-shadow:0 24px 50px -24px rgba(27,22,32,.35)}
+  .nav .has-sub .sub{background:#fff;border-color:var(--line);box-shadow:0 24px 50px -24px rgba(11,26,35,.35)}
   .nav .nav-links .has-sub .sub a{color:var(--ink)}
   .nav .nav-links .has-sub .sub a:hover,.nav .nav-links .has-sub .sub a:focus-visible{background:var(--accent-soft);color:var(--accent-2)}
   /* Animationen när man scrollar */
   .nav .nav-links,.nav .sok-btn,.nav .nav-links li:last-child a{transition:max-width .5s cubic-bezier(.22,.8,.24,1),height .5s cubic-bezier(.22,.8,.24,1),padding .5s cubic-bezier(.22,.8,.24,1),gap .5s cubic-bezier(.22,.8,.24,1),transform .5s cubic-bezier(.22,.8,.24,1),font-size .5s ease,min-width .5s ease,box-shadow .5s ease}
-  .nav-liten .nav .nav-links{height:44px;box-shadow:0 14px 34px -18px rgba(27,22,32,.45)}
+  .nav-liten .nav .nav-links{height:44px;box-shadow:0 14px 34px -18px rgba(11,26,35,.45)}
   .nav-liten .nav .sok-btn{height:44px;min-width:44px}
 }
 /* Stor skärm: listen har samma längd (800 px) oavsett skärmbredd och står i mitten av sidan, med luft mellan länkarna och Kontakt längst till höger */
 @media (min-width:1101px){
   .nav .nav-in{max-width:1400px;height:58px}
-  .nav .nav-links{flex:1 1 auto;min-width:0;max-width:800px;position:relative;justify-content:center;gap:2.6rem;height:52px;padding:4px 120px}
-  .nav .nav-links li:last-child{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0}
+  /* Länkarna fördelas jämnt från vänsterkanten fram till Kontakt */
+  .nav .nav-links{flex:1 1 auto;min-width:0;max-width:800px;position:relative;justify-content:space-between;gap:1.5rem;height:52px;padding:4px 4px 4px 34px}
+  .nav .nav-links li:last-child{margin:0}
   .nav .nav-links li:last-child a{padding:.6rem 1.4rem}
   .nav .sok-btn{height:52px;min-width:52px}
   /* Scrollat: kortare, lite lägre och i mitten av sidan */
-  .nav-liten .nav .nav-links{max-width:680px;height:42px;gap:1.7rem;padding:3px 104px;font-size:.95rem}
+  .nav-liten .nav .nav-links{max-width:680px;height:42px;gap:1.2rem;padding:3px 3px 3px 28px;font-size:.95rem}
   .nav-liten .nav .nav-links li:last-child a{padding:.45rem 1.15rem}
   .nav-liten .nav .sok-btn{height:42px;min-width:42px}
 }
@@ -301,9 +336,9 @@ html{scroll-padding-top:92px}
   .nav{padding:8px 10px 0}
   .nav .nav-in{height:60px;padding:0 2px}
   .nav .sok-btn,.nav .menu-btn{border-radius:999px}
-  .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
-  .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(27,22,32,.45)}
-  .nav .nav-links li a{border-bottom-color:rgba(27,22,32,.1)}
+  .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
+  .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(11,26,35,.45)}
+  .nav .nav-links li a{border-bottom-color:rgba(11,26,35,.1)}
   .nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{color:var(--accent-2)}
   .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:var(--accent);color:#fff;box-shadow:none}
   .nav .nav-links li:last-child a.btn::after,.nav .nav-links li:last-child a.cta::after{color:#fff}
@@ -312,7 +347,7 @@ html{scroll-padding-top:92px}
 /* Mobil: sök, Kontakt och menyknappen i en rundad list som glider till mitten när man scrollar */
 .nav-tools{display:contents}
 @media (max-width:900px){
-  .nav .nav-tools{display:flex;align-items:center;gap:4px;margin-left:auto;padding:5px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4);transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+  .nav .nav-tools{display:flex;align-items:center;gap:4px;margin-left:auto;padding:5px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4);transition:transform .5s cubic-bezier(.22,.8,.24,1)}
   .nav .nav-tools .sok-btn,.nav .nav-tools .menu-btn{margin:0;width:42px;min-width:42px;height:42px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nav .nav-tools .nav-cta{margin:0;height:42px;box-shadow:none}
   .nav-liten .nav .nav-tools{transform:translateX(var(--tools-shift,0px))}
@@ -343,6 +378,23 @@ html{scroll-padding-top:92px}
 }
 @media (prefers-reduced-transparency:reduce){.nav .nav-links,.nav .sok-btn,.nav .menu-btn{background:#fff}}
 </style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("main a:not([class]), footer a:not([class])").forEach(a => {
+    if (a.closest(".jump, .toc, .crumbs, nav")) return;
+    const own = a.textContent.trim();
+    if (!own || own.includes("@")) return;                       // e-postadresser markeras inte
+    const around = a.parentElement.textContent.replace(own, "").replace(/[\s·|–—,.:;!?()]+/g, "");
+    if (around.length >= 3) a.classList.add("hl-inline");      // bara länkar med annan text runt sig
+  });
+});
+</script>
+<style id="hl-lankar">
+/* Länkar som ligger mitt i en skriven mening färgas från vänster till höger, som med en överstrykningspenna, när man håller musen över dem.
+   Fristående länkar (t.ex. "Se vad som ingår →") och e-postadresser får ingen markering. Klassen hl-inline sätts av skriptet nedan. */
+a.hl-inline,.hl-link{text-decoration-color:var(--accent-2);text-underline-offset:3px;background-image:linear-gradient(90deg,#bfe6e8,#bfe6e8);background-repeat:no-repeat;background-position:0 88%;background-size:0% 78%;border-radius:2px;transition:background-size .45s cubic-bezier(.3,.7,.3,1),text-decoration-color .3s ease,color .2s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent;color:var(--ink)}
+</style>
 </head>
 <body>
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
@@ -351,7 +403,7 @@ html{scroll-padding-top:92px}
     <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/">Hem</a></li>
-      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><a href="/tjanster"><b>Webbdesign</b><small>Hemsidor till fast pris</small></a><a href="/seo-tjanst"><b>SEO</b><small>Synas på fler sökningar</small></a><a href="/hjalp-med-befintlig-hemsida"><b>Befintlig hemsida</b><small>Från 300 kr/tim exkl. moms</small></a></div></li>
+      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
       <li><a href="/branscher">Branscher</a></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss">Om oss</a></li>
@@ -508,6 +560,18 @@ menuBtn.addEventListener("click", () => {
   if (/^\/seo-tjanst/.test(location.pathname)) b.href = "/boka?tjanst=seo";
   const t = () => b.classList.toggle("show", scrollY > 320);
   addEventListener("scroll", t, { passive: true }); t();
+})();
+</script>
+<script>
+/* Tjänster-menyn: den lilla videon laddas och spelas bara när menyn är öppen */
+(() => {
+  const li = document.querySelector(".nav .has-sub"), v = li && li.querySelector(".sub-video video");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const play = () => { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.playbackRate = .6; v.play().catch(() => {}); };
+  const stop = () => setTimeout(() => { if (!li.matches(":hover,:focus-within")) v.pause(); }, 300);
+  li.addEventListener("mouseenter", play); li.addEventListener("focusin", play);
+  li.addEventListener("mouseleave", stop); li.addEventListener("focusout", stop);
+  v.addEventListener("loadeddata", () => { v.playbackRate = .6; });
 })();
 </script>
 </body>

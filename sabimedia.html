@@ -22,7 +22,7 @@ else if (location.pathname === "/") {
 <link rel="icon" type="image/png" sizes="96x96" href="/bilder/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png">
 <link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
-<meta name="theme-color" content="#FCF9EC">
+<meta name="theme-color" content="#f4f8f9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="Sabimedia">
@@ -47,17 +47,17 @@ else if (location.pathname === "/") {
 @font-face{font-family:"Fraunces Reserv";src:local("Georgia Italic"),local("Georgia-Italic");font-style:italic;size-adjust:90.7%;ascent-override:108%;descent-override:28.7%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
 <style>
-/* Sabimedia: varma neutrala toner, mörk plommon-grafit som bas och rött från loggan som accent. */
+/* Sabimedia: färgerna från startsidans video (petrol, dimmig ljus bakgrund, turkos) och Sabimedias blå (#00105B) på knappar och logga. */
 :root{
-  --bg:#FCF9EC;
+  --bg:#F4F8F9;
   --paper:#ffffff;
-  --ink:#1b1620;
-  --ink-soft:#57505c;
-  --line:#e5dfec;
+  --ink:#0b1a23;
+  --ink-soft:#4b5f68;
+  --line:#dce7eb;
   --accent:#00105B;
   --accent-deep:#000a3d;
-  --accent-soft:#EFE7F6;--accent-2:#6061B6;--lavender:#C9B5E0;
-  --plum:#00105B;
+  --accent-soft:#E4F0F2;--accent-2:#2b7484;--lavender:#8CCFD3;
+  --plum:#0e2230;
   --gold:#f5a524;
   --display:"Inter Tight","Inter Tight Reserv","Inter", system-ui, sans-serif;
   --body:"Inter","Inter Reserv", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -90,7 +90,7 @@ p{margin:0}
 .btn-accent{background:var(--accent);color:#fff;box-shadow:0 12px 28px -12px rgba(15,15,20,.18)}
 .btn-accent:hover{background:var(--accent-deep)}
 .btn-ink{background:var(--ink);color:#fff}
-.btn-line{background:var(--paper);box-shadow:inset 0 0 0 1px #cfc5dc}
+.btn-line{background:var(--paper);box-shadow:inset 0 0 0 1px #c2d4da}
 .btn-line:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .btn-sm{padding:.6rem 1rem;font-size:.9rem}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -134,9 +134,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .nav-links.open{clip-path:inset(0 0 -40px 0);visibility:visible}
   .nav-links li a{display:block;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:1.1rem}
   .nav-links li:last-child a{border:0;margin-top:.8rem;text-align:center}
-  .nav-links li:last-child a.btn,.nav-links li:last-child a.cta,.nav-links li:last-child a.btn:hover,.nav-links li:last-child a.cta:hover{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;padding:1rem;border-radius:12px;box-shadow:0 0 0 3px rgba(96,97,182,.55);transform:none}
+  .nav-links li:last-child a.btn,.nav-links li:last-child a.cta,.nav-links li:last-child a.btn:hover,.nav-links li:last-child a.cta:hover{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;color:var(--ink);font-weight:700;font-size:1.05rem;padding:1rem;border-radius:12px;box-shadow:0 0 0 3px rgba(43,116,132,.55);transform:none}
   .nav-links li:last-child a.btn::after,.nav-links li:last-child a.cta::after{content:"→";color:var(--accent);font-size:1.15rem}
-  .nav-links li:last-child a.btn:active,.nav-links li:last-child a.cta:active{background:#F1ECF7}
+  .nav-links li:last-child a.btn:active,.nav-links li:last-child a.cta:active{background:#e6f1f3}
   .nav-links li:not(:last-child) a{position:relative;transition:padding-left .25s ease,color .2s ease}
   .nav-links li:not(:last-child) a::before{content:"";position:absolute;left:0;top:50%;width:16px;height:2px;background:var(--accent);transform:translateY(-50%) scaleX(0);transform-origin:left;transition:transform .25s ease}
   .nav-links li:not(:last-child) a:hover,.nav-links li:not(:last-child) a:focus-visible{padding-left:28px;color:#fff}
@@ -147,9 +147,105 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 /* ---------- Hero ---------- */
-.hero{padding:clamp(40px,7vw,90px) 0 clamp(56px,8vw,100px);position:relative}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);margin:1rem 0 1.3rem}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(56px,8vw,100px);position:relative;isolation:isolate;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,760px);gap:clamp(32px,5vw,64px);align-items:center;width:100%}
+/* Video bakom texten som fyller hela skärmen, med en mörk toning så att den ljusa texten går att läsa */
+.hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
+.case-section .stage-wrap{max-width:740px;margin:0 auto}
+/* Kundcaset: datorn står på ett bord och man kan scrolla på skärmen */
+.stage.desk{aspect-ratio:auto;min-height:0;padding:clamp(28px,4vw,40px) 0 clamp(40px,9vw,112px)}
+.laptop{position:relative;z-index:2;width:72%;margin:0 auto}
+.laptop-screen{position:relative;background:#16141a;border-radius:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) 4px 4px;padding:clamp(8px,1.6vw,16px) clamp(8px,1.6vw,16px) clamp(10px,2vw,20px);box-shadow:0 0 0 1px #2c2930 inset,0 30px 60px -34px rgba(15,15,20,.6)}
+.laptop-screen::before{content:"";position:absolute;top:clamp(3px,.6vw,6px);left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#3a3740}
+.laptop-view{display:block;aspect-ratio:16/10;overflow-y:auto;overflow-x:hidden;background:#e5d8ca;border-radius:3px;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.35) transparent;cursor:ns-resize}
+.laptop-view:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.laptop-view img{display:block;width:100%;height:auto}
+.laptop-deck{position:relative;width:116%;margin-left:-8%;filter:drop-shadow(0 16px 16px rgba(2,10,16,.55))}
+.deck{position:relative;display:block;height:clamp(22px,4.4vw,48px);background:linear-gradient(180deg,#cfcbd3 0%,#e2e9ec 40%,#d3cfd8 88%,#9e99a4 100%);clip-path:polygon(6.9% 0,93.1% 0,100% 88%,98.6% 100%,1.4% 100%,0 88%)}
+/* Tangentbordet: en mörk yta med ljusa springor mellan tangenterna, lite i perspektiv */
+.deck .keys{position:absolute;top:9%;left:15%;right:15%;height:52%;background-color:#2b2830;background-image:repeating-linear-gradient(90deg,transparent 0 6.2%,#d3dde1 6.2% 6.67%),repeating-linear-gradient(180deg,transparent 0 21%,#d3dde1 21% 25%);clip-path:polygon(1.5% 0,98.5% 0,100% 100%,0 100%);opacity:.85}
+.deck .trackpad{position:absolute;left:50%;bottom:14%;width:20%;height:20%;transform:translateX(-50%);border-radius:3px;background:#c4c0c9;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.desk-table{position:absolute;z-index:1;left:0;right:0;bottom:0;height:clamp(64px,14vw,160px);border-radius:12px;background:linear-gradient(180deg,#1d3a4c 0%,#0e2230 78%,#07131b 78%,#050d13 100%);box-shadow:0 26px 40px -26px rgba(4,14,20,.65)}
+.stage.desk .shot-c{width:16%;left:2%;bottom:clamp(24px,4.6vw,56px);top:auto;z-index:3;border-width:5px}
+.stage.desk .sticker{left:2%;top:0}
+.stage.desk .case{right:2%;bottom:clamp(12px,1.8vw,20px);text-decoration:none;color:inherit;z-index:4}
+.stage.desk .case:hover{border-color:var(--ink)}
+/* Bordet går över hela skärmens bredd */
+.stage.desk .desk-table{left:-100vw;right:-100vw;width:auto;margin-left:0;border-radius:0}
+.case-section{overflow-x:clip}
+/* Stor skärm: texten till vänster ovanför bordet, datorn och mobilen till höger */
+@media (min-width:1101px){
+  .case-section > .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .case-section .section-head{margin:clamp(20px,2.5vw,40px) 0 0;align-self:start}
+  .case-section .stage-wrap{max-width:none;margin:0}
+  .case-section .laptop{width:80%}
+}
+.stage.desk .shot-c .shot-view{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.stage.desk .shot-c .shot-view::-webkit-scrollbar{display:none}
+.stage.desk .shot-c .shot-view img{height:auto;object-fit:initial}
+.laptop-view.auto-scroll,.shot-view.auto-scroll{scroll-behavior:auto}
+@media (max-width:560px){
+  .laptop{width:74%}
+  .stage.desk .shot-c{width:18%;border-width:4px;border-radius:18px}
+  .stage.desk{padding-bottom:118px}
+  .desk-table{bottom:76px;height:64px}
+  .stage.desk .shot-c{bottom:100px}
+  .stage.desk .case{left:0;right:0;bottom:0;max-width:none;width:max-content;margin:0 auto}
+}
+/* Bilden går upp bakom topbaren så att den fyller hela skärmen */
+.hero{margin-top:-80px;padding-top:calc(80px + clamp(40px,7vw,90px));min-height:100vh;min-height:100svh}
+.hero{color:#fff;background:#04141a}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,8,14,.78) 0%,rgba(2,8,14,.6) 55%,rgba(2,8,14,.35) 100%)}
+.hero .hl{color:#fff}
+.hero .lead{color:#e3eaee}
+.hero .lead a{color:#fff}
+.hero .trust{color:#e3eaee}
+.hero .trust span::before{color:#fff}
+.hero .badge,.hero .price-tag{color:var(--ink)}
+.hero .btn-accent{background:#fff;color:var(--accent)}
+.hero .btn-accent:hover{background:var(--accent-soft)}
+.hero .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.hero .btn-line:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px #fff}
+@media (max-width:900px){.hero::before{background:rgba(2,8,14,.35)}}
+/* Texten i mitten: rubriken överst och "Småföretag förtjänar också..." direkt under */
+.hero .hero-grid{grid-template-columns:minmax(0,960px);justify-content:center;text-align:center}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero .hero-ctas,.hero .trust{justify-content:center}
+.hero .price-tag{text-align:left}
+.hero h1{margin-bottom:0}
+/* Etiketten längst upp i mitten av videon, under topbaren */
+.hero .hero-badge{position:absolute;top:104px;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media (max-width:420px){.hero .hero-badge{font-size:.8rem}}
+/* Videon är så hög att bandet under den syns samtidigt (bandet är 64 px, videon börjar 12 px ovanför skärmen) */
+.hero{min-height:calc(100vh + 12px);min-height:calc(100svh + 12px);padding-bottom:clamp(64px,8vw,96px)}
+/* Rullande band med det man får: glider lugnt och jämnt, stannar när man håller musen över */
+.marquee{position:relative;z-index:2;height:64px;margin-top:-64px;display:flex;align-items:center;overflow:hidden;background:transparent;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 140s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.marquee-group li{display:flex;align-items:center;white-space:nowrap;font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-style:normal;font-size:clamp(1rem,1.5vw,1.15rem);letter-spacing:.01em;margin-right:clamp(48px,6vw,96px)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .marquee{height:auto;padding:14px 0;justify-content:center}
+    .marquee-track{width:auto;animation:none;flex-wrap:wrap;justify-content:center}
+  .marquee-group[aria-hidden]{display:none}
+  .marquee-group{flex-wrap:wrap;justify-content:center;row-gap:6px}
+  .marquee-group li:nth-child(n+5){display:none}
+  .marquee-group li:nth-child(4){margin-right:0}
+}
+/* "Småföretag förtjänar också..." står under videon */
+.intro{padding-bottom:0}
+.intro .intro-lead{margin:0 auto;max-width:62ch;text-align:center;font-size:clamp(1.1rem,1.8vw,1.3rem);line-height:1.65}
+.intro .intro-lead a{color:var(--ink)}
+.intro .intro-in{display:grid;justify-items:center;gap:1.2rem}
+.intro .hero-ctas{justify-content:center;margin-top:.6rem}
+.hero h1{margin-top:0}
+.hero::before{background:radial-gradient(ellipse at center,rgba(2,8,14,.42) 0%,rgba(2,8,14,.25) 60%,rgba(2,8,14,.15) 100%)}
+.hero-bg{filter:brightness(1.25)}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+body:has(.hero) .nav .brand img{filter:brightness(0) invert(1)}
+body:has(.hero) .nav .brand-sub{color:#fff}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);margin:0}
 .hero .lead{margin-bottom:2rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem}
 .trust{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:2rem;color:var(--ink-soft);font-size:.95rem}
@@ -161,9 +257,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .stage-wrap{display:grid;gap:22px;min-width:0}
 .stage-more{justify-self:end}
 .shot{position:absolute;border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 30px 60px -28px rgba(15,15,20,.45),0 0 0 1px rgba(15,15,20,.06)}
-.shot-bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#F1ECF7;border-bottom:1px solid var(--line)}
-.shot-bar i{width:8px;height:8px;border-radius:50%;background:#cfc5dc}
-.shot-bar i:first-child{background:#cfc5dc}
+.shot-bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#e6f1f3;border-bottom:1px solid var(--line)}
+.shot-bar i{width:8px;height:8px;border-radius:50%;background:#c2d4da}
+.shot-bar i:first-child{background:#c2d4da}
 .shot-bar .url{flex:1;margin-left:8px;height:16px;border-radius:999px;background:#fff;font-size:.75rem;line-height:16px;padding:0 10px;color:var(--ink-soft);max-width:220px}
 .shot-view{position:relative;overflow:hidden;width:100%;height:calc(100% - 26px)}
 .shot-view img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
@@ -174,7 +270,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .stage-link:hover .shot-a{transform:translateY(-4px)}
 .shot{transition:transform .3s ease}
 .case{position:absolute;z-index:5;right:0;bottom:2%;display:flex;align-items:center;gap:.7rem;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:.7rem 1rem .7rem .7rem;box-shadow:0 18px 36px -20px rgba(15,15,20,.45);max-width:62%}
-.case img{width:42px;height:42px;border-radius:12px;object-fit:contain;background:#F1ECF7;padding:4px;flex:none}
+.case img{width:42px;height:42px;border-radius:12px;object-fit:contain;background:#e6f1f3;padding:4px;flex:none}
 .case b{display:block;font-size:.95rem;line-height:1.2}
 .case small{color:var(--ink-soft);font-size:.82rem}
 .sticker{position:absolute;z-index:5;left:20%;top:1%;display:flex;align-items:center;gap:.5rem;background:var(--ink);color:#fff;border-radius:999px;padding:.45rem .9rem;font-size:.8rem;font-weight:600;box-shadow:0 10px 24px -12px rgba(15,15,20,.5)}
@@ -198,13 +294,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .feat h3{font-size:1.35rem}
 .feat p{color:var(--ink-soft)}
 .feat.big{grid-column:span 2;grid-row:span 2;background:var(--plum);color:#fff;border-color:var(--plum);grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.feat.big p{color:#C9B5E0}
-.feat.big .ico{background:rgba(96,97,182,.18);color:#C9B5E0}
+.feat.big p{color:#8ccfd3}
+.feat.big .ico{background:rgba(43,116,132,.18);color:#8ccfd3}
 .feat.big ul{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.5rem}
-.feat.big li{display:flex;gap:.6rem;color:#e5dfec}
-.feat.big li::before{content:"✓";color:#C9B5E0;font-weight:700}
+.feat.big li{display:flex;gap:.6rem;color:#dce7eb}
+.feat.big li::before{content:"✓";color:#8ccfd3;font-weight:700}
 .admin-mock{background:#fff;color:var(--ink);border-radius:16px;padding:16px;display:grid;gap:10px;font-size:.88rem;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
-.admin-mock .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:10px 12px;border-radius:10px;background:#F1ECF7}
+.admin-mock .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:10px 12px;border-radius:10px;background:#e6f1f3}
 .admin-mock .row b{font-weight:600}
 .admin-mock .tag{font-size:.74rem;font-weight:700;padding:.2rem .55rem;border-radius:999px}
 .tag.new{background:#e0ecff;color:#1d4ed8}
@@ -219,7 +315,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* ---------- Examples ---------- */
 .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .ex{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.ex-shot{position:relative;aspect-ratio:4/3;overflow:hidden;background:#F1ECF7;border-bottom:1px solid var(--line)}
+.ex-shot{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e6f1f3;border-bottom:1px solid var(--line)}
 .ex-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .ex-body{padding:18px 20px 20px;display:grid;gap:.4rem}
 .ex-body small{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
@@ -230,23 +326,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width:900px){.examples{grid-template-columns:1fr;max-width:520px}}
 
 /* ---------- Trust ---------- */
-.trust-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
 .review{margin:0;background:var(--plum);color:#fff;border-radius:var(--radius);padding:clamp(26px,4vw,40px);display:grid;gap:1.4rem;align-content:space-between}
 .review .stars{color:var(--gold);letter-spacing:.15em;font-size:1.1rem}
 .review blockquote{margin:0;font-family:var(--display);font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.38;font-weight:500;letter-spacing:-.02em}
 .review footer{display:flex;align-items:center;gap:.8rem;padding:0}
-.review footer img{width:48px;height:48px;border-radius:14px;background:#F1ECF7;padding:5px;object-fit:contain}
+.review footer img{width:48px;height:48px;border-radius:14px;background:#e6f1f3;padding:5px;object-fit:contain}
 .review footer b{display:block;color:#fff}
-.review footer span{color:#C9B5E0;font-size:.9rem}
-.review-link{color:#C9B5E0;text-decoration:underline;text-underline-offset:3px;font-weight:600;text-decoration:none;justify-self:start}
+.review footer span{color:#8ccfd3;font-size:.9rem}
+.review-link{color:#8ccfd3;text-decoration:underline;text-underline-offset:3px;font-weight:600;text-decoration:none;justify-self:start}
 .review-link:hover{text-decoration:underline}
-.reply{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(26px,4vw,40px);display:grid;gap:.8rem;align-content:center}
-.reply .big{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6vw,4.2rem);line-height:1;color:var(--accent);letter-spacing:-.04em}
-.reply .big small{font-size:.4em;color:var(--ink)}
-.reply h3{font-size:1.35rem}
-.reply p{color:var(--ink-soft)}
-.trust-grid.solo{grid-template-columns:1fr;max-width:560px}
-@media (max-width:820px){.trust-grid{grid-template-columns:1fr}}
+/* Omdömet ligger i kundcaset, under texten */
+.review-case{position:relative;z-index:6;margin-top:clamp(20px,2.5vw,28px);gap:1rem;padding:clamp(22px,3vw,30px);background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 48px -28px rgba(14,34,48,.45)}
+.review-case .stars{color:#E0A100}
+.review-case footer b{color:var(--ink)}
+.review-case footer span{color:var(--ink-soft)}
+.review-case footer img{background:var(--accent-soft)}
+.review-case blockquote{font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.45}
 
 /* ---------- Steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
@@ -254,7 +349,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .step ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1.2rem}
 .step li{display:flex;gap:.5rem;color:var(--ink-soft)}
 .step li::before{content:"✓";color:var(--ink);font-weight:700}
-.change-note{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:1rem 1.4rem;align-items:start;padding:24px 26px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid #DCCDEB}
+.change-note{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:1rem 1.4rem;align-items:start;padding:24px 26px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid #c9dde2}
 .change-note .ico{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}
 .change-note .ico svg{width:22px;height:22px}
 .change-note h3{font-size:1.25rem;margin-bottom:.35rem}
@@ -263,8 +358,43 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .step::before{counter-increment:s;content:"0" counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--display);font-weight:600;font-size:.95rem;margin-bottom:1rem}
 .step h3{font-size:1.25rem;margin-bottom:.4rem}
 .step p{color:var(--ink-soft)}
+/* Arbetsprocessen: stegen spelas upp ett i taget */
+.step::before{transition:background .3s,color .3s}
+.js-anim .steps .step{opacity:0;transform:translate(-24px,18px)}
+.js-anim .steps .step li{opacity:0;transform:translateX(-10px)}
+.js-anim .steps .step.play{animation:stepIn .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * .55s)}
+.js-anim .steps .step.play::before{animation:stepNum .45s ease forwards;animation-delay:calc(var(--i) * .55s + .45s)}
+.js-anim .steps .step.play li{animation:stepLi .4s ease forwards;animation-delay:calc(var(--i) * .55s + .45s + var(--j) * .09s)}
+.step::before{background:var(--plum);color:#fff}
+.js-anim .steps .step::before{background:var(--accent-soft);color:var(--accent-deep)}
+@keyframes stepIn{to{opacity:1;transform:none}}
+@keyframes stepNum{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1);background:var(--plum);color:#fff}}
+@keyframes stepLi{to{opacity:1;transform:none}}
 @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}.step.wide{grid-column:auto}.step ul{grid-template-columns:1fr}.change-note{grid-template-columns:1fr}}
+/* Info-knapp (i) med förklaring, t.ex. vad som ingår i en ändringsrunda */
+.step-h{display:flex;align-items:center;gap:.5rem}
+.info-wrap{position:relative;display:inline-flex}
+.info{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--accent-2);background:transparent;color:var(--accent-2);font:italic 700 .8rem/1 Georgia,"Times New Roman",serif;cursor:pointer;transition:background .2s,color .2s}
+.info:hover,.info:focus-visible,.info[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.info:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.tip{position:absolute;z-index:20;left:50%;bottom:calc(100% + 12px);width:min(300px,80vw);transform:translate(-50%,6px);padding:14px 16px;border-radius:12px;background:var(--plum);color:#fff;font:400 .88rem/1.5 var(--body);letter-spacing:0;box-shadow:0 18px 40px -18px rgba(11,26,35,.6);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.tip b{display:block;font-weight:700;margin-bottom:.3rem;font-size:.92rem}
+.tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--plum)}
+.info-wrap:hover .tip,.info:focus-visible + .tip,.info[aria-expanded="true"] + .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (max-width:560px){.tip{left:auto;right:-12px;transform:translateY(6px)}.info-wrap:hover .tip,.info:focus-visible + .tip,.info[aria-expanded="true"] + .tip{transform:none}.tip::after{left:auto;right:16px}}
+/* Arbetsprocessen på bred skärm: rubriken till vänster, stegen till höger som en trappa nedåt */
+@media (min-width:1101px){
+  #sa-funkar-det > .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 clamp(32px,5vw,72px);align-items:start}
+  #sa-funkar-det .section-head{grid-column:1;grid-row:1 / span 2;position:sticky;top:110px;margin:0}
+  #sa-funkar-det .steps{grid-column:2}
+  #sa-funkar-det .steps{grid-template-columns:1fr;gap:14px}
+  #sa-funkar-det .step.wide{grid-column:auto}
+  /* Steget man tittar på glider in mot rubriken, stegen över och under hamnar längre bort (styrs av --off från skriptet) */
+  #sa-funkar-det .step{width:calc(100% - var(--stair-max));margin-left:var(--off,0px);transition:margin-left .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+  #sa-funkar-det .steps{--stair-max:clamp(90px,11vw,170px)}
+  #sa-funkar-det .step.near{border-color:var(--accent-2);box-shadow:0 22px 44px -30px rgba(11,26,35,.45)}
+}
 
 /* ---------- Pricing ---------- */
 .compare{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -281,11 +411,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .compare tfoot td.pro{border-bottom-left-radius:var(--radius);border-bottom-right-radius:var(--radius)}
 .plan-terms{display:block;font-size:.75rem;color:var(--ink-soft);margin-top:.45rem}
 .compare thead th.pro .plan-from,.compare thead th.pro .plan-price,.compare thead th.pro .plan-terms{color:#fff}
-.compare thead th.pro .plan-terms,.compare thead th.pro .plan-from{color:#d9cfdc}
+.compare thead th.pro .plan-terms,.compare thead th.pro .plan-from{color:#c8d9de}
 .compare tbody th{text-align:left;font-weight:600;padding-left:28px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
-.compare tbody tr:nth-child(even){background:#faf8f4}
-.compare td.pro{background:#F1ECF7}
-.compare tbody tr:nth-child(even) td.pro{background:#ece5db}
+.compare tbody tr:nth-child(even){background:#f2f8f9}
+.compare td.pro{background:#e6f1f3}
+.compare tbody tr:nth-child(even) td.pro{background:#d9eaee}
 .yes{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff}
 .yes::after{content:"";width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
 .no{display:inline-block;width:12px;height:2px;border-radius:2px;background:#8d848b;vertical-align:middle}
@@ -329,13 +459,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .plan.featured .plan-adjust{color:inherit}
 .plan ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;flex:1;align-content:start}
 .plan li{display:flex;gap:.6rem;line-height:1.45}
-.plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:.1rem;border-radius:50%;background:#F1ECF7;color:var(--ink);font-size:.72rem;font-weight:700}
+.plan li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:.1rem;border-radius:50%;background:#e6f1f3;color:var(--ink);font-size:.72rem;font-weight:700}
 .plan li a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .plan li a:hover{color:var(--accent-deep)}
 .plan-kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
 .plan-cost strong.quote{font-size:1.9rem}
 .plan-lead{font-weight:700}
-.plan-example{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:.92rem;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.plan-example{display:flex;align-items:center;gap:.6rem;margin-top:.8rem;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:.92rem;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
 .plan-example svg{width:20px;height:20px;flex:none;color:var(--accent)}
 .plan-example span:nth-of-type(1){flex:1}
 .plan-example span:last-child{color:var(--accent)}
@@ -351,9 +481,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .compare-head{display:grid;gap:.5rem;margin-bottom:24px}
 .compare-head h3{font-size:clamp(1.5rem,3vw,2.1rem)}
 .compare-head p{color:var(--ink-soft)}
-.plan-extra a{color:var(--accent-deep);font-weight:600}
-.plan-extra{margin:calc(18px - clamp(56px,8vw,96px)) 0 clamp(56px,8vw,96px);padding:18px 22px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid #DCCDEB;color:var(--ink)}
-@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.plan-extra{max-width:520px;margin-left:auto;margin-right:auto;margin-top:calc(18px - clamp(56px,8vw,96px))}}
+/* Minisektion under paketen: tillägg och hjälp att välja paket */
+.plan-help{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:calc(18px - clamp(56px,8vw,96px)) 0 clamp(56px,8vw,96px)}
+.help-card{display:grid;align-content:start;justify-items:start;gap:.7rem;padding:clamp(22px,3vw,32px);border-radius:var(--radius);background:var(--accent-soft);border:1px solid #c9dde2;color:var(--ink)}
+.help-card h3{font-size:clamp(1.2rem,1.8vw,1.4rem)}
+.help-card p{color:var(--ink-soft)}
+.help-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--accent);margin-bottom:.2rem}
+.help-ico svg{width:22px;height:22px}
+.help-card-dark{background:var(--plum);border-color:var(--plum);color:#fff}
+.help-card-dark p{color:#d3e4e8}
+.help-card-dark .help-ico{background:rgba(255,255,255,.12);color:#fff}
+.help-btn{margin-top:.4rem;background:#fff;color:var(--accent)}
+.help-btn:hover{background:var(--accent-soft)}
+.help-links{list-style:none;margin:.1rem 0 0;padding:0;display:grid;gap:.5rem}
+.help-links a{font-weight:600;color:var(--accent-deep)}
+.help-links li{display:flex;align-items:baseline;gap:.5rem}
+.help-links li::before{content:"→";color:var(--accent-2);font-weight:700}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.plan-help{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
 
 /* ---------- Ownership ---------- */
 .own{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -379,13 +523,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* ---------- Contact ---------- */
 .contact{background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
 .contact h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.8rem 0 1rem}
-.contact .eyebrow{color:#C9B5E0}
-.contact .lead{color:#C9B5E0}
-.contact-sub{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;letter-spacing:-.02em;color:#C9B5E0;margin:-.4rem 0 1.2rem}
+.contact .eyebrow{color:#8ccfd3}
+.contact .lead{color:#8ccfd3}
+.contact-sub{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:600;letter-spacing:-.02em;color:#8ccfd3;margin:-.4rem 0 1.2rem}
 .contact-alt{display:grid;gap:.8rem;margin-top:2rem}
 .contact-alt a{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff;font-weight:500}
 .contact-alt a span{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}
 .contact-alt svg{width:20px;height:20px}
+/* 24 timmar: en lysande komet går ett varv runt en 24-timmarsurtavla, timmarna tänds och räknaren går 00–24 */
+.reply-clock{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.5vw,28px);align-items:center;margin-top:clamp(28px,4vw,44px);padding:clamp(20px,3vw,28px);border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.reply-clock .big{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4vw,2.8rem);line-height:1;color:#fff;letter-spacing:-.04em}
+.reply-clock .big small{font-size:.42em;color:var(--lavender);letter-spacing:0}
+.reply-clock h3{font-size:1.15rem;color:#fff;margin:.45rem 0 .3rem}
+.reply-clock p{color:#d3e4e8;font-size:.95rem;margin:0}
+.rc{width:clamp(104px,11vw,128px);height:auto;overflow:visible}
+.rc-track{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.12);stroke-width:1.5;transition:stroke .5s,filter .5s}
+.rc-t{stroke:rgba(255,255,255,.16);stroke-width:2;stroke-linecap:round;transition:stroke .35s,filter .35s}
+.rc-t6{stroke-width:2.6}
+.rc-t.lit{stroke:#cdeef0;filter:drop-shadow(0 0 2.5px rgba(140,207,211,.9))}
+.rc-sweep path{fill:none;stroke:url(#rc-tail);stroke-width:3;stroke-linecap:round}
+.rc-sweep circle{fill:#fff}
+.rc-sweep{transition:opacity .35s}
+.rc-num{fill:#fff;font:700 22px/1 var(--body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rc-done circle{fill:#fff}
+.rc-done path{fill:none;stroke:var(--plum);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rc-done{transform-origin:99px 21px;transform:scale(1);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.reply-clock.rc-live .rc-done{transform:scale(0);opacity:0}
+.reply-clock.rc-live.rc-full .rc-done{transform:scale(1);opacity:1}
+.reply-clock.rc-full .rc-track{stroke:rgba(140,207,211,.7);filter:drop-shadow(0 0 6px rgba(140,207,211,.55))}
+.reply-clock:not(.rc-live) .rc-t{stroke:#cdeef0}
+.reply-clock:not(.rc-live) .rc-sweep{opacity:0}
+@media (max-width:520px){.reply-clock{grid-template-columns:1fr;justify-items:start}}
 form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:clamp(20px,3vw,32px)}
 .field{display:grid;gap:.35rem;align-content:start}
 .field label{font-weight:600;font-size:.9rem}
@@ -403,7 +571,7 @@ form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radiu
 .svc-opts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
 .check{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.9rem;cursor:pointer;width:fit-content}
 .check input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-.field input[aria-invalid="true"]{border-color:var(--accent);background:#F6F1FA}
+.field input[aria-invalid="true"]{border-color:var(--accent);background:#f0f6f8}
 .field-error{font-size:.82rem;font-weight:600;color:var(--accent-deep)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 form button[disabled]{opacity:.7;cursor:wait}
@@ -434,12 +602,12 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--i
 /* Rubriken och texten glider in utan att tonas, så att de syns direkt (LCP) */
 @keyframes rise-syns{from{transform:translateY(18px)}to{transform:none}}
 .hero-grid > div:first-child > h1,.hero-grid > div:first-child > p{animation-name:rise-syns}
-.stage .shot-a{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) backwards}
+.stage .shot-a,.stage .laptop{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) backwards}
 .stage .shot-c{animation:rise .9s .38s cubic-bezier(.2,.7,.2,1) backwards}
 .stage .case{animation:rise .8s .55s cubic-bezier(.2,.7,.2,1) backwards}
 .stage .sticker{animation:rise .8s .7s cubic-bezier(.2,.7,.2,1) backwards}
 .feat,.ex,.step,.plan,.own-card,.price-tag{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
-.feat:hover,.ex:hover,.step:hover,.plan:hover,.own-card:hover{translate:0 -3px;box-shadow:0 18px 36px -24px rgba(15,15,20,.28);border-color:#cfc5dc}
+.feat:hover,.ex:hover,.step:hover,.plan:hover,.own-card:hover{translate:0 -3px;box-shadow:0 18px 36px -24px rgba(15,15,20,.28);border-color:#c2d4da}
 .plan.featured:hover{border-color:var(--accent)}
 .ex img{transition:transform .6s ease}
 .ex:hover img{transform:scale(1.03)}
@@ -450,7 +618,7 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--i
   .js-anim .reveal{opacity:1;transform:none}
 }
 /* Tillgänglighet: platshållartext med tillräcklig kontrast */
-::placeholder{color:#736a75;opacity:1}
+::placeholder{color:#66767d;opacity:1}
 /* Kalender överst i kontaktformuläret */
 .pick{display:grid;gap:12px;padding-bottom:18px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .step-t{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.02em;margin:0}
@@ -464,7 +632,7 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--i
 .cal .dow{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:.2rem 0}
 .cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--accent-soft);font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s}
 .cal button:hover:not(:disabled){background:var(--accent-soft)}
-.cal button:disabled{background:transparent;color:#736a75;text-decoration:line-through;text-decoration-color:rgba(113,106,117,.45);cursor:default;font-weight:400}
+.cal button:disabled{background:transparent;color:#66767d;text-decoration:line-through;text-decoration-color:rgba(113,106,117,.45);cursor:default;font-weight:400}
 .cal button.today{box-shadow:inset 0 0 0 1.5px var(--line)}
 .cal button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -478,7 +646,7 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--i
 .alt-time{color:var(--ink-soft);font-size:.88rem}
 .alt-time a{color:var(--accent-deep);font-weight:600}
 @media (max-width:420px){.slots{grid-template-columns:repeat(3,1fr)}}
-.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#1b1620;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #00105B}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#0b1a23;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #0e2230}
 .skip:focus{top:12px}
 main:focus{outline:none}
 /* Helskärm: Kontakt i mitten av menyn med tre länkar på var sida, sökknappen längst till höger */
@@ -518,13 +686,47 @@ main:focus{outline:none}
   .has-sub .sub small{display:none}
 }
 @media (prefers-reduced-motion:reduce){.has-sub .sub{transition:none}}
+/* Tjänster-menyn: lika bred som listen, numrerade tjänster med kort text och Webbdesigns paket till höger */
+.has-sub .sub a{display:flex;align-items:baseline;gap:.75rem}
+.has-sub .sub a>span:last-child{display:grid;gap:1px}
+.has-sub .sub .nr{flex:none;font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.04em;color:var(--accent-2);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.has-sub .sub-paket,.has-sub .sub-seo,.has-sub .sub-video{display:none}}
+@media (min-width:901px){
+  .nav .nav-links{position:relative}
+  .nav .nav-links .has-sub{position:static}
+  .nav .has-sub .sub{left:0;right:0;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;padding:8px;border-radius:22px;transform:translateY(6px);font-size:1rem}
+  .nav .has-sub:hover .sub,.nav .has-sub:focus-within .sub{transform:none}
+  .nav .has-sub .sub-list,.nav .has-sub .sub-paket{display:grid;gap:2px;align-content:start}
+  .nav .has-sub .sub-paket{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px}
+  .nav .has-sub .sub-rubrik{margin:0;padding:.55rem .8rem .35rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .nav .nav-links .has-sub .sub a{white-space:normal;padding:.7rem .8rem}
+  .nav .nav-links .has-sub .sub-paket a:hover,.nav .nav-links .has-sub .sub-paket a:focus-visible{background:#fff}
+  .nav .nav-links .has-sub .sub .sub-alla{display:block;margin-top:2px;font-weight:600;font-size:.88rem;color:var(--accent-2)}
+  /* Höger del: en liten kopia av startsidans video tills man pekar på Webbdesign, då visas paketen */
+  .nav .has-sub .sub-list{grid-column:1;grid-row:1}
+  .nav .has-sub .sub-paket,.nav .has-sub .sub-video{grid-column:2;grid-row:1;transition:opacity .25s ease,visibility .25s}
+  .nav .has-sub .sub-paket{opacity:0;visibility:hidden}
+  .nav .nav-links .has-sub .sub .sub-video{position:relative;display:block;padding:0;border-radius:16px;overflow:hidden;background:#04141a;min-height:100%;color:#fff}
+  .nav .has-sub .sub-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.25)}
+  .nav .has-sub .sub-video::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,10,16,.05) 30%,rgba(2,10,16,.7))}
+  .nav .has-sub .sub-video-txt{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:.35rem}
+  .nav .has-sub .sub-video-txt b{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#fff}
+  .nav .has-sub .sub-video-txt small{font-size:.82rem;font-weight:600;color:#d3e4e8}
+  .nav .has-sub .sub:has(.sub-list a[href="/tjanster"]:is(:hover,:focus-visible)) .sub-paket,.nav .has-sub .sub-paket:is(:hover,:focus-within){opacity:1;visibility:visible}
+  .nav .has-sub .sub:has(.sub-list a[href="/tjanster"]:is(:hover,:focus-visible)) .sub-video,.nav .has-sub .sub:has(.sub-paket:is(:hover,:focus-within)) .sub-video{opacity:0;visibility:hidden}
+  /* SEO: två vägar, för kunder och för dig som inte är kund */
+  .nav .has-sub .sub-seo{grid-column:2;grid-row:1;display:grid;gap:2px;align-content:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+  .nav .nav-links .has-sub .sub-seo a:hover,.nav .nav-links .has-sub .sub-seo a:focus-visible{background:#fff}
+  .nav .has-sub .sub:has(.sub-list a[href="/seo-tjanst"]:is(:hover,:focus-visible)) .sub-seo,.nav .has-sub .sub-seo:is(:hover,:focus-within){opacity:1;visibility:visible}
+  .nav .has-sub .sub:has(.sub-list a[href="/seo-tjanst"]:is(:hover,:focus-visible)) .sub-video,.nav .has-sub .sub:has(.sub-seo:is(:hover,:focus-within)) .sub-video{opacity:0;visibility:hidden}
+}
 </style>
 <style>
 /* Boka tid-knapp som följer med nere till höger */
-.fab-book{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.5rem;background:#00105B;color:#fff;font:700 .98rem/1 "Inter","Inter Reserv",system-ui,sans-serif;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px -10px rgba(96,97,182,.55),0 4px 12px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s}
+.fab-book{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.5rem;background:#00105B;color:#fff;font:700 .98rem/1 "Inter","Inter Reserv",system-ui,sans-serif;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px -10px rgba(43,116,132,.55),0 4px 12px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s}
 .fab-book.show{opacity:1;visibility:visible;transform:none}
 .fab-book:hover{background:#000a3d;color:#fff}
-.fab-book:focus-visible{outline:3px solid #1b1620;outline-offset:3px}
+.fab-book:focus-visible{outline:3px solid #0b1a23;outline-offset:3px}
 .fab-book svg{width:18px;height:18px;flex:none}
 @media (max-width:600px){.fab-book{padding:.8rem 1rem;font-size:.92rem}}
 @media (prefers-reduced-motion:reduce){.fab-book{transition:none}}
@@ -601,7 +803,7 @@ html{scroll-padding-top:92px}
 .nav .nav-links a,.nav .nav-links a[aria-current]{color:var(--ink)}
 .nav .nav-links a:hover,.nav .nav-links a:focus-visible,.nav .nav-links a:not(.btn):not(.cta):hover,.nav .nav-links a:not(.btn):not(.cta):focus-visible{color:var(--accent-2)}
 .nav .nav-links a.btn,.nav .nav-links a.btn:hover,.nav .nav-links a.cta,.nav .nav-links a.cta:hover{color:#fff}
-.nav .sok-btn,.nav .menu-btn{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.1);color:var(--ink);box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+.nav .sok-btn,.nav .menu-btn{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.1);color:var(--ink);box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
 .nav .sok-btn:hover{border-color:var(--ink);color:var(--ink)}
 .nav .menu-btn span{background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
 @media (min-width:901px){
@@ -610,28 +812,29 @@ html{scroll-padding-top:92px}
   /* Listen står i mitten av sidan i alla bredder (--nav-shift räknas ut i topbar-js) */
   .nav .nav-links{margin:0 auto!important;transform:translateX(var(--nav-shift,0px))}
   .nav-liten .nav .nav-links{transform:translateX(var(--nav-shift-liten,0px))}
-  .nav .nav-links{flex:none;margin:0;display:flex;align-items:center;gap:1.6rem;height:58px;padding:5px 5px 5px 28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
+  .nav .nav-links{flex:none;margin:0;display:flex;align-items:center;gap:1.6rem;height:58px;padding:5px 5px 5px 28px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
   .nav .nav-links li,.nav .nav-links li:first-child{order:0!important;margin:0}
   .nav .nav-links li:last-child{order:1!important;margin:0 0 0 .3rem;padding-left:0;border-left:0}
   .nav .nav-links li:last-child a{padding:.7rem 1.4rem;border-radius:999px}
   .nav .sok-btn{margin:0;height:58px;min-width:58px;border-radius:999px;padding:0 1.1rem}
-  .nav .has-sub .sub{background:#fff;border-color:var(--line);box-shadow:0 24px 50px -24px rgba(27,22,32,.35)}
+  .nav .has-sub .sub{background:#fff;border-color:var(--line);box-shadow:0 24px 50px -24px rgba(11,26,35,.35)}
   .nav .nav-links .has-sub .sub a{color:var(--ink)}
   .nav .nav-links .has-sub .sub a:hover,.nav .nav-links .has-sub .sub a:focus-visible{background:var(--accent-soft);color:var(--accent-2)}
   /* Animationen när man scrollar */
   .nav .nav-links,.nav .sok-btn,.nav .nav-links li:last-child a{transition:max-width .5s cubic-bezier(.22,.8,.24,1),height .5s cubic-bezier(.22,.8,.24,1),padding .5s cubic-bezier(.22,.8,.24,1),gap .5s cubic-bezier(.22,.8,.24,1),transform .5s cubic-bezier(.22,.8,.24,1),font-size .5s ease,min-width .5s ease,box-shadow .5s ease}
-  .nav-liten .nav .nav-links{height:44px;box-shadow:0 14px 34px -18px rgba(27,22,32,.45)}
+  .nav-liten .nav .nav-links{height:44px;box-shadow:0 14px 34px -18px rgba(11,26,35,.45)}
   .nav-liten .nav .sok-btn{height:44px;min-width:44px}
 }
 /* Stor skärm: listen har samma längd (800 px) oavsett skärmbredd och står i mitten av sidan, med luft mellan länkarna och Kontakt längst till höger */
 @media (min-width:1101px){
   .nav .nav-in{max-width:1400px;height:58px}
-  .nav .nav-links{flex:1 1 auto;min-width:0;max-width:800px;position:relative;justify-content:center;gap:2.6rem;height:52px;padding:4px 120px}
-  .nav .nav-links li:last-child{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0}
+  /* Länkarna fördelas jämnt från vänsterkanten fram till Kontakt */
+  .nav .nav-links{flex:1 1 auto;min-width:0;max-width:800px;position:relative;justify-content:space-between;gap:1.5rem;height:52px;padding:4px 4px 4px 34px}
+  .nav .nav-links li:last-child{margin:0}
   .nav .nav-links li:last-child a{padding:.6rem 1.4rem}
   .nav .sok-btn{height:52px;min-width:52px}
   /* Scrollat: kortare, lite lägre och i mitten av sidan */
-  .nav-liten .nav .nav-links{max-width:680px;height:42px;gap:1.7rem;padding:3px 104px;font-size:.95rem}
+  .nav-liten .nav .nav-links{max-width:680px;height:42px;gap:1.2rem;padding:3px 3px 3px 28px;font-size:.95rem}
   .nav-liten .nav .nav-links li:last-child a{padding:.45rem 1.15rem}
   .nav-liten .nav .sok-btn{height:42px;min-width:42px}
 }
@@ -641,15 +844,26 @@ html{scroll-padding-top:92px}
   .nav .sok-btn{padding:0;width:58px}
   .nav-liten .nav .sok-btn{width:44px}
 }
+/* Startsidan högst upp: länkarna är egna knappar över videon. När man scrollar blir de en list igen */
+@media (min-width:1101px){
+  .nav .nav-links{transition:max-width .5s cubic-bezier(.22,.8,.24,1),height .5s cubic-bezier(.22,.8,.24,1),padding .5s cubic-bezier(.22,.8,.24,1),gap .5s cubic-bezier(.22,.8,.24,1),transform .5s cubic-bezier(.22,.8,.24,1),font-size .5s ease,box-shadow .5s ease,background-color .4s ease,border-color .4s ease}
+  .nav .nav-links>li:not(:last-child)>a{transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease,padding .5s cubic-bezier(.22,.8,.24,1),color .2s ease;border:1px solid transparent;border-radius:999px}
+  html:not(.nav-liten) body:has(.hero) .nav .nav-links{background-color:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:4px;gap:.5rem}
+  html:not(.nav-liten) body:has(.hero) .nav .nav-links>li:not(:last-child)>a{padding:.62rem 1.15rem;color:#fff;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.35);box-shadow:none}
+  html:not(.nav-liten) body:has(.hero) .nav .nav-links>li:not(:last-child)>a::after{display:none}
+  html:not(.nav-liten) body:has(.hero) .nav .nav-links>li.has-sub>a{padding-right:2.1rem!important}
+  html:not(.nav-liten) body:has(.hero) .nav .nav-links>li.has-sub>a::before{right:1.05rem}
+  html:not(.nav-liten) body:has(.hero) .nav .nav-links>li:not(:last-child)>a:hover,html:not(.nav-liten) body:has(.hero) .nav .nav-links>li:not(:last-child)>a:focus-visible,html:not(.nav-liten) body:has(.hero) .nav .nav-links>li:not(:last-child)>a[aria-current]{color:#fff;background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.7)}
+}
 @media (prefers-reduced-motion:reduce){.nav .nav-links,.nav .sok-btn,.nav .nav-links li:last-child a{transition:none}}
 @media (max-width:900px){
   html{scroll-padding-top:84px}
   .nav{padding:8px 10px 0}
   .nav .nav-in{height:60px;padding:0 2px}
   .nav .sok-btn,.nav .menu-btn{border-radius:999px}
-  .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4)}
-  .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(27,22,32,.45)}
-  .nav .nav-links li a{border-bottom-color:rgba(27,22,32,.1)}
+  .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
+  .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(11,26,35,.45)}
+  .nav .nav-links li a{border-bottom-color:rgba(11,26,35,.1)}
   .nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{color:var(--accent-2)}
   .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:var(--accent);color:#fff;box-shadow:none}
   .nav .nav-links li:last-child a.btn::after,.nav .nav-links li:last-child a.cta::after{color:#fff}
@@ -658,7 +872,7 @@ html{scroll-padding-top:92px}
 /* Mobil: sök, Kontakt och menyknappen i en rundad list som glider till mitten när man scrollar */
 .nav-tools{display:contents}
 @media (max-width:900px){
-  .nav .nav-tools{display:flex;align-items:center;gap:4px;margin-left:auto;padding:5px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(27,22,32,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(27,22,32,.4);transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+  .nav .nav-tools{display:flex;align-items:center;gap:4px;margin-left:auto;padding:5px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4);transition:transform .5s cubic-bezier(.22,.8,.24,1)}
   .nav .nav-tools .sok-btn,.nav .nav-tools .menu-btn{margin:0;width:42px;min-width:42px;height:42px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nav .nav-tools .nav-cta{margin:0;height:42px;box-shadow:none}
   .nav-liten .nav .nav-tools{transform:translateX(var(--tools-shift,0px))}
@@ -689,6 +903,23 @@ html{scroll-padding-top:92px}
 }
 @media (prefers-reduced-transparency:reduce){.nav .nav-links,.nav .sok-btn,.nav .menu-btn{background:#fff}}
 </style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("main a:not([class]), footer a:not([class])").forEach(a => {
+    if (a.closest(".jump, .toc, .crumbs, nav")) return;
+    const own = a.textContent.trim();
+    if (!own || own.includes("@")) return;                       // e-postadresser markeras inte
+    const around = a.parentElement.textContent.replace(own, "").replace(/[\s·|–—,.:;!?()]+/g, "");
+    if (around.length >= 3) a.classList.add("hl-inline");      // bara länkar med annan text runt sig
+  });
+});
+</script>
+<style id="hl-lankar">
+/* Länkar som ligger mitt i en skriven mening färgas från vänster till höger, som med en överstrykningspenna, när man håller musen över dem.
+   Fristående länkar (t.ex. "Se vad som ingår →") och e-postadresser får ingen markering. Klassen hl-inline sätts av skriptet nedan. */
+a.hl-inline,.hl-link{text-decoration-color:var(--accent-2);text-underline-offset:3px;background-image:linear-gradient(90deg,#bfe6e8,#bfe6e8);background-repeat:no-repeat;background-position:0 88%;background-size:0% 78%;border-radius:2px;transition:background-size .45s cubic-bezier(.3,.7,.3,1),text-decoration-color .3s ease,color .2s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent;color:var(--ink)}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">Hoppa till innehållet</a>
@@ -698,7 +929,7 @@ html{scroll-padding-top:92px}
     <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/" aria-current="page">Hem</a></li>
-      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><a href="/tjanster"><b>Webbdesign</b><small>Hemsidor till fast pris</small></a><a href="/seo-tjanst"><b>SEO</b><small>Synas på fler sökningar</small></a><a href="/hjalp-med-befintlig-hemsida"><b>Befintlig hemsida</b><small>Från 300 kr/tim exkl. moms</small></a></div></li>
+      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
       <li><a href="/branscher">Branscher</a></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss">Om oss</a></li>
@@ -713,31 +944,59 @@ html{scroll-padding-top:92px}
 <main id="top" tabindex="-1">
   <!-- Hero -->
   <section class="hero">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="bilder/hero-video-poster.webp" aria-hidden="true"><source src="bilder/hero-video-1280.mp4" type="video/mp4" media="(max-width: 900px)"><source src="bilder/hero-video-1920.mp4" type="video/mp4"></video>
+    <span class="badge hero-badge"><b>Webbyrå</b> i Borås · Digitalt i hela Sverige</span>
     <div class="wrap hero-grid">
       <div>
-        <span class="badge"><b>Webbyrå</b> i Borås · Digitalt i hela Sverige</span>
-        <h1>Hemsidan som tar emot <em class="hl">beställningar</em> åt dig.</h1>
-        <p class="lead">Småföretag förtjänar också att synas. Därför är vi en prisvärd <a href="/webbyra-boras">webbyrå i Borås</a> som bygger snygga hemsidor för alla typer av småföretag – butiker, caféer, hantverkare och allt däremellan. Med produktlista, beställningar och en egen adminpanel där du ser allt.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-accent" href="/priser">Se paketen från 1 500 kr →</a>
-          <a class="btn btn-line" href="/boka" data-book>Boka ett kostnadsfritt samtal</a>
-        </div>
-        <div class="trust">
-          <span>Skräddarsydd design</span>
-          <span>Funkar perfekt i mobilen</span>
-          <span>Du äger din sida</span>
-          <span>Alla paket under 5 000 kr</span>
-        </div>
-        <div class="price-tag"><span class="from"><small>Från</small>1 500 kr</span><p><b>Fast engångspris</b> exkl. moms.<br>Inga månadsavgifter till oss.</p></div>
+        <h1>Vi bygger hemsidan<br> som <em class="hl">jobbar</em> åt dig.</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rullande band under videon -->
+  <div class="marquee" role="region" aria-label="Det här får du">
+    <div class="marquee-track"><ul class="marquee-group"><li>Skräddarsydd design</li><li>Funkar perfekt i mobilen</li><li>Du äger din sida</li><li>Alla paket under 5 000 kr</li><li>Skräddarsydd design</li><li>Funkar perfekt i mobilen</li><li>Du äger din sida</li><li>Alla paket under 5 000 kr</li></ul><ul class="marquee-group" aria-hidden="true"><li>Skräddarsydd design</li><li>Funkar perfekt i mobilen</li><li>Du äger din sida</li><li>Alla paket under 5 000 kr</li><li>Skräddarsydd design</li><li>Funkar perfekt i mobilen</li><li>Du äger din sida</li><li>Alla paket under 5 000 kr</li></ul></div>
+  </div>
+
+  <!-- Intro under videon -->
+  <section class="section intro">
+    <div class="wrap intro-in">
+      <p class="lead intro-lead">Småföretag förtjänar också att synas. Därför är vi en prisvärd <a href="/webbyra-boras">webbyrå i Borås</a> som bygger snygga hemsidor för alla typer av småföretag – butiker, caféer, hantverkare och allt däremellan. Med produktlista, beställningar och en egen adminpanel där du ser allt.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="/priser">Se paketen från 1 500 kr →</a>
+        <a class="btn btn-line" href="/boka" data-book>Boka ett kostnadsfritt samtal</a>
+      </div>
+      <div class="price-tag"><span class="from"><small>Från</small>1 500 kr</span><p><b>Fast engångspris</b> exkl. moms.<br>Inga månadsavgifter till oss.</p></div>
+    </div>
+  </section>
+
+  <!-- Kundcase -->
+  <section class="section case-section" id="kundcase">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Kundcase</span>
+        <h2>Live exempel från en kund</h2>
+        <p class="lead">Cookie Munch i Borås tar emot beställningar och betalningar direkt på sin hemsida – och ser allt i sin egen adminpanel.</p>
+        <figure class="review review-case" id="review" hidden>
+          <div class="stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</div>
+          <blockquote id="review-quote"></blockquote>
+          <footer><img src="bilder/cookiemunch-logo.webp" srcset="bilder/cookiemunch-logo-96.webp 96w, bilder/cookiemunch-logo-144.webp 144w" sizes="48px" alt=""><div><b id="review-name"></b><span id="review-company"></span></div></footer>
+        </figure>
       </div>
       <div class="stage-wrap">
-        <div class="stage">
-          <a class="stage-link" href="https://cookiemunch.se" target="_blank" rel="noopener" aria-label="Besök Cookie Munch – en hemsida byggd av Sabimedia (öppnas i ny flik)">
-            <div class="shot shot-a"><div class="shot-bar"><i></i><i></i><i></i><span class="url">cookiemunch.se</span></div><div class="shot-view"><img src="bilder/cookiemunch-desktop.jpg" srcset="bilder/cookiemunch-desktop-480.webp 480w, bilder/cookiemunch-desktop-640.webp 640w, bilder/cookiemunch-desktop-960.webp 960w, bilder/cookiemunch-desktop-1440.webp 1440w" sizes="(max-width:560px) 88vw, (max-width:900px) 500px, (max-width:1240px) 40vw, 480px" alt="Cookie Munchs hemsida i datorn"></div></div>
-            <div class="shot shot-c"><div class="shot-view"><img src="bilder/cookiemunch-mobil.jpg" srcset="bilder/cookiemunch-mobil-200.webp 200w, bilder/cookiemunch-mobil-320.webp 320w, bilder/cookiemunch-mobil-480.webp 480w, bilder/cookiemunch-mobil-672.webp 672w" sizes="(max-width:560px) 27vw, 155px" alt="Cookie Munchs hemsida i mobilen"></div></div>
-            <div class="sticker">Live exempel</div>
-            <div class="case"><img src="bilder/cookiemunch-logo.webp" srcset="bilder/cookiemunch-logo-96.webp 96w, bilder/cookiemunch-logo-144.webp 144w" sizes="48px" alt=""><span><b>Cookie Munch, Borås</b><small>Webbshop med betalning &amp; admin · Besök sidan ↗</small></span></div>
-          </a>
+        <div class="stage desk">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="laptop-view auto-scroll" tabindex="0" role="region" aria-label="Cookie Munchs hemsida i datorn. Den scrollar av sig själv, och du kan också scrolla själv.">
+                <img src="bilder/cookiemunch-hel-1440.webp" srcset="bilder/cookiemunch-hel-800.webp 800w, bilder/cookiemunch-hel-1440.webp 1440w" sizes="(max-width:900px) 80vw, 720px" width="1440" height="3721" alt="Hela Cookie Munchs hemsida: startsida, kakor att köpa och sidfot">
+              </div>
+            </div>
+            <div class="laptop-deck" aria-hidden="true"><div class="deck"><span class="keys"></span><span class="trackpad"></span></div></div>
+          </div>
+          <div class="desk-table" aria-hidden="true"></div>
+          <div class="shot shot-c"><div class="shot-view auto-scroll"><img src="bilder/cookiemunch-mobil-hel-480.webp" width="480" height="4750" alt="Hela Cookie Munchs hemsida i mobilen"></div></div>
+          <div class="sticker">Live exempel</div>
+          <a class="case" href="https://cookiemunch.se" target="_blank" rel="noopener" aria-label="Besök Cookie Munch – en hemsida byggd av Sabimedia (öppnas i ny flik)"><img src="bilder/cookiemunch-logo.webp" srcset="bilder/cookiemunch-logo-96.webp 96w, bilder/cookiemunch-logo-144.webp 144w" sizes="48px" alt=""><span><b>Cookie Munch, Borås</b><small>Webbshop med betalning &amp; admin · Besök sidan ↗</small></span></a>
         </div>
         <a class="btn btn-ink stage-more" href="/kundcase-cookie-munch">Läs mer om kundcaset →</a>
       </div>
@@ -745,6 +1004,7 @@ html{scroll-padding-top:92px}
   </section>
 
   <!-- Features -->
+  <!-- bara-tjanster: "Det här ingår" visas bara på /tjanster och tas bort från startsidan av scripts/build-pages.py -->
   <section class="section" id="ingar">
     <div class="wrap">
       <div class="section-head">
@@ -801,6 +1061,7 @@ html{scroll-padding-top:92px}
       </div>
     </div>
   </section>
+  <!-- /bara-tjanster -->
 
   <!-- Examples -->
   <section class="section" id="exempel" style="padding-top:0">
@@ -808,7 +1069,7 @@ html{scroll-padding-top:92px}
       <div class="section-head">
         <span class="eyebrow">Exempel</span>
         <h2>Så kan din hemsida se ut.</h2>
-        <p class="lead">Behöver du en hemsida i Borås eller någon annanstans i Sverige? Som webbyrå bygger vi <a href="/branscher">hemsidor för helt olika branscher</a>. Här är tre exempel – alla med en egen design.</p>
+        <p class="lead">Behöver du en hemsida i Borås eller någon annanstans i Sverige? Som webbyrå bygger vi <a class="hl-link" href="/branscher">hemsidor för helt olika branscher</a>. Här är tre exempel – alla med en egen design.</p>
       </div>
       <div class="examples">
         <div class="ex">
@@ -825,30 +1086,6 @@ html{scroll-padding-top:92px}
         </div>
       </div>
       <div class="ex-foot"><p class="ex-note">Exempel med påhittade företag.</p><a class="btn btn-ink" href="/tjanster">Se våra tjänster →</a></div>
-    </div>
-  </section>
-
-  <!-- Trust -->
-  <section class="section" id="omdomen" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Kunderna om oss</span>
-        <h2>Det här kan du räkna med.</h2>
-        <p class="lead">Letar du efter bästa webbyrå för ditt företag? Kolla hur snabbt byrån svarar och vem som äger hemsidan. Hos oss får du svar inom 24 timmar och du äger allt.</p>
-      </div>
-      <div class="trust-grid" id="trust-grid">
-        <figure class="review" id="review" hidden>
-          <div class="stars" role="img" aria-label="5 av 5 stjärnor">★★★★★</div>
-          <blockquote id="review-quote"></blockquote>
-          <footer><img src="bilder/cookiemunch-logo.webp" srcset="bilder/cookiemunch-logo-96.webp 96w, bilder/cookiemunch-logo-144.webp 144w" sizes="48px" alt=""><div><b id="review-name"></b><span id="review-company"></span></div></footer>
-          <a class="review-link" href="/kundcase-cookie-munch">Läs hela kundcaset →</a>
-        </figure>
-        <div class="reply">
-          <div class="big">24 <small>tim</small></div>
-          <h3>Snabbt svar, varje gång</h3>
-          <p>Skickar du en förfrågan hör vi av oss inom ett dygn. Du blir aldrig lämnad utan svar.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -874,12 +1111,8 @@ html{scroll-padding-top:92px}
         </div>
         <div class="step"><h3>Första utkast</h3><p>Vi bygger hemsidan utifrån det vi har kommit överens om. Första utkastet får du inom 24 timmar.</p></div>
         <div class="step"><h3>Feedbackmöte</h3><p>Vi går igenom hemsidan tillsammans och du berättar vad som behöver ändras. Vi fångar upp feedbacken direkt – du behöver inte skriva några långa listor.</p></div>
-        <div class="step"><h3>Ändringsrunda</h3><p>Vi genomför ändringarna från feedbackmötet. Mindre justeringar utifrån den feedback vi kommit överens om ingår i paketet.</p></div>
+        <div class="step"><h3 class="step-h">Ändringsrunda <span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="tip-andring" aria-label="Vad ingår i en ändringsrunda?">i</button><span class="tip" id="tip-andring" role="tooltip"><b>Vad ingår i en ändringsrunda?</b>Mindre justeringar av text, bilder, färger, layout och design ingår. Nya sidor, funktioner eller större förändringar av projektets omfattning offereras separat.</span></span></h3><p>Vi genomför ändringarna från feedbackmötet. Mindre justeringar utifrån den feedback vi kommit överens om ingår i paketet.</p></div>
         <div class="step"><h3>Slutkontroll &amp; lansering</h3><p>Vi kontrollerar att allt fungerar och att du är nöjd. Innan publicering visar vi också hur du gör ändringar framöver – med Pro går vi igenom adminpanelen tillsammans, så att du vet hur du hanterar beställningar, bokningar och kunder. Först då publiceras hemsidan.</p></div>
-      </div>
-      <div class="change-note">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
-        <div><h3>Vad ingår i en ändringsrunda?</h3><p>Mindre justeringar av text, bilder, färger, layout och design ingår. Nya sidor, funktioner eller större förändringar av projektets omfattning offereras separat.</p></div>
       </div>
     </div>
   </section>
@@ -893,7 +1126,24 @@ html{scroll-padding-top:92px}
         <p class="lead">Vill du köpa hemsida till ditt företag? Sabi media är en webbyrå med fast pris och tydligt innehåll. Prisvärt, men aldrig slarvigt: innan något publiceras testar vi varje sida i mobil och dator, provar formulär och länkar och korrekturläser texterna. Välj den hemsida som passar din budget och hur ditt företag tar emot kunder.</p>
       </div>
       <div class="plans" id="plans"></div>
-      <p class="plan-extra"><b>Vill du ha något som inte ingår i paketet?</b> Då tar vi på Sabi fram en offert för tillägget och skräddarsyr funktionen efter dina behov.<br><b>Osäker på vilket paket som passar?</b> <a href="mailto:hej@sabimedia.se?subject=Vilket%20paket%20passar%20mig%3F">Skicka ett mejl till oss</a> , läs <a href="/vad-kostar-en-hemsida">Vad kostar en hemsida?</a> eller <a href="/vilket-paket">jämför paketen med exempel</a>.</p>
+      <div class="plan-help">
+        <div class="help-card help-card-dark">
+          <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <h3>Vill du ha något som inte ingår i paketet?</h3>
+          <p>Då tar vi på Sabi fram en offert för tillägget och skräddarsyr funktionen efter dina behov.</p>
+          <a class="btn btn-sm help-btn" href="mailto:hej@sabimedia.se?subject=Offert%20p%C3%A5%20ett%20till%C3%A4gg">Be om en offert →</a>
+        </div>
+        <div class="help-card">
+          <span class="help-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg></span>
+          <h3>Osäker på vilket paket som passar?</h3>
+          <p>Vi hjälper dig gärna att välja. Du kan också läsa på i lugn och ro.</p>
+          <ul class="help-links">
+            <li><a href="mailto:hej@sabimedia.se?subject=Vilket%20paket%20passar%20mig%3F">Skicka ett mejl till oss</a></li>
+            <li><a href="/vad-kostar-en-hemsida">Vad kostar en hemsida?</a></li>
+            <li><a href="/vilket-paket">Jämför paketen med exempel</a></li>
+          </ul>
+        </div>
+      </div>
       <!-- bara-hem -->
       <div class="compare-link"><a class="btn btn-ink" href="/priser#jamfor">Jämför paketen i detalj →</a><a class="btn btn-line" href="/priser#anpassa">Har du redan domän eller logga? Anpassa paketet och se ditt pris →</a></div>
       <!-- /bara-hem -->
@@ -969,10 +1219,28 @@ html{scroll-padding-top:92px}
           <p class="contact-sub">– med en egen hemsida.</p>
           <p class="lead">Berätta lite om ditt företag och vilket paket du är intresserad av. Vi återkommer inom 24 timmar med ett förslag – helt utan förpliktelser.</p>
           <div class="contact-alt" id="contact-alt"></div>
+          <div class="reply-clock">
+            <svg class="rc" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="rc-tail" gradientUnits="userSpaceOnUse" x1="8" y1="70" x2="60" y2="7"><stop offset="0" stop-color="#8ccfd3" stop-opacity="0"/><stop offset="1" stop-color="#cdeef0"/></linearGradient>
+                <filter id="rc-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <circle class="rc-track" cx="60" cy="60" r="53"/>
+              <g class="rc-ticks"><line class="rc-t rc-t6" x1="60.00" y1="20.00" x2="60.00" y2="13.00"/><line class="rc-t" x1="71.13" y1="18.47" x2="72.16" y2="14.60"/><line class="rc-t" x1="81.50" y1="22.76" x2="83.50" y2="19.30"/><line class="rc-t" x1="90.41" y1="29.59" x2="93.23" y2="26.77"/><line class="rc-t" x1="97.24" y1="38.50" x2="100.70" y2="36.50"/><line class="rc-t" x1="101.53" y1="48.87" x2="105.40" y2="47.84"/><line class="rc-t rc-t6" x1="100.00" y1="60.00" x2="107.00" y2="60.00"/><line class="rc-t" x1="101.53" y1="71.13" x2="105.40" y2="72.16"/><line class="rc-t" x1="97.24" y1="81.50" x2="100.70" y2="83.50"/><line class="rc-t" x1="90.41" y1="90.41" x2="93.23" y2="93.23"/><line class="rc-t" x1="81.50" y1="97.24" x2="83.50" y2="100.70"/><line class="rc-t" x1="71.13" y1="101.53" x2="72.16" y2="105.40"/><line class="rc-t rc-t6" x1="60.00" y1="100.00" x2="60.00" y2="107.00"/><line class="rc-t" x1="48.87" y1="101.53" x2="47.84" y2="105.40"/><line class="rc-t" x1="38.50" y1="97.24" x2="36.50" y2="100.70"/><line class="rc-t" x1="29.59" y1="90.41" x2="26.77" y2="93.23"/><line class="rc-t" x1="22.76" y1="81.50" x2="19.30" y2="83.50"/><line class="rc-t" x1="18.47" y1="71.13" x2="14.60" y2="72.16"/><line class="rc-t rc-t6" x1="20.00" y1="60.00" x2="13.00" y2="60.00"/><line class="rc-t" x1="18.47" y1="48.87" x2="14.60" y2="47.84"/><line class="rc-t" x1="22.76" y1="38.50" x2="19.30" y2="36.50"/><line class="rc-t" x1="29.59" y1="29.59" x2="26.77" y2="26.77"/><line class="rc-t" x1="38.50" y1="22.76" x2="36.50" y2="19.30"/><line class="rc-t" x1="48.87" y1="18.47" x2="47.84" y2="14.60"/></g>
+              <g class="rc-sweep" filter="url(#rc-glow)"><path d="M7.81 69.20A53 53 0 0 1 60 7"/><circle cx="60" cy="7" r="3.6"/></g>
+              <text class="rc-num" x="60" y="67.5" text-anchor="middle">24</text>
+              <g class="rc-done"><circle cx="99" cy="21" r="13"/><path d="M93.5 21.5l4 4 7.5-8"/></g>
+            </svg>
+            <div>
+              <div class="big">24 <small>tim</small></div>
+              <h3>Snabbt svar, varje gång</h3>
+              <p>Skickar du en förfrågan hör vi av oss inom ett dygn. Du blir aldrig lämnad utan svar.</p>
+            </div>
+          </div>
         </div>
         <form id="form" novalidate>
           <div class="pick">
-            <p class="step-t"><span>1</span>Välj dag och tid för ett kostnadsfritt samtal <small>(valfritt)</small></p>
+            <p class="step-t"><span>01</span>Välj dag och tid för ett kostnadsfritt samtal <small>(valfritt)</small></p>
             <div class="cal-top">
               <button class="cal-nav" id="prev" type="button" aria-label="Föregående månad">‹</button>
               <b id="month" aria-live="polite"></b>
@@ -984,7 +1252,7 @@ html{scroll-padding-top:92px}
             <p class="meet-note">Mötet sker via Microsoft Teams.</p>
             <p class="alt-time">Funkar inte tiderna? <a id="alt-mail" href="mailto:hej@sabimedia.se">Skicka ett mejl</a> så hittar vi en tid.</p>
           </div>
-          <p class="step-t"><span>2</span>Dina uppgifter</p>
+          <p class="step-t"><span>02</span>Dina uppgifter</p>
           <div class="two">
             <div class="field"><label for="f-name">Ditt namn <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f-company">Företag</label><input id="f-company" name="company" autocomplete="organization"></div>
@@ -1052,7 +1320,7 @@ const CONFIG = {
               "Tydliga knappar och kontaktvägar som gör det enklare för besökare att bli kunder",
               { text: "Utökad Google-anpassning för relevanta sökningar", href: "/grundlaggande-seo#utokad" }, "2 månaders support efter lansering"],
       fit: "Passar företag som vill använda sin hemsida aktivt för att skapa nya kundmöjligheter." },
-    { name: "Pro", example: "/exempel-pro", exampleLabel: "salong med bokning och webbshop", price: "4 300", quote: true, terms: "Engångskostnad · exkl. moms", kicker: "Sälj och boka direkt",
+    { name: "Pro", example: "/exempel-pro", exampleLabel: "butik", price: "4 300", quote: true, terms: "Engångskostnad · exkl. moms", kicker: "Sälj och boka direkt",
       tagline: "För dig som har större ambitioner eller behöver funktioner anpassade efter hur din verksamhet fungerar.",
       lead: "Allt i Business, plus:",
       items: ["Kompletta bokningssystem med kalender och tillgängliga tider", "Webbshop med produkter, varukorg och betalning",
@@ -1104,6 +1372,65 @@ document.addEventListener("toggle", e => {
   for (const o of d.parentElement.children) if (o !== d && o.tagName === "DETAILS" && o.open) o.open = false;
 }, true);
 
+/* Arbetsprocessen: steget närmast skärmens mitt dras in mot rubriken, de andra skjuts längre bort ju längre ifrån de är */
+(() => {
+  const list = document.querySelector("#sa-funkar-det .steps");
+  if (!list || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const steps = [...list.children], wide = matchMedia("(min-width:1101px)");
+  let ticking = false;
+  function update() {
+    ticking = false;
+    if (!wide.matches) { steps.forEach(st => { st.style.removeProperty("--off"); st.classList.remove("near"); }); return; }
+    const max = parseFloat(getComputedStyle(list).getPropertyValue("--stair-max")) || 140;
+    const mid = innerHeight * .45;
+    let best = null, bestD = Infinity;
+    steps.forEach(st => {
+      const r = st.getBoundingClientRect(), c = r.top + r.height / 2, d = Math.abs(c - mid);
+      if (d < bestD) { bestD = d; best = st; }
+      const k = Math.min(d / (innerHeight * .55), 1);
+      st.style.setProperty("--off", (k * max).toFixed(1) + "px");
+    });
+    steps.forEach(st => st.classList.toggle("near", st === best));
+  }
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  update();
+})();
+
+/* Info-knappar: klick visar och döljer förklaringen (för mobil), Esc stänger */
+document.querySelectorAll(".info").forEach(btn => {
+  btn.addEventListener("click", e => { e.stopPropagation(); btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
+});
+document.addEventListener("click", () => document.querySelectorAll('.info[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false")));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll('.info[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false")); });
+
+/* ---------- 24-timmarsklockan ---------- */
+// Kometen går ett varv (ett dygn) runt urtavlan, varje timme tänds när den passeras och räknaren går 00–24.
+// Sedan lyser ringen, svaret bockas av och allt börjar om. Spelas bara när kortet syns.
+document.querySelectorAll(".reply-clock").forEach(el => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const T = 6000, SWEEP = 4200, FADE = 450;
+  const sweep = el.querySelector(".rc-sweep"), num = el.querySelector(".rc-num"), ticks = [...el.querySelectorAll(".rc-t")];
+  let on = false, t0 = 0;
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function frame(now) {
+    if (!on) return;
+    const e = (now - t0) % T, p = ease(Math.min(e / SWEEP, 1)), out = e > T - FADE;
+    sweep.setAttribute("transform", `rotate(${p * 360} 60 60)`);
+    sweep.style.opacity = out ? 0 : 1;
+    num.textContent = String(Math.floor(p * 24)).padStart(2, "0");
+    ticks.forEach((tk, k) => tk.classList.toggle("lit", !out && p * 24 >= k));
+    el.classList.toggle("rc-full", e >= SWEEP && !out);
+    requestAnimationFrame(frame);
+  }
+  el.classList.add("rc-live");
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting && !on) { on = true; t0 = performance.now(); requestAnimationFrame(frame); }
+    else if (!en.isIntersecting) on = false;
+  }, { threshold: .3 }).observe(el);
+});
+
 /* ---------- Review ---------- */
 if (!$("#review")) {
   // sidan har inget omdöme
@@ -1112,8 +1439,6 @@ if (!$("#review")) {
   $("#review-name").textContent = CONFIG.review.name;
   $("#review-company").textContent = CONFIG.review.company;
   $("#review").hidden = false;
-} else {
-  $("#trust-grid")?.classList.add("solo");
 }
 
 /* ---------- Pricing ---------- */
@@ -1359,7 +1684,7 @@ $("#year").textContent = new Date().getFullYear();
 /* Subtila animationer: korten glider in när man scrollar fram till dem */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   document.documentElement.classList.add("js-anim");
-  const groups = [".section-head", ".features > *", ".examples > *", ".trust-grid > *", ".steps > *", ".change-note", ".plans > *", ".compare", ".own > *", ".faq > *", ".next-box", ...($(".hero") ? [".contact"] : [])];
+  const groups = [".section-head", ".features > *", ".examples > *", ".change-note", ".plans > *", ".compare", ".own > *", ".faq > *", ".next-box", ...($(".hero") ? [".contact"] : [])];
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) e.target.classList.add("in");
   }), { rootMargin: "0px 0px -8% 0px" });
@@ -1367,6 +1692,19 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   const reset = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) e.target.classList.remove("in");
   }));
+  // Arbetsprocessen spelas upp steg för steg: varje kort glider in, linjen fylls och numret bockas av.
+  // Kort som kommer in samtidigt får var sin fördröjning; på mobilen startar varje kort när det syns.
+  const stepIO = new IntersectionObserver(entries => {
+    let k = 0;
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.setProperty("--i", k++); e.target.classList.add("play"); }
+      else e.target.classList.remove("play");
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".steps > .step").forEach(st => {
+    st.querySelectorAll("li").forEach((li, j) => li.style.setProperty("--j", j));
+    stepIO.observe(st);
+  });
   groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
     el.classList.add("reveal");
     el.style.setProperty("--d", Math.min(i, 5) * 0.07 + "s");
@@ -1384,6 +1722,51 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   if (/^\/seo-tjanst/.test(location.pathname)) b.href = "/boka?tjanst=seo";
   const t = () => b.classList.toggle("show", scrollY > 320);
   addEventListener("scroll", t, { passive: true }); t();
+})();
+</script>
+<script>
+/* Datorns och mobilens skärmar scrollar sakta av sig själva. Rör man dem pausar det en stund */
+(() => {
+  const views = document.querySelectorAll(".auto-scroll");
+  if (!views.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  views.forEach(v => {
+    let pos = 0, dir = 1, last = 0, visible = false, paused = true, until = performance.now() + 1500;
+    const hold = () => { until = performance.now() + 4000; paused = true; };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(e => v.addEventListener(e, hold, { passive: true }));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(v);
+    const tick = t => {
+      const dt = Math.min(64, t - (last || t)) / 1000; last = t;
+      if (visible && t > until) {
+        if (paused) { pos = v.scrollTop; paused = false; }
+        const max = v.scrollHeight - v.clientHeight;
+        pos += dir * v.clientHeight * (dir > 0 ? .07 : .35) * dt;
+        if (pos >= max) { pos = max; dir = -1; until = t + 2000; }
+        else if (pos <= 0) { pos = 0; dir = 1; until = t + 2000; }
+        v.scrollTop = pos;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+})();
+/* Den som har bett om mindre rörelse ser bara första bilden ur videon */
+(() => { const v = document.querySelector(".hero-bg"); if (!v) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); return; }
+  /* Videon spelas i 60 % av sin vanliga fart, så vågorna rör sig lugnare */
+  v.defaultPlaybackRate = v.playbackRate = .6;
+  v.addEventListener("loadedmetadata", () => { v.playbackRate = .6; });
+})();
+</script>
+<script>
+/* Tjänster-menyn: den lilla videon laddas och spelas bara när menyn är öppen */
+(() => {
+  const li = document.querySelector(".nav .has-sub"), v = li && li.querySelector(".sub-video video");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const play = () => { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.playbackRate = .6; v.play().catch(() => {}); };
+  const stop = () => setTimeout(() => { if (!li.matches(":hover,:focus-within")) v.pause(); }, 300);
+  li.addEventListener("mouseenter", play); li.addEventListener("focusin", play);
+  li.addEventListener("mouseleave", stop); li.addEventListener("focusout", stop);
+  v.addEventListener("loadeddata", () => { v.playbackRate = .6; });
 })();
 </script>
 </body>

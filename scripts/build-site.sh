@@ -19,7 +19,8 @@ cp bilder/sabi-logo.png bilder/sabi-logo-bla.png bilder/cookiemunch-desktop.jpg 
    bilder/exempel-kladbutik.jpg bilder/exempel-restaurang.jpg bilder/exempel-stadforetag.jpg bilder/safiya.jpg \
    bilder/favicon-32.png bilder/favicon-96.png bilder/favicon-192.png bilder/apple-touch-icon.png bilder/ikon-512.png bilder/delningsbild.jpg site/bilder/
 # Mindre WebP-storlekar som används via srcset
-cp bilder/{sabi-logo,sabi-logo-bla,cookiemunch-desktop,cookiemunch-mobil,cookiemunch-logo,exempel-kladbutik,exempel-restaurang,exempel-stadforetag,safiya}-[0-9]*.webp site/bilder/
+cp bilder/{sabi-logo,sabi-logo-bla,cookiemunch-desktop,cookiemunch-hel,cookiemunch-mobil-hel,cookiemunch-mobil,cookiemunch-logo,exempel-kladbutik,exempel-restaurang,exempel-stadforetag,safiya}-[0-9]*.webp site/bilder/
+cp bilder/hero-video-1280.mp4 bilder/hero-video-1920.mp4 bilder/hero-video-poster.webp site/bilder/
 
 cp typsnitt/*.woff2 site/typsnitt/
 
@@ -45,7 +46,7 @@ def add(m):
     return f"{path}?v={code}"
 for page in glob.glob("site/*.html"):
     with open(page, encoding="utf-8") as f: html = f.read()
-    html = re.sub(r"(?<![\w/.-])(/?(?:bilder|typsnitt)/[\w.-]+\.(?:jpg|png|webp|woff2))(?:\?v=\w+)?", add, html)
+    html = re.sub(r"(?<![\w/.-])(/?(?:bilder|typsnitt)/[\w.-]+\.(?:jpg|png|webp|woff2|mp4))(?:\?v=\w+)?", add, html)
     with open(page, "w", encoding="utf-8") as f: f.write(html)
 PY
 

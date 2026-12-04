@@ -23,10 +23,10 @@ def next_step(h, p, btns):
 
 def cookie_munch():
     """Exemplet och omdömet från startsidan, samlade i en egen sektion."""
-    stage = re.search(r'        <div class="stage">.*?\n        </div>\n', src, re.S)
-    review = re.search(r'        <figure class="review".*?</figure>\n', src, re.S)
+    stage = re.search(r'        <div class="stage[^"]*">.*?\n        </div>\n', src, re.S)
+    review = re.search(r'        <figure class="review[^"]*".*?</figure>\n', src, re.S)
     if not stage or not review: raise SystemExit("build-pages: Cookie Munch-exemplet saknas")
-    review = re.sub(r'\s*<a class="review-link".*?</a>', "", review.group(0))
+    review = re.sub(r'\s*<a class="review-link".*?</a>', "", review.group(0)).replace(" review-case", "")
     return f'''  <section class="section" id="cookie-munch" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
@@ -72,7 +72,7 @@ BYGG = '''  <section class="section band" id="anpassa">
       <form class="calc" id="anpassa-form" aria-describedby="anpassa-result">
         <div>
           <fieldset>
-            <legend>1. Välj paket</legend>
+            <legend>01 Välj paket</legend>
             <div class="calc-plans">
               <label class="calc-opt"><input type="radio" name="paket" value="Start" data-price="1500" data-avtal="700"><span><b>Start</b><small>1 500 kr</small></span></label>
               <label class="calc-opt"><input type="radio" name="paket" value="Business" data-price="2800" data-avtal="1300" checked><span><b>Business</b><small>2 800 kr</small></span></label>
@@ -80,12 +80,12 @@ BYGG = '''  <section class="section band" id="anpassa">
             </div>
           </fieldset>
           <fieldset style="margin-top:18px">
-            <legend>2. Ingår i paketet, kryssa ur det du redan har</legend>
+            <legend>02 Ingår i paketet, kryssa ur det du redan har</legend>
             <label class="calc-opt"><input type="checkbox" name="ingar" value="domän" data-price="250" data-label="Hjälp med domän, webbhotell och e-post" checked><span><b>Hjälp med domän, webbhotell och e-post</b><small>Har du redan en adress och e-post? Kryssa ur.</small></span><span class="calc-cost">−250 kr</span></label>
             <label class="calc-opt"><input type="checkbox" name="ingar" value="logotyp" data-price="300" data-label="Logotyp och företagsfärger" checked><span><b>Enklare logotyp och företagsfärger</b><small>Har du redan en logga? Kryssa ur.</small></span><span class="calc-cost">−300 kr</span></label>
           </fieldset>
           <fieldset style="margin-top:18px">
-            <legend>3. Lägg till om du vill</legend>
+            <legend>03 Lägg till om du vill</legend>
             <label class="calc-opt"><input type="checkbox" name="tillagg" value="avtal" data-label="Uppdateringsavtal, per år"><span><b>Uppdateringsavtal</b><small>Underhåll och 4 mindre ändringar per år, och timpris 200 kr i stället för 400 kr. Faktureras årsvis.</small></span><span class="calc-cost" id="avtal-cost">+1 300 kr/år</span></label>
             <label class="calc-opt"><input type="checkbox" name="tillagg" value="seo" data-label="SEO-tjänst"><span><b>Omfattande SEO-arbete</b><small>För dig som vill synas på fler sökningar än företagsnamnet: sökord, konkurrentanalys, lokal synlighet och uppföljning. <a href="/seo-tjanst">Läs om SEO-tjänsten</a></small></span><span class="calc-cost">Enligt offert</span></label>
           </fieldset>
@@ -139,7 +139,7 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
     <div class="wrap faq-grid">
       <div class="section-head" style="margin:0">
         <span class="eyebrow">Webbyrå · Priser</span>
-        <h2>Vad kostar en hemsida till företag?</h2>
+        <h2>Vad kostar en hemsida för ditt företag?</h2>
         <p class="lead">Vi är en webbyrå med fast pris. Hos oss kostar en hemsida från 1&nbsp;500&nbsp;kr med Start, från 2&nbsp;800&nbsp;kr med Business och från 4&nbsp;300&nbsp;kr med Pro. Priset är en engångskostnad exklusive moms.</p>
       </div>
       <div class="faq">
@@ -154,21 +154,6 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
         <details><summary>Måste jag begära offert?</summary><p>Nej, inte för Start och Business. Där gäller paketpriset, och innan vi börjar får du ett fast pris att godkänna. Offert behövs bara för Pro och för tillägg som inte ingår i något paket. Den kostar inget.</p></details>
         <details><summary>Hur räknar jag ut vad hemsidan kostar totalt?</summary><p>Lägg ihop priset för hemsidan med domän och webbhotell under några år, och eventuella månadsavgifter. <a href="/vad-kostar-en-hemsida">Så räknar du ut totalkostnaden</a> eller läs om <a href="/hemsida-utan-manadskostnad">hemsida utan månadskostnad</a>.</p></details>
       </div>
-    </div>
-  </section>
-  <section class="section band" id="ingar-inte">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Ärligt</span>
-        <h2>Det här ingår inte.</h2>
-        <p class="lead">Ett lågt pris ska gå att lita på. Därför säger vi rakt ut vad varje paket inte innehåller. Behöver du det, finns det i nästa paket eller som tillägg till fast pris.</p>
-      </div>
-      <div class="own">
-        <div class="own-card"><span class="tag-name tag-no">Start</span><h3>Ingår inte i Start</h3><p>Fler än 4 sidor, formulär för bokning, offert eller beställning, kundomdömen, betalning och adminpanel. Support i 1 månad.</p></div>
-        <div class="own-card"><span class="tag-name tag-no">Business</span><h3>Ingår inte i Business</h3><p>Bokningssystem med kalender, betalning på sidan, webbshop, kundkonton och adminpanel. Support i 2 månader.</p></div>
-        <div class="own-card"><span class="tag-name tag-no">Pro</span><h3>Bestäms i offerten</h3><p>Integrationer med andra system och specialfunktioner prissätts efter vad du behöver. Du godkänner priset innan vi börjar.</p></div>
-      </div>
-      <div class="link-row"><a class="btn btn-ink" href="/priskalkylator">Räkna ut ditt paket →</a></div>
     </div>
   </section>
   <section class="section" id="tillagg">
@@ -295,7 +280,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .calc-plans .calc-opt{position:relative}
 .calc-plans .calc-opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .calc-plans .calc-opt:has(input:checked){background:var(--plum);color:#fff;border-color:var(--plum)}
-.calc-plans .calc-opt:has(input:checked) small{color:#d9cfdc}
+.calc-plans .calc-opt:has(input:checked) small{color:#c8d9de}
 .calc-lines{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:.95rem}
 .calc-lines li{display:flex;justify-content:space-between;gap:12px}
 .calc-lines li.off{color:var(--ink-soft);text-decoration:line-through}
@@ -326,7 +311,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 
 # Jämförelsetabellen finns bara på /priser, knappen dit bara på startsidan
 def only(text, keep):
-    for tag in ("bara-hem", "bara-priser"):
+    for tag in ("bara-hem", "bara-priser", "bara-tjanster"):
         text, n = re.subn(r"[ \t]*<!-- %s\b.*?-->\n(.*?)[ \t]*<!-- /%s -->\n" % (tag, tag), (lambda m: m[1]) if tag == keep else "", text, flags=re.S)
         if n > 1: raise SystemExit("build-pages: dubbla märken " + tag)
     return text
@@ -444,7 +429,7 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .demo-col{display:grid;gap:12px;align-content:start}
 .demo-label{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .demo-note{margin:0;font-size:.82rem;color:var(--ink-soft)}
-.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 .72rem/1 var(--body);font-style:normal;vertical-align:middle;margin-left:6px;flex:none;box-shadow:0 0 0 3px rgba(96,97,182,.18)}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:700 .72rem/1 var(--body);font-style:normal;vertical-align:middle;margin-left:6px;flex:none;box-shadow:0 0 0 3px rgba(43,116,132,.18)}
 .demo-key{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .demo-key li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;color:var(--ink-soft)}
 .demo-key .pin{margin:0}
@@ -463,7 +448,7 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .share{position:relative;background:#e9e4dc;border-radius:18px;padding:18px;display:grid;gap:8px;justify-items:end}
 .share-bubble{background:#00105B;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:.88rem;max-width:85%}
 .share-card{width:85%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px -16px rgba(0,0,0,.4)}
-.share-img{height:110px;background:linear-gradient(135deg,#EFE7F6,#C9B5E0 55%,#6061B6);display:grid;place-items:center}
+.share-img{height:110px;background:linear-gradient(135deg,#e4f0f2,#8ccfd3 55%,#2b7484);display:grid;place-items:center}
 .share-img span{font-family:var(--display);font-weight:700;color:#fff;font-size:1.15rem;text-shadow:0 2px 10px rgba(0,0,0,.25)}
 .share-text{display:grid;gap:2px;padding:10px 12px;font-size:.82rem}
 .share-text small{color:#6b6b6b;font-size:.72rem}
@@ -471,10 +456,10 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .share-text span{color:#555}
 .pin-abs{position:absolute;left:10px;top:10px;margin:0}
 .phone-demo{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,48px);align-items:center;margin-top:clamp(22px,3vw,32px)}
-.phone{width:260px;border-radius:34px;background:#fff;border:8px solid #1b1620;box-shadow:0 30px 60px -30px rgba(15,15,20,.5);overflow:hidden;font-size:.82rem}
+.phone{width:260px;border-radius:34px;background:#fff;border:8px solid #0b1a23;box-shadow:0 30px 60px -30px rgba(15,15,20,.5);overflow:hidden;font-size:.82rem}
 .phone-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee}
 .phone-top b{font-family:var(--display)}
-.phone-menu{width:16px;height:2px;background:#1b1620;box-shadow:0 5px 0 #1b1620,0 -5px 0 #1b1620}
+.phone-menu{width:16px;height:2px;background:#0b1a23;box-shadow:0 5px 0 #0b1a23,0 -5px 0 #0b1a23}
 .phone-hero{padding:16px 14px;background:#fbf3e4;display:grid;gap:8px}
 .phone-hero h4{margin:0;font-family:var(--display);font-size:1.25rem;line-height:1.15;letter-spacing:-.02em}
 .phone-hero p{margin:0;color:#555}
@@ -482,9 +467,9 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .phone-btn .pin{background:#fff;color:var(--accent)}
 .phone-facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 14px}
 .phone-facts span{display:grid;font-size:.7rem;color:#666;background:#f6f3ee;border-radius:8px;padding:6px}
-.phone-facts b{font-size:.74rem;color:#1b1620}
+.phone-facts b{font-size:.74rem;color:#0b1a23}
 .phone-facts .pin{position:absolute;right:6px;top:-8px;margin:0}
-.phone-img{height:90px;margin:0 14px 16px;border-radius:12px;background:linear-gradient(135deg,#EFE7F6,#C9B5E0 55%,#6061B6)}
+.phone-img{height:90px;margin:0 14px 16px;border-radius:12px;background:linear-gradient(135deg,#e4f0f2,#8ccfd3 55%,#2b7484)}
 @media (max-width:860px){.seo-demo{grid-template-columns:1fr}.phone-demo{grid-template-columns:1fr;justify-items:center}}
 .center-head{text-align:center;margin-left:auto;margin-right:auto}
 .center-head .lead{margin-left:auto;margin-right:auto}
@@ -496,7 +481,7 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .anno-note small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep)}
 .anno-note h3{font-size:1rem;margin:.1rem 0 .2rem}
 .anno-note p{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-soft)}
-.anno-num{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font:700 .75rem/1 var(--body);box-shadow:0 0 0 3px rgba(96,97,182,.18)}
+.anno-num{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font:700 .75rem/1 var(--body);box-shadow:0 0 0 3px rgba(43,116,132,.18)}
 .anno-lines{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
 .anno-lines path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4}
 .anno-lines circle{fill:var(--accent)}
@@ -600,19 +585,19 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .mx-days,.mx-slots{display:flex;flex-wrap:wrap;gap:6px}
 .mx-days span{text-align:center;font-size:.7rem;line-height:1.25;border:1px solid #e3dbcf;border-radius:8px;padding:5px 8px}
 .mx-slots span{font-size:.75rem;border:1.5px solid #d8c7cf;border-radius:8px;padding:5px 9px}
-.mx-days .on,.mx-slots .on{background:#6061B6;border-color:#6061B6;color:#fff}
+.mx-days .on,.mx-slots .on{background:#2b7484;border-color:#2b7484;color:#fff}
 .mx-days .off,.mx-slots .off{opacity:.35;text-decoration:line-through}
 .mx-pay{flex-direction:row!important;justify-content:space-between;align-items:center;flex-wrap:wrap;background:#faf5f8!important;font-size:.82rem}
-.mx-paybtns{display:flex;gap:6px}.mx-paybtns span{font-size:.72rem;font-weight:700;border:1px solid #e5dfec;background:#fff;border-radius:8px;padding:5px 9px}
+.mx-paybtns{display:flex;gap:6px}.mx-paybtns span{font-size:.72rem;font-weight:700;border:1px solid #dce7eb;background:#fff;border-radius:8px;padding:5px 9px}
 .mx-shop{flex-direction:row!important;align-items:stretch}
 .mx-prod{flex:1;display:grid;gap:3px;font-size:.76rem}
 .mx-img{display:block;height:58px;border-radius:10px}
-.mx-img.a{background:linear-gradient(160deg,#EFE7F6,#C9B5E0)}.mx-img.b{background:linear-gradient(160deg,#f6e7c8,#e0b56a)}.mx-img.c{background:linear-gradient(160deg,#e6e0f3,#a99bd1)}
+.mx-img.a{background:linear-gradient(160deg,#e4f0f2,#8ccfd3)}.mx-img.b{background:linear-gradient(160deg,#f6e7c8,#e0b56a)}.mx-img.c{background:linear-gradient(160deg,#e6e0f3,#a99bd1)}
 .mx-prod small{color:#6b6157}
-.mx-add{font-size:.68rem;font-weight:700;text-align:center;background:#6061B6;color:#fff;border-radius:7px;padding:5px}
+.mx-add{font-size:.68rem;font-weight:700;text-align:center;background:#2b7484;color:#fff;border-radius:7px;padding:5px}
 .mx-sms{flex-direction:row!important;align-items:center;background:#f3f3f5!important}
 .mx-bubble{flex:1;background:#e5e5ea;border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:.78rem;color:#1c1c1e}
-.mx-admin{background:#1b1620!important;color:#EFE7F6;border-color:#1b1620!important}
+.mx-admin{background:#0b1a23!important;color:#e4f0f2;border-color:#0b1a23!important}
 .mx-admin .mx-h{color:#fff}
 .mx-arow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.76rem;background:rgba(255,255,255,.06);border-radius:8px;padding:6px 9px}
 .mx-arow em{font-style:normal;font-size:.66rem;font-weight:700;border-radius:99px;padding:3px 8px}
@@ -656,7 +641,7 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .mk2-stat strong{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;line-height:1.05;color:var(--ink-soft)}
 .mk2-stat span{font-size:.85rem;color:var(--ink-soft)}
 .mk2-stat.sabi{background:var(--plum);box-shadow:0 20px 40px -24px rgba(0,16,91,.7)}
-.mk2-stat.sabi small,.mk2-stat.sabi span{color:#C9B5E0}
+.mk2-stat.sabi small,.mk2-stat.sabi span{color:#8ccfd3}
 .mk2-stat.sabi strong{color:#fff;font-size:clamp(2.2rem,5vw,3.2rem)}
 .mk2-vs{font-size:.85rem;color:var(--ink-soft);font-style:italic}
 .mk2-save{display:grid;justify-items:center;text-align:center}
@@ -664,10 +649,10 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .mk2-save span{font-size:.85rem;font-weight:600;color:var(--ink)}
 .ps{position:relative;height:110px;margin:34px 12px 6px}
 .ps-line{position:absolute;left:0;right:0;top:46px;height:4px;border-radius:99px;background:var(--line)}
-.ps-zone{position:absolute;left:-8px;top:22px;height:52px;border-radius:14px;background:rgba(96,97,182,.1);border:1.5px dashed rgba(96,97,182,.55)}
+.ps-zone{position:absolute;left:-8px;top:22px;height:52px;border-radius:14px;background:rgba(43,116,132,.1);border:1.5px dashed rgba(43,116,132,.55)}
 .ps-zone span{position:absolute;left:10px;top:-24px;font-size:.78rem;font-weight:700;color:var(--accent-deep);white-space:nowrap}
 .ps-sabi,.ps-other{position:absolute;top:48px;transform:translate(-50%,-50%)}
-.ps-sabi i{display:block;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #fff,0 4px 10px rgba(96,97,182,.5)}
+.ps-sabi i{display:block;width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #fff,0 4px 10px rgba(43,116,132,.5)}
 .ps-other i{display:block;width:12px;height:12px;border-radius:50%;background:#b9b1a6;box-shadow:0 0 0 3px #fff}
 .ps-other b{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:.78rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .ps-end{position:absolute;top:84px;font-size:.72rem;color:var(--ink-soft)}
@@ -690,7 +675,7 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .pt-panel{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(232,225,215,.9);border-radius:var(--radius);padding:clamp(18px,3vw,30px);box-shadow:0 24px 50px -36px rgba(15,15,20,.35)}
 .pt-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,48px)}
 .pt-list li{position:relative;padding:14px 0 14px 40px;border-bottom:1px solid var(--line);color:var(--ink-soft);line-height:1.5}
-.pt-list li::before{content:"";position:absolute;left:0;top:13px;width:26px;height:26px;border-radius:50%;background:rgba(96,97,182,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300105B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.pt-list li::before{content:"";position:absolute;left:0;top:13px;width:26px;height:26px;border-radius:50%;background:rgba(43,116,132,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300105B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 10 17 19 7'/%3E%3C/svg%3E") center/14px no-repeat}
 .pt-list b{display:block;color:var(--ink);font-family:var(--display);font-size:1.02rem;margin-bottom:2px}
 .pt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-size:.92rem;color:var(--ink-soft)}
 @media (max-width:700px){.pt-list{grid-template-columns:1fr}}
@@ -706,8 +691,8 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .check-list li::before{content:none}
 .check-list label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;border-radius:14px}
 .check-list input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
-.check-list li:has(input:checked){border-color:var(--accent);background:rgba(96,97,182,.05)}
-.check-list li:has(input:checked) span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(96,97,182,.5)}
+.check-list li:has(input:checked){border-color:var(--accent);background:rgba(43,116,132,.05)}
+.check-list li:has(input:checked) span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(43,116,132,.5)}
 .check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .check-head p{margin:0;font-weight:700;font-family:var(--display);font-size:1.1rem}
 .check-btns{display:flex;gap:8px}
