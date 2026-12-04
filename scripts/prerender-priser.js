@@ -17,7 +17,9 @@ for (const file of ["site/index.html", "site/priser.html"]) {
   const code = cut(html, "const CONFIG = {", "const $ =")
     + cut(html, "const esc =", "\n")
     + "\n" + cut(html, "if ($(\"#plans\")) {", "if (CONFIG.booking)");
-  vm.runInNewContext(code, { $: s => els[s] ?? null });
+  // $(".hero") säger om det är startsidan (där vissa texter är kortare)
+  const hero = html.includes('<section class="hero"') ? {} : null;
+  vm.runInNewContext(code, { $: s => s === ".hero" ? hero : els[s] ?? null });
   for (const id of ids) {
     const content = els["#" + id].innerHTML || els["#" + id].textContent;
     if (!content) throw new Error(`prerender-priser: #${id} blev tom i ${file}`);
