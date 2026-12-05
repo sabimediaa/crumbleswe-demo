@@ -4,6 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Kontaktformuläret kopieras från startsidan till de fristående sidorna
+python3 scripts/sync-kontakt.py
+
 rm -rf site
 mkdir -p site/bilder site/typsnitt
 
