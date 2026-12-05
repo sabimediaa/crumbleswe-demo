@@ -28,7 +28,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sabimedia – hemsidor för småföretag från 1 500 kr">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://sabimedia.se/om-oss", "mainEntity": {"@id": "https://sabimedia.se/#foretag", "@type": "ProfessionalService", "name": "Sabimedia", "alternateName": ["Sabi media", "Sabi"], "description": "Webbyrå i Borås som bygger hemsidor åt småföretag i hela Sverige.", "address": {"@type": "PostalAddress", "addressLocality": "Borås", "addressCountry": "SE"}, "email": "hej@sabimedia.se", "founder": {"@type": "Person", "name": "Safiya Ibrahim", "jobTitle": "Grundare, affärsutvecklare och lead developer", "image": "https://sabimedia.se/bilder/safiya.jpg"}, "employee": [{"@type": "Person", "name": "Warda", "jobTitle": "Head of design och user experience"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://sabimedia.se/om-oss", "mainEntity": {"@id": "https://sabimedia.se/#foretag", "@type": "ProfessionalService", "name": "Sabimedia", "alternateName": ["Sabi media", "Sabi"], "description": "Webbyrå i Borås som bygger hemsidor åt småföretag i hela Sverige.", "address": {"@type": "PostalAddress", "addressLocality": "Borås", "addressCountry": "SE"}, "email": "hej@sabimedia.se", "founder": {"@type": "Person", "name": "Safiya Ibrahim", "jobTitle": "Grundare, lead developer och SEO-specialist", "image": "https://sabimedia.se/bilder/safiya.jpg"}, "employee": [{"@type": "Person", "name": "Warda Ahmed", "jobTitle": "Head of design och user experience"}]}}</script>
 <link rel="preload" href="typsnitt/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -116,9 +116,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area
 .intro-accent{display:block;color:var(--accent-2)}
 .intro-sub{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.45rem);color:var(--ink-soft);margin:.2rem 0 0}
 .intro p:not(.intro-sub){color:var(--ink-soft);font-size:1.08rem;max-width:60ch;margin:0}
-.avatars{display:flex;justify-content:center;margin-top:.8rem}
-.avatars img,.avatars span{width:68px;height:68px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--accent),0 10px 24px -12px rgba(15,15,20,.35);object-fit:cover;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--display);font-weight:700;font-size:1.7rem}
-.avatars > * + *{margin-left:-14px}
 .intro-down{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--accent);margin-top:.2rem;animation:bob 1.8s ease-in-out infinite}
 .intro-down svg{width:24px;height:24px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -128,21 +125,51 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area
 .values p{color:var(--ink-soft);margin:0}
 .team-wrap{display:grid;gap:1rem;margin-bottom:clamp(56px,8vw,96px)}
 .sec-h{font-size:clamp(2rem,4.4vw,3.2rem);margin:0 0 1rem}
-.team{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.member{display:flex;align-items:center;gap:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.team{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}
+/* Teamet: bilden centrerad överst och namn och titel under */
+.member{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .member-photo{flex:none;width:96px;height:96px;border-radius:50%;padding:3px;background:var(--accent)}
 .member-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--paper);display:block}
 .member-initial{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--display);font-weight:700;font-size:2.4rem;padding:0;box-shadow:inset 0 0 0 3px var(--accent)}
+/* Safiyas bild visas hel, utan rund beskärning */
+/* Som ett fotokort: en smal ram runt bilden och en tjockare del nedtill där texten står */
+.member-foto{padding:10px 10px 30px;gap:22px;justify-content:flex-start}
+.member-bild{width:100%}
+.member-bild img{display:block;width:100%;height:auto;border-radius:calc(var(--radius) - 10px)}
+.member-foto > div:last-child{padding:0 clamp(10px,2vw,18px)}
+/* Ett kort per rad: bilden överst och texten under, bredare än bilden */
+@media (min-width:821px){
+  .member-foto .member-bild{width:300px}
+  .member-foto > div:last-child{max-width:720px}
+}
+/* Platshållare tills Warda har en bild: samma format som Safiyas foto, i sajtens färger */
+.member-plats{aspect-ratio:1;display:grid;border-radius:calc(var(--radius) - 10px);background:linear-gradient(160deg,#eef6f8 0%,var(--accent-soft) 55%,#cfe5e9 100%);overflow:hidden}
+.member-plats svg{display:block;width:100%;height:100%}
+.member-plats .mp-ring{fill:none;stroke:rgba(43,116,132,.22);stroke-width:1.5;stroke-dasharray:4 7}
+.member-plats .mp-skugga{fill:var(--lavender);opacity:.55}
+.member-plats .mp-kropp{fill:var(--accent)}
+.member-plats .mp-huvud{fill:var(--accent-2)}
+.member-plats .mp-glans{fill:rgba(255,255,255,.22)}
+.member-plats .mp-prick{fill:var(--lavender)}
+.member-plats .mp-ruta{fill:none;stroke:var(--accent);stroke-width:2.5}
+.member-bio{color:var(--ink-soft);font-size:.97rem;line-height:1.6;margin:.9rem 0 0}
 .member h3{font-size:1.35rem}
 .member .role{color:var(--ink-soft);margin:.2rem 0 0}
 .company{display:grid;gap:1rem;margin-bottom:clamp(56px,8vw,96px)}
-.company-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
-.company-grid div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-.company-grid dt{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-.company-grid dd{margin:4px 0 0;font-weight:600;overflow-wrap:anywhere}
-.company-grid a{color:var(--ink)}
-@media (max-width:820px){.values,.team,.company-grid{grid-template-columns:1fr}}
-@media (min-width:821px) and (max-width:1000px){.company-grid{grid-template-columns:repeat(2,1fr)}}
+/* Ett kort med två kolumner. Varje uppgift står på en egen rad: etikett till vänster, värde till höger */
+.company-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.company-col{padding:clamp(22px,3vw,32px)}
+.company-col + .company-col{border-left:1px solid var(--line)}
+.company-col h3{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);margin:0 0 .6rem}
+.company-col dl{margin:0}
+.company-col dl div{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr);gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.company-col dl div:first-child{border-top:0}
+.company-col dt{color:var(--ink-soft);font-size:.95rem}
+.company-col dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.company-col a{color:var(--accent);text-decoration:none}
+.company-col a:hover{text-decoration:underline}
+@media (max-width:820px){.company-col + .company-col{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:820px){.values,.team,.company-card{grid-template-columns:1fr}}
 @media (max-width:600px){.page{padding-top:28px;padding-bottom:56px}}
 .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-soft);max-width:60ch;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -153,7 +180,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .contact p{margin:0}
 .form-note a{color:var(--accent-deep)}
 /* ---------- Contact ---------- */
-.contact{background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
+/* kontakt-css start */
+/* Kontaktrutan: stadskvarteret i sajtens färger som bakgrund, med en mörk ton över så att texten syns tydligt */
+.contact{background:linear-gradient(100deg,rgba(14,34,48,.92) 0%,rgba(14,34,48,.78) 45%,rgba(14,34,48,.4) 100%),var(--plum) url("bilder/kontakt-kvarter.webp") center/cover no-repeat;color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
 .contact h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.8rem 0 1rem}
 .contact .eyebrow{color:#8ccfd3}
 .contact .lead{color:#8ccfd3}
@@ -169,78 +198,41 @@ form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radiu
 .field textarea{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-note{font-size:.85rem;color:var(--ink-soft)}
-.reply-note{display:flex;align-items:center;gap:.6rem;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:12px;padding:.7rem .9rem}
+.reply-note{display:flex;align-items:center;gap:.8rem;margin:0 0 .4rem;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
 .reply-note svg{width:20px;height:20px;flex:none;color:var(--ink)}
+.reply-foto{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover}
+/* Safiyas mejl under texten, längst till höger */
+.reply-txt{flex:1;display:grid;justify-items:start;gap:.1rem;line-height:1.35}
+.reply-txt a{justify-self:end}
+.reply-txt a{color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none}
+.reply-txt a:hover{text-decoration:underline}
 .form-error{font-size:.9rem;font-weight:600;color:var(--accent-deep)}
 .field .req{color:var(--accent)}
 .field .opt{font-weight:400;color:var(--ink-soft)}
 .svc{border:0;margin:0;padding:0;min-width:0}
 .svc legend{padding:0;margin-bottom:.5rem;font-weight:600;font-size:.9rem}
-.svc-opts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+/* Vad vill du ha hjälp med: knappar som man kan välja en eller båda av */
+.svc-chips{display:flex;flex-wrap:wrap;gap:10px}
+.svc-chip{position:relative;display:inline-flex;align-items:center;padding:.75rem 1.4rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer;user-select:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.svc-chip:hover{border-color:var(--accent)}
+.svc-chip:active{transform:scale(.97)}
+.svc-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.svc-chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.svc-chip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.svc-chip{transition:none}}
 .check{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.9rem;cursor:pointer;width:fit-content}
 .check input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-/* Formulärets val: en rad med reglage för "Jag har redan en hemsida" och två klickbara kort för tjänsterna */
-.toggle-row,.opt-card{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
-.toggle-row:hover,.opt-card:hover{border-color:#b9ccd2}
-.toggle-row input,.opt-card input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.toggle-row:has(input:focus-visible),.opt-card:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.opt-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent-2);flex:none;transition:background-color .2s ease,color .2s ease}
-.opt-ico svg{width:18px;height:18px}
-.tr-txt{flex:1;font-weight:600;font-size:.92rem}
-.sw{position:relative;width:42px;height:24px;border-radius:999px;background:#cbdbe0;flex:none;transition:background-color .2s ease}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(11,26,35,.3);transition:transform .2s cubic-bezier(.3,1.3,.5,1)}
-.svc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.oc-txt{display:grid;gap:1px;line-height:1.25}
-.oc-txt b{font-size:.95rem}
-.oc-txt small{font-size:.8rem;font-weight:500;color:var(--ink-soft)}
-.oc-mark{display:grid;place-items:center;width:22px;height:22px;margin-left:auto;border-radius:50%;border:1.5px solid #b9ccd2;flex:none;transition:background-color .2s ease,border-color .2s ease}
-.oc-mark::after{content:"";width:9px;height:5px;margin-top:-2px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
-/* Valt läge */
-.toggle-row:has(input:checked),.opt-card:has(input:checked){border-color:var(--accent);background:#f3f8fa;box-shadow:0 10px 24px -18px rgba(0,16,91,.55)}
-.toggle-row:has(input:checked) .opt-ico,.opt-card:has(input:checked) .opt-ico{background:var(--accent);color:#fff}
-.toggle-row:has(input:checked) .sw{background:var(--accent)}
-.toggle-row:has(input:checked) .sw::after{transform:translateX(18px)}
-.opt-card:has(input:checked) .oc-mark{background:var(--accent);border-color:var(--accent)}
-.opt-card:has(input:checked) .oc-mark::after{transform:rotate(-45deg) scale(1)}
-@media (max-width:520px){.svc-opts{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.toggle-row,.opt-card,.opt-ico,.sw,.sw::after,.oc-mark,.oc-mark::after{transition:none}}
 .field input[aria-invalid="true"]{border-color:var(--accent);background:#f0f6f8}
 .field-error{font-size:.82rem;font-weight:600;color:var(--accent-deep)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 form button[disabled]{opacity:.7;cursor:wait}
 .sent{display:grid;gap:.6rem;text-align:center;padding:30px 10px}
 .sent h3{font-size:1.6rem}
-@media (max-width:860px){.contact{grid-template-columns:1fr}}
+@media (max-width:860px){.contact{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(14,34,48,.9),rgba(14,34,48,.7)),var(--plum) url("bilder/kontakt-kvarter-900.webp") center/cover no-repeat}}
 @media (max-width:480px){.two{grid-template-columns:1fr}}
+/* kontakt-css slut */
 /* Tillgänglighet: platshållartext med tillräcklig kontrast */
 ::placeholder{color:#66767d;opacity:1}
-/* Kalender överst i kontaktformuläret */
-.pick{display:grid;gap:12px;padding-bottom:18px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-.step-t{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.02em;margin:0}
-.step-t span{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-family:var(--body);font-size:.8rem;font-weight:700;flex:none}
-.step-t small{font-family:var(--body);font-weight:500;font-size:.82rem;color:var(--ink-soft);letter-spacing:0}
-.cal-top{display:flex;align-items:center;justify-content:space-between}
-.cal-top b{font-size:1rem;text-transform:capitalize}
-.cal-nav{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:1.1rem;line-height:1}
-.cal-nav:disabled{opacity:.35;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.cal .dow{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:.2rem 0}
-.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--accent-soft);font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s}
-.cal button:hover:not(:disabled){background:var(--accent-soft)}
-.cal button:disabled{background:transparent;color:#66767d;text-decoration:line-through;text-decoration-color:rgba(113,106,117,.45);cursor:default;font-weight:400}
-.cal button.today{box-shadow:inset 0 0 0 1.5px var(--line)}
-.cal button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.slots button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:.55rem 0;font-weight:600;font-size:.9rem;cursor:pointer}
-.slots button:hover{border-color:var(--ink)}
-.slots button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.hint{color:var(--ink-soft);font-size:.92rem}
-.meet-note{font-size:.9rem;color:var(--ink-soft)}
-.picked{display:flex;align-items:center;gap:.6rem;background:var(--accent-soft);border-radius:12px;padding:.7rem .9rem;font-weight:600;font-size:.95rem}
-.picked svg{width:20px;height:20px;color:var(--ink);flex:none}
-.alt-time{color:var(--ink-soft);font-size:.88rem}
-.alt-time a{color:var(--accent-deep);font-weight:600}
-@media (max-width:420px){.slots{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.nav-links a,.nav-links a::before,.nav-links a::after{transition:none!important}}
 .foot-ig{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;vertical-align:bottom}
 .foot-ig svg{width:18px;height:18px;flex:none}
@@ -259,8 +251,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .intro > :nth-child(5){animation-delay:.32s}
 .intro > :nth-child(6){animation-delay:.4s}
 .intro > h1:not(.intro-down){animation-name:rise-syns;animation-delay:0s}
-.values article,.member,.company-grid div{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
-.values article:hover,.member:hover,.company-grid div:hover{translate:0 -3px;box-shadow:0 18px 36px -24px rgba(15,15,20,.28);border-color:#c2d4da}
+.values article,.member{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
+.values article:hover,.member:hover{translate:0 -3px;box-shadow:0 18px 36px -24px rgba(15,15,20,.28);border-color:#c2d4da}
 .member-photo{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .member:hover .member-photo{transform:scale(1.05) rotate(-3deg)}
 .js-anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -599,10 +591,6 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
         <h1>Hemsidor som gör det <em class="hl">enkelt</em> att bli kund.</h1>
         <p class="intro-sub">Möt teamet bakom Sabi</p>
         <p>Sabimedia, eller Sabi media, är en webbyrå i Borås som bygger hemsidor åt småföretag i hela Sverige. Hemsidorna kostar från 1&nbsp;500&nbsp;kr exkl. moms, utan månadsavgift. Vi tar fram sidor som visar vad du erbjuder, gör det lätt för kunder att höra av sig och tar emot förfrågningar, bokningar och beställningar åt dig. Det finns ingen bästa webbyrå för alla, men hos oss är det alltid samma två personer som svarar.</p>
-        <div class="avatars" aria-hidden="true">
-          <img src="bilder/safiya.jpg" srcset="bilder/safiya-180.webp 180w, bilder/safiya-320.webp 320w" sizes="90px" alt="" width="640" height="640">
-          <span>W</span>
-        </div>
         <a class="intro-down" href="#team" aria-label="Till teamet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       </section>
 
@@ -617,72 +605,71 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
         <span class="eyebrow">Team</span>
         <h2 class="sec-h">Personerna bakom Sabi.</h2>
         <div class="team">
-          <article class="member">
-            <div class="member-photo"><img src="bilder/safiya.jpg" srcset="bilder/safiya-180.webp 180w, bilder/safiya-320.webp 320w" sizes="90px" alt="Safiya Ibrahim" width="640" height="640"></div>
-            <div><h3>Safiya Ibrahim</h3><p class="role">Grundare, affärsutvecklare och lead developer</p></div>
+          <article class="member member-foto">
+            <div class="member-bild"><img src="bilder/safiya.jpg" srcset="bilder/safiya-320.webp 320w, bilder/safiya.jpg 640w" sizes="(max-width:820px) 90vw, 300px" alt="Safiya Ibrahim" width="640" height="640" loading="lazy" decoding="async"></div>
+            <div><h3>Safiya Ibrahim</h3><p class="role">Grundare, lead developer och SEO&#8209;specialist</p><p class="member-bio">Safiya är grundare av Sabimedia och ansvarar för webbdesign, webbutveckling och SEO. Med ett öga för design och ett intresse för teknik ser hon till att varje hemsida inte bara ser bra ut, utan också fungerar smidigt och hjälper företag att synas på Google.</p></div>
           </article>
-          <article class="member">
-            <div class="member-photo member-initial" aria-hidden="true">W</div>
-            <div><h3>Warda</h3><p class="role">Head of design och user experience</p></div>
+          <article class="member member-foto">
+            <div class="member-bild member-plats" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="mp-ring" cx="100" cy="100" r="78"/><path class="mp-skugga" d="M42 212v-36a50 50 0 0 1 50-50h28a50 50 0 0 1 50 50v36z"/><path class="mp-kropp" d="M34 206v-36a50 50 0 0 1 50-50h32a50 50 0 0 1 50 50v36z"/><circle class="mp-huvud" cx="100" cy="76" r="30"/><circle class="mp-glans" cx="110" cy="66" r="9"/><circle class="mp-prick" cx="160" cy="46" r="6"/><rect class="mp-ruta" x="30" y="38" width="16" height="16" rx="4" transform="rotate(18 38 46)"/></svg></div>
+            <div><h3>Warda Ahmed</h3><p class="role">Head of design och user experience</p><p class="member-bio">Warda ansvarar för design och användarupplevelse på Sabimedia. Med känsla för estetik och detaljer ser hon till att varje hemsida får ett genomtänkt uttryck och är enkel och behaglig att använda. Hennes fokus är att skapa design som både tilltalar besökaren och gör det enkelt att hitta rätt.</p></div>
           </article>
         </div>
       </section>
 
+      <!-- Företagsuppgifter: ett kort med två delar, företaget och hur man når oss -->
       <section class="company">
         <span class="eyebrow">Företagsuppgifter</span>
-        <dl class="company-grid">
-          <div><dt>Företag</dt><dd>Sabimedia</dd></div>
-          <div><dt>Bolagsform</dt><dd>Enskild firma, F-skatt</dd></div>
-          <div><dt>Org.nr</dt><dd>010928-2947</dd></div>
-          <div><dt>Ort</dt><dd>Borås · digitalt i hela Sverige</dd></div>
-          <div><dt>E-post</dt><dd><a href="mailto:hej@sabimedia.se">hej@sabimedia.se</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://instagram.com/sabimediaa" target="_blank" rel="noopener">@sabimediaa</a></dd></div>
-        </dl>
+        <h2 class="sec-h">Fakta om Sabimedia.</h2>
+        <div class="company-card">
+          <div class="company-col">
+            <h3>Företaget</h3>
+            <dl>
+              <div><dt>Företagsnamn</dt><dd>Sabimedia</dd></div>
+              <div><dt>Bolagsform</dt><dd>Enskild firma</dd></div>
+              <div><dt>Org.nr</dt><dd>010928-2947</dd></div>
+              <div><dt>F-skatt</dt><dd>Godkänd för F-skatt</dd></div>
+            </dl>
+          </div>
+          <div class="company-col">
+            <h3>Kontakt</h3>
+            <dl>
+              <div><dt>E-post</dt><dd><a href="mailto:hej@sabimedia.se">hej@sabimedia.se</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href="https://instagram.com/sabimediaa" target="_blank" rel="noopener">@sabimediaa</a></dd></div>
+              <div><dt>Ort</dt><dd>Borås, digitalt i hela Sverige</dd></div>
+            </dl>
+          </div>
+        </div>
       </section>
 
+      <!-- kontakt-html start -->
       <div class="contact" id="kontakt">
         <div>
           <span class="eyebrow">Kontakt</span>
           <h2>Låt dina kunder enkelt hitta, välja och beställa</h2>
           <p class="contact-sub">– med en egen hemsida.</p>
           <p class="lead">Berätta lite om ditt företag och vilket paket du är intresserad av. Vi återkommer inom 24 timmar med ett förslag – helt utan förpliktelser.</p>
-          <div class="contact-alt" id="contact-alt"><a href="mailto:hej@sabimedia.se"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>hej@sabimedia.se</a></div>
+          <div class="contact-alt" id="contact-alt"></div>
         </div>
         <form id="form" novalidate>
-          <div class="pick">
-            <p class="step-t"><span>01</span>Välj dag och tid för ett kostnadsfritt samtal <small>(valfritt)</small></p>
-            <div class="cal-top">
-              <button class="cal-nav" id="prev" type="button" aria-label="Föregående månad">‹</button>
-              <b id="month" aria-live="polite"></b>
-              <button class="cal-nav" id="next" type="button" aria-label="Nästa månad">›</button>
-            </div>
-            <div class="cal" id="cal"></div>
-            <div id="slots"><p class="hint">Välj en dag för att se lediga tider. Vardagar kl. 10–20.</p></div>
-            <p class="picked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="picked-text">Ingen tid vald än</span></p>
-            <p class="meet-note">Mötet sker via Microsoft Teams.</p>
-            <p class="alt-time">Funkar inte tiderna? <a id="alt-mail" href="mailto:hej@sabimedia.se">Skicka ett mejl</a> så hittar vi en tid.</p>
-          </div>
-          <p class="step-t"><span>02</span>Dina uppgifter</p>
+          <p class="reply-note"><img class="reply-foto" src="bilder/safiya-180.webp" width="48" height="48" alt="Safiya Ibrahim, grundare av Sabimedia" loading="lazy" decoding="async"><span class="reply-txt">Safiya läser er förfrågan inom 24 timmar<a href="mailto:safiya@sabimedia.se">safiya@sabimedia.se</a></span></p>
+          <fieldset class="field svc"><legend>Vad vill du ha hjälp med?</legend><div class="svc-chips"><label class="svc-chip"><input type="checkbox" name="services" value="Webbdesign">Webbdesign</label><label class="svc-chip"><input type="checkbox" name="services" value="SEO">SEO</label><label class="svc-chip"><input type="checkbox" name="services" value="Befintlig hemsida">Befintlig hemsida</label></div></fieldset>
+          <div class="field"><label for="f-msg">Berätta om ditt projekt</label><textarea id="f-msg" name="message"></textarea></div>
           <div class="two">
-            <div class="field"><label for="f-name">Ditt namn <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-name">Namn</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f-company">Företag</label><input id="f-company" name="company" autocomplete="organization"></div>
           </div>
           <div class="two">
             <div class="field"><label for="f-phone">Telefon <span class="opt">(valfritt)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="070-123 45 67"></div>
-            <div class="field"><label for="f-email">E-post <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="namn@foretag.se" required></div>
+            <div class="field"><label for="f-email">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="namn@foretag.se" required></div>
           </div>
-          <label class="toggle-row"><span class="opt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="tr-txt">Jag har redan en hemsida</span><input type="checkbox" role="switch" id="f-has-web" aria-controls="web-field" aria-expanded="false"><span class="sw" aria-hidden="true"></span></label>
-          <div class="field" id="web-field" hidden><label for="f-web">Nuvarande hemsida</label><input id="f-web" name="website" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="dittforetag.se" disabled></div>
-          <fieldset class="field svc"><legend>Vad vill du ha hjälp med?</legend><div class="svc-opts"><label class="opt-card"><input type="checkbox" name="services" value="Webbdesign"><span class="opt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="oc-txt"><b>Webbdesign</b><small>Ny hemsida</small></span><span class="oc-mark" aria-hidden="true"></span></label><label class="opt-card"><input type="checkbox" name="services" value="SEO"><span class="opt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 13l2-2 2 1.5 2.5-3"/></svg></span><span class="oc-txt"><b>SEO</b><small>Synas på fler sökningar</small></span><span class="oc-mark" aria-hidden="true"></span></label></div></fieldset>
-          <div class="field"><label for="f-plan">Paket</label><select id="f-plan" name="plan"><option value="">Vet inte än</option><option>Start</option><option>Business</option><option>Pro</option></select></div>
-          <div class="field"><label for="f-msg">Berätta om ditt företag</label><textarea id="f-msg" name="message" placeholder="Vad säljer du? Har du Instagram? Något särskilt du vill ha på sidan?"></textarea></div>
+          <input type="hidden" id="f-plan" name="plan"><!-- fylls i av knapparna "Välj paket" -->
           <div class="hp" aria-hidden="true"><label for="f-hp">Lämna tomt</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
           <button class="btn btn-accent" type="submit" id="form-submit">Skicka förfrågan</button>
-          <p class="reply-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vi svarar på din förfrågan inom 24 timmar.</p>
-          <p class="form-note">Fält med * måste fyllas i. Dina uppgifter används bara för att besvara din förfrågan – läs mer i vår <a href="/integritetspolicy">integritetspolicy</a>.</p>
+          <p class="form-note">Dina uppgifter används bara för att besvara din förfrågan – läs mer i vår <a href="/integritetspolicy">integritetspolicy</a>.</p>
         </form>
       </div>
+      <!-- kontakt-html slut -->
 </main>
 
 <footer>
@@ -705,62 +692,33 @@ const CONFIG = {
   booking: "/boka"
 };
 
-/* Kalender: vardagar kl. 10–20 i 30-minuterspass. Vald tid skickas med förfrågan. */
-const pad = n => String(n).padStart(2, "0");
-const dayFmt = new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long" });
-const monthFmt = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
-const today = new Date(); today.setHours(0, 0, 0, 0);
-let view = new Date(today.getFullYear(), today.getMonth(), 1);
-const lastView = new Date(today.getFullYear(), today.getMonth() + 2, 1);
-let picked = { date: null, time: null };
-function slotsFor(date) {
-  const out = [], now = new Date();
-  for (let m = 10 * 60; m < 20 * 60; m += 30) {
-    const t = new Date(date); t.setHours(0, m, 0, 0);
-    if (t - now >= 60 * 60 * 1000) out.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
-  }
-  return out;
-}
-const bookable = d => d.getDay() % 6 !== 0 && d >= today && slotsFor(d).length > 0;
-const cap = s => s.replace(/^./, c => c.toUpperCase());
-function renderCal() {
-  $("#month").textContent = monthFmt.format(view);
-  $("#prev").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
-  $("#next").disabled = view >= lastView;
-  const cells = ["mån", "tis", "ons", "tor", "fre", "lör", "sön"].map(d => `<span class="dow">${d}</span>`);
-  for (let i = 0; i < (view.getDay() + 6) % 7; i++) cells.push("<span></span>");
-  const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-  for (let i = 1; i <= n; i++) {
-    const d = new Date(view.getFullYear(), view.getMonth(), i);
-    cells.push(`<button type="button" data-d="${+d}" ${bookable(d) ? "" : "disabled"} class="${+d === +today ? "today" : ""}" aria-pressed="${!!picked.date && +d === +picked.date}" aria-label="${dayFmt.format(d)}">${i}</button>`);
-  }
-  $("#cal").innerHTML = cells.join("");
-}
-function renderSlots() {
-  $("#slots").innerHTML = picked.date
-    ? `<div class="slots">${slotsFor(picked.date).map(t => `<button type="button" data-t="${t}" aria-pressed="${t === picked.time}">${t}</button>`).join("")}</div>`
-    : '<p class="hint">Välj en dag för att se lediga tider. Vardagar kl. 10–20.</p>';
-  $("#picked-text").textContent = picked.date && picked.time ? cap(`${dayFmt.format(picked.date)} kl. ${picked.time}`)
-    : picked.date ? cap(`${dayFmt.format(picked.date)} – välj en tid`) : "Ingen tid vald än";
-}
-$("#cal").addEventListener("click", e => {
-  const b = e.target.closest("button[data-d]"); if (!b) return;
-  picked = { date: new Date(+b.dataset.d), time: null };
-  renderCal(); renderSlots();
-});
-$("#slots").addEventListener("click", e => {
-  const b = e.target.closest("button[data-t]"); if (!b) return;
-  picked.time = b.dataset.t; renderSlots();
-});
-$("#prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); renderCal(); });
-$("#next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); renderCal(); });
-$("#alt-mail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Önskar en annan tid för samtal")}`;
-renderCal();
+
+/* kontakt-js start */
+if ($("#form")) {
+/* /kontakt?paket=Business väljer paketet i listan */
+const wantedPlan = new URLSearchParams(location.search).get("paket");
+if ((CONFIG.plans || []).some(p => p.name === wantedPlan)) $("#f-plan").value = wantedPlan;
+/* /kontakt?utan=domän,logotyp&tillagg=avtal kommer från "Anpassa ditt paket" på /priser */
+const EXTRAS = { "domän": "hjälp med domän, webbhotell och e-post", logotyp: "logotyp och företagsfärger", avtal: "Uppdateringsavtal", seo: "SEO-tjänst (enligt offert)" };
+const pick = key => (new URLSearchParams(location.search).get(key) || "").split(",").map(s => EXTRAS[s]).filter(Boolean);
+const wantedExtras = pick("tillagg"), skipped = pick("utan"), msgLines = [];
+if (skipped.length) msgLines.push("Jag har redan " + skipped.join(" och ") + ".");
+if (wantedExtras.length) msgLines.push("Tillägg jag vill ha: " + wantedExtras.join(", ") + ".");
+if (msgLines.length && !$("#f-msg").value) $("#f-msg").value = msgLines.join("\n") + "\n\n";
+const ICON = {
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>'
+};
+const alt = [];
+if (CONFIG.whatsapp) alt.push(`<a href="https://wa.me/${encodeURIComponent(CONFIG.whatsapp)}" target="_blank" rel="noopener"><span>${ICON.chat}</span>Skriv på WhatsApp</a>`);
+if (CONFIG.phone) alt.push(`<a href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g, ""))}"><span>${ICON.phone}</span>${esc(CONFIG.phone)}</a>`);
+alt.push(`<a href="mailto:${esc(CONFIG.email)}"><span>${ICON.mail}</span>${esc(CONFIG.email)}</a>`);
+$("#contact-alt").innerHTML = alt.join("");
 
 /* Fältkontroller: namn och e-post krävs, telefon är valfritt men måste vara ett giltigt nummer om det fylls i */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/* Webbadress: valfritt http(s):// och www, minst en punkt och en ändelse på två bokstäver, t.ex. sabimedia.se */
-const WEB_RE = /^(https?:\/\/)?([a-z0-9åäö]([a-z0-9åäö-]*[a-z0-9åäö])?\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
 function validPhone(v) {
   if (!/^\+?[\d\s\-()]+$/.test(v)) return false;
   const digits = v.replace(/\D/g, "");
@@ -784,20 +742,12 @@ function validate(f) {
   const checks = [
     [$("#f-name"), !f.name.trim() ? "Skriv ditt namn." : ""],
     [$("#f-email"), !f.email.trim() ? "Skriv din e-postadress." : !EMAIL_RE.test(f.email.trim()) ? "E-postadressen ser inte rätt ut, t.ex. namn@foretag.se." : ""],
-    [$("#f-phone"), f.phone.trim() && !validPhone(f.phone.trim()) ? "Telefonnumret ser inte rätt ut, t.ex. 070-123 45 67." : ""],
-    [$("#f-web"), $("#f-has-web").checked && !(f.website || "").trim() ? "Skriv adressen till din hemsida, t.ex. dittforetag.se." : (f.website || "").trim() && !WEB_RE.test(f.website.trim()) ? "Webbadressen ser inte rätt ut, t.ex. dittforetag.se." : ""]
+    [$("#f-phone"), f.phone.trim() && !validPhone(f.phone.trim()) ? "Telefonnumret ser inte rätt ut, t.ex. 070-123 45 67." : ""]
   ];
   checks.forEach(([el, msg]) => setFieldError(el, msg));
   return checks.filter(([, msg]) => msg).map(([el, msg]) => ({ el, msg }));
 }
-/* Fältet för nuvarande hemsida visas bara när rutan är ikryssad */
-$("#f-has-web").addEventListener("change", e => {
-  const on = e.target.checked, input = $("#f-web");
-  $("#web-field").hidden = !on; input.disabled = !on;
-  e.target.setAttribute("aria-expanded", on);
-  if (on) input.focus(); else { input.value = ""; setFieldError(input, ""); }
-});
-["#f-name", "#f-email", "#f-phone", "#f-web"].forEach(sel => $(sel).addEventListener("input", e => {
+["#f-name", "#f-email", "#f-phone"].forEach(sel => $(sel).addEventListener("input", e => {
   if (e.target.getAttribute("aria-invalid")) validate(Object.fromEntries(new FormData($("#form"))));
 }));
 
@@ -823,7 +773,8 @@ function sendErrorHtml(err, mailto) {
 
 $("#form").addEventListener("submit", async e => {
   e.preventDefault();
-  const form = e.target, f = Object.fromEntries(new FormData(form));
+  const form = e.target, fd = new FormData(form), f = Object.fromEntries(fd);
+  f.services = fd.getAll("services").join(", ");  // båda valen följer med om man väljer två
   f.services = [...form.querySelectorAll('input[name="services"]:checked')].map(i => i.value).join(", ");
   const error = $("#form-error"), submit = $("#form-submit");
   const showError = html => { error.innerHTML = html; error.hidden = false; };
@@ -835,10 +786,10 @@ $("#form").addEventListener("submit", async e => {
   }
   if (f._honey) return;
   error.hidden = true;
-  const when = picked.date && picked.time ? `${dayFmt.format(picked.date)} kl. ${picked.time}` : "";
+  const when = "";
   const subject = when ? `Bokat samtal: ${when} – ${f.name}` : `Ny hemsideförfrågan från ${f.company || f.name}`;
   const body = [
-    `Namn: ${f.name}`, `Företag: ${f.company || "-"}`, `Telefon: ${f.phone || "-"}`, `E-post: ${f.email || "-"}`, `Nuvarande hemsida: ${f.website || "Ingen"}`, ...(when ? ["Möte via: Teams"] : []),
+    `Namn: ${f.name}`, `Företag: ${f.company || "-"}`, `Telefon: ${f.phone || "-"}`, `E-post: ${f.email || "-"}`, ...(when ? ["Möte via: Teams"] : []),
     `Tjänst: ${f.services || "Inte vald"}`, `Paket: ${f.plan || "Vet inte än"}`, "", f.message || ""
   ].join("\n");
   const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -854,7 +805,7 @@ $("#form").addEventListener("submit", async e => {
     const res = await fetch(CONFIG.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...f, when, how: when ? "Teams" : "", source: "Om oss" }),
+      body: JSON.stringify({ ...f, when, how: when ? "Teams" : "", source: $("#priser") ? "Startsidan" : location.pathname === "/om-oss" ? "Om oss" : "Kontaktsidan" }),
       signal: AbortSignal.timeout(25000)
     });
     const json = await res.json().catch(() => ({}));
@@ -866,6 +817,9 @@ $("#form").addEventListener("submit", async e => {
     showError(sendErrorHtml(err, mailto));
   }
 });
+
+}
+/* kontakt-js slut */
 /* Korten glider in varje gång de kommer in i bild */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   document.documentElement.classList.add("js-anim");
@@ -876,7 +830,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   const reset = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) e.target.classList.remove("in");
   }));
-  [".values > *", ".team-wrap > .eyebrow", ".team-wrap > .sec-h", ".team > *", ".company > .eyebrow", ".company-grid > *", ".contact"].forEach(sel =>
+  [".values > *", ".team-wrap > .eyebrow", ".team-wrap > .sec-h", ".team > *", ".company > .eyebrow", ".company > .sec-h", ".company-card > *", ".contact"].forEach(sel =>
     document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add("reveal");
       el.style.setProperty("--d", Math.min(i, 5) * 0.07 + "s");
