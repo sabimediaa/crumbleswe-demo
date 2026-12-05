@@ -23,6 +23,7 @@
 ## Viktiga sidor
 
 - [Priser och paket](https://sabimedia.se/priser)
+- [Alla tjänster](https://sabimedia.se/alla-tjanster)
 - [Tjänster](https://sabimedia.se/tjanster)
 - [Vanliga frågor](https://sabimedia.se/faq)
 - [Vad kostar en hemsida?](https://sabimedia.se/vad-kostar-en-hemsida)
@@ -33,6 +34,7 @@
 - [Enkel webbshop](https://sabimedia.se/enkel-webbshop)
 - [Grundläggande SEO](https://sabimedia.se/grundlaggande-seo)
 - [SEO-tjänst för småföretag](https://sabimedia.se/seo-tjanst)
+- [Underhåll av hemsida](https://sabimedia.se/underhall-hemsida)
 - [Kundcase: webbshop till hembageriet Cookie Munch](https://sabimedia.se/kundcase-cookie-munch)
 - [Om Sabimedia](https://sabimedia.se/om-oss)
 - [Alla guider](https://sabimedia.se/guider)

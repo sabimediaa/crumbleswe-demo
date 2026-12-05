@@ -21,6 +21,7 @@ cp bilder/sabi-logo.png bilder/sabi-logo-bla.png bilder/cookiemunch-desktop.jpg 
 # Mindre WebP-storlekar som används via srcset
 cp bilder/{sabi-logo,sabi-logo-bla,cookiemunch-desktop,cookiemunch-hel,cookiemunch-mobil-hel,cookiemunch-mobil,cookiemunch-logo,exempel-kladbutik,exempel-restaurang,exempel-stadforetag,safiya}-[0-9]*.webp site/bilder/
 cp bilder/hero-video-1280.mp4 bilder/hero-video-1920.mp4 bilder/hero-video-poster.webp site/bilder/
+cp bilder/kontakt-kvarter.webp bilder/kontakt-kvarter-900.webp site/bilder/
 
 cp typsnitt/*.woff2 site/typsnitt/
 

@@ -108,6 +108,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .brand{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
 .brand-sub{font-family:var(--display);font-size:.6rem;font-weight:700;letter-spacing:.5em;margin-right:-.5em;line-height:1;color:#ece8e2;text-transform:uppercase}
 .brand img{display:block;height:32px;width:auto}
+/* S:et i loggan rätar på sig, står rakt en stund och lutar sig sedan tillbaka. Loggan visas två gånger
+   ovanpå varandra: den ena visar bara ABI, den andra bara S:et, som vrids runt sin egen mitt. */
+.brand-mark{position:relative;display:block}
+.brand-mark .brand-abi{clip-path:inset(0 0 0 30.8%)}
+.brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%;animation:s-ratar 7s cubic-bezier(.45,0,.25,1) 1.2s infinite}
+@keyframes s-ratar{0%,100%{transform:none}8%{transform:rotate(-74deg)}11%,24%{transform:rotate(-70deg)}31%{transform:rotate(4deg)}34%{transform:none}}
+@media (prefers-reduced-motion:reduce){.brand-mark .brand-s{animation:none}}
 .brand-foot img{height:44px}
 .brand-foot .brand-sub{color:var(--plum);font-size:.72rem}
 .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin:0;padding:0}
@@ -509,29 +516,37 @@ body:has(.hero) .plan-example{display:none}
 .plan.featured{border:2px solid var(--accent);box-shadow:0 30px 60px -34px rgba(15,15,20,.25)}
 .plan.featured .pill{position:absolute;top:-13px;left:26px;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px}
 .plan.featured li::before{background:var(--accent);color:#fff}
-.compare-link{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:calc(26px - clamp(56px,8vw,96px))}
-.compare-link .btn{white-space:normal;text-align:center;max-width:100%}
 .compare-head{display:grid;gap:.5rem;margin-bottom:24px}
 .compare-head h3{font-size:clamp(1.5rem,3vw,2.1rem)}
 .compare-head p{color:var(--ink-soft)}
 /* Under exemplen och paketen: boka ett möte. Bakgrunden är en stillbild ur startsidans video. */
-.see-cta{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.4fr) auto;align-items:center;gap:clamp(20px,4vw,56px);margin:calc(44px - clamp(56px,8vw,96px)) 0 clamp(56px,8vw,96px);padding:clamp(28px,4.5vw,56px);border-radius:24px;background:#0e2230 url(bilder/hero-video-poster.webp) center/cover no-repeat;color:#fff;box-shadow:0 34px 70px -40px rgba(11,26,35,.7)}
-.see-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,19,27,.94) 0%,rgba(14,34,48,.82) 45%,rgba(14,34,48,.35) 100%)}
+/* Jämför-knappen direkt under paketen på startsidan */
+.plans-compare{display:flex;justify-content:center;margin:calc(26px - clamp(56px,8vw,96px)) 0 0}
+.plans-compare + .plan-help{margin-top:36px}
+/* Luft mellan paketen och Nästa steg */
+.plan-help + .see-stage{margin-top:clamp(80px,11vw,140px)}
+/* Luft mellan Du äger allt och Vanliga frågor (sektionen har padding-top:0 i HTML-koden) */
+#agande + #fragor{padding-top:clamp(48px,7vw,100px)!important}
+/* Nästa steg (startsidan): hela delen, med korten under, går kant i kant med startsidans video i bakgrunden */
+.see-stage{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:calc(44px - clamp(56px,8vw,96px)) 0 clamp(56px,8vw,96px);padding:clamp(36px,6vw,80px) clamp(22px,5vw,72px);border-radius:clamp(20px,2.6vw,32px);box-shadow:0 30px 60px -36px rgba(11,26,35,.6);background:#0e2230 url(bilder/hero-video-poster.webp) center/cover no-repeat;color:#fff}
+.see-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(5,14,22,.78) 0%,rgba(7,19,27,.42) 45%,rgba(7,19,27,.05) 100%),linear-gradient(180deg,rgba(7,19,27,.15),rgba(7,19,27,0) 30%,rgba(7,19,27,0) 60%,rgba(7,19,27,.45))}
+/* Nästa steg: går kant i kant över hela skärmen med startsidans video i bakgrunden, så att den sticker ut.
+   Texten hålls inom samma bredd som resten av sidan. */
+.see-cta{display:grid;grid-template-columns:minmax(0,1.4fr) auto;align-items:center;gap:clamp(20px,4vw,56px);min-height:clamp(240px,30vh,340px)}
+.see-cta-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+/* Mörkt till vänster där texten står, och nästan genomskinligt till höger så att videon syns */
 .see-cta .eyebrow{color:var(--lavender)}
 .see-cta .eyebrow::before{background:var(--lavender)}
-.see-cta h3{margin:.5rem 0 .6rem;font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
-.see-cta-txt p{margin:0;max-width:46ch;color:#d3e4e8}
-.see-cta-facts{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.see-cta-facts li{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .75rem;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.85rem;font-weight:600;color:#fff}
-.see-cta-facts li::before{content:"✓";color:var(--lavender);font-weight:700}
+.see-cta h3{margin:.6rem 0 .8rem;font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-weight:700;font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.15;letter-spacing:-.01em;color:#fff}
+.see-cta-txt p{margin:0;max-width:46ch;color:#e3eef1;font-size:clamp(1rem,1.4vw,1.12rem)}
 .see-cta-act{display:grid;justify-items:center;gap:.7rem}
-.see-cta-btn{background:#fff;color:var(--accent);padding:1rem 1.6rem;font-size:1.02rem;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+.see-cta-btn{background:#fff;color:var(--accent);padding:1.15rem 2rem;font-size:1.08rem;box-shadow:0 18px 40px -14px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.14)}
 .see-cta-btn span{display:inline-block;transition:transform .25s ease}
 .see-cta-btn:hover{background:var(--accent-soft);color:var(--accent)}
 .see-cta-btn:hover span{transform:translateX(4px)}
 .see-cta-alt{color:#d3e4e8;font-size:.9rem;font-weight:600;text-underline-offset:3px}
 .see-cta-alt:hover{color:#fff}
-@media (max-width:760px){.see-cta{grid-template-columns:1fr}.see-cta-act{justify-items:start}.see-cta::before{background:linear-gradient(180deg,rgba(7,19,27,.92),rgba(14,34,48,.8))}}
+@media (max-width:760px){.see-cta{grid-template-columns:1fr}.see-cta-act{justify-items:start}.see-stage::before{background:linear-gradient(180deg,rgba(5,14,22,.85),rgba(7,19,27,.6) 40%,rgba(7,19,27,.75))}}
 /* Minisektion under paketen: tillägg och hjälp att välja paket */
 .plan-help{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:calc(18px - clamp(56px,8vw,96px)) 0 clamp(56px,8vw,96px)}
 .help-card{display:grid;align-content:start;justify-items:start;gap:.7rem;padding:clamp(22px,3vw,32px);border-radius:var(--radius);background:var(--accent-soft);border:1px solid #c9dde2;color:var(--ink)}
@@ -558,17 +573,167 @@ body:has(.hero) .plan-example{display:none}
 .own-card h3{font-size:1.3rem}
 .own-card p{color:var(--ink-soft)}
 @media (max-width:820px){.own{grid-template-columns:1fr}}
+/* SEO och webbdesign: varje rad visar samma del av designen från Googles och från kundens håll */
+/* Det Google ser / Det kunden ser: flikar överst, under dem samma påhittade sida två gånger,
+   som kod (det Google läser) och som telefon (det kunden ser). Den valda delen lyser upp på båda sidorna. */
+.seo-demo{--blå:#00105B;margin-top:8px}
+.seo-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.seo-hint{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:22px 0 0;text-align:center;color:var(--ink-soft);font-size:.95rem}
+.seo-hint svg{flex:none;width:20px;height:20px;color:var(--accent-2)}
+.seo-tab{position:relative;overflow:hidden;padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .2s ease}
+.seo-tab:hover{border-color:#b9ccd2;color:var(--ink)}
+.seo-tab:active{transform:scale(.97)}
+.seo-tab[aria-selected="true"]{background:var(--blå);border-color:var(--blå);color:#fff}
+.seo-tab span{position:relative;z-index:1}
+/* Fyllnaden visar när fliken byts av sig själv */
+.seo-prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.55);transform:scaleX(0);transform-origin:left}
+.seo-auto .seo-tab[aria-selected="true"] .seo-prog{animation:seo-prog var(--seo-tid,5s) linear forwards}
+.seo-paus .seo-tab[aria-selected="true"] .seo-prog{animation-play-state:paused}
+@keyframes seo-prog{to{transform:scaleX(1)}}
+.seo-split{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:stretch}
+.seo-pane{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:22px;border-radius:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px -36px rgba(11,26,35,.4)}
+.seo-side{display:inline-flex;align-items:center;gap:.5rem;margin:0;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.seo-side svg{width:18px;height:18px;color:var(--blå)}
+.seo-txt{display:none;margin:0;color:var(--ink);line-height:1.55;min-height:3.1em}
+/* Koden */
+.seo-code{display:grid;align-content:center;gap:2px;padding:18px 16px;border-radius:16px;background:#0b1a23;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;color:#9db4bd;overflow:hidden}
+.kl{display:block;padding:2px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.38;transition:opacity .45s ease,background-color .45s ease,box-shadow .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.kl.in{padding-left:28px}
+.kl .t{color:#8ccfd3}.kl .n{color:#c9b3f2}.kl .v{color:#f3c98b}.kl .c{color:#6f8a94;font-style:italic}
+.seo-fart{display:flex;align-items:center;gap:10px}
+.fart-bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.fart-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#8ccfd3,#cdeef0);transform:scaleX(.15);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+/* Telefonen */
+.seo-phone{position:relative;justify-self:center;display:grid;align-content:start;gap:12px;width:min(100%,250px);min-height:300px;padding:30px 16px 18px;border-radius:30px;background:#fff;border:7px solid var(--plum);box-shadow:0 22px 40px -26px rgba(11,26,35,.6);overflow:hidden;transition:box-shadow .5s ease}
+.seo-phone>*{transition:opacity .45s ease,box-shadow .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.seo-phone>[data-a]{opacity:.4}
+.ph-load{position:absolute;left:0;right:0;top:0;height:4px;background:transparent}
+.ph-load i{display:block;height:100%;background:var(--lavender);transform:scaleX(0);transform-origin:left}
+.ph-top{display:flex;align-items:center;gap:10px;font-size:.72rem;color:var(--accent-2);border-radius:8px;padding:4px 6px}
+.ph-top b{margin-right:auto;font-size:.8rem;color:var(--accent)}
+.ph-h1{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;font-size:1.25rem;line-height:1.2;color:var(--accent);border-radius:8px;padding:2px 6px}
+.ph-btn{justify-self:start;margin-left:6px;padding:.45rem .8rem;border-radius:999px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:600}
+.ph-img{position:relative;height:100px;border-radius:14px;background:radial-gradient(circle at 18% 28%,var(--lavender) 0 3px,transparent 4px),radial-gradient(circle at 38% 20%,var(--lavender) 0 3px,transparent 4px),radial-gradient(circle at 58% 26%,var(--lavender) 0 3px,transparent 4px),radial-gradient(circle at 78% 18%,var(--lavender) 0 3px,transparent 4px),linear-gradient(180deg,transparent 62%,var(--accent-soft) 62% 70%,transparent 70%),linear-gradient(160deg,var(--plum),var(--accent-2))}
+.ph-alt{position:absolute;left:8px;bottom:8px;padding:.25rem .55rem;border-radius:999px;background:rgba(11,26,35,.85);color:#fff;font-size:.62rem;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;opacity:0;transform:translateY(6px);transition:opacity .4s ease .15s,transform .4s ease .15s}
+.ph-h2{font-weight:700;font-size:.9rem;color:var(--accent);border-radius:8px;padding:2px 6px}
+/* Mitten: etiketten för den valda delen, med streckade linjer som flödar ut åt båda hållen */
+.seo-bro{display:flex;align-items:center;justify-content:center;gap:0;padding:0 6px}
+.seo-bro-line{flex:1;height:2px;background:repeating-linear-gradient(90deg,#9fbcc4 0 6px,transparent 6px 12px);background-size:24px 2px;animation:seo-flod 1.2s linear infinite}
+.seo-bro-line:first-child{animation-direction:reverse}
+@keyframes seo-flod{to{background-position:24px 0}}
+.seo-bro-pill{flex:none;padding:.4rem .7rem;border-radius:999px;background:var(--blå);color:#fff;font-size:.75rem;font-weight:600;white-space:nowrap;box-shadow:0 0 0 6px rgba(0,16,91,.1)}
+.seo-bro-pill:empty{display:none}
+.seo-exempel{margin:12px 0 0;text-align:center;font-size:.82rem;color:var(--ink-soft)}
+/* Den valda delen: tydlig på båda sidorna */
+.seo-demo[data-aspekt="rubriker"] [data-a~="rubriker"],.seo-demo[data-aspekt="mobil"] [data-a~="mobil"],.seo-demo[data-aspekt="struktur"] [data-a~="struktur"],.seo-demo[data-aspekt="bilder"] [data-a~="bilder"]{opacity:1}
+.seo-demo[data-aspekt="rubriker"] .kl[data-a~="rubriker"],.seo-demo[data-aspekt="mobil"] .kl[data-a~="mobil"],.seo-demo[data-aspekt="struktur"] .kl[data-a~="struktur"],.seo-demo[data-aspekt="bilder"] .kl[data-a~="bilder"]{background:rgba(140,207,211,.14);box-shadow:inset 3px 0 0 #8ccfd3;transform:translateX(4px)}
+.seo-demo[data-aspekt="rubriker"] .seo-phone [data-a~="rubriker"],.seo-demo[data-aspekt="struktur"] .seo-phone [data-a~="struktur"],.seo-demo[data-aspekt="bilder"] .seo-phone [data-a~="bilder"]{box-shadow:0 0 0 2px var(--blå),0 0 0 6px rgba(0,16,91,.12);transform:scale(1.03)}
+.seo-demo[data-aspekt="rubriker"] .seo-txt[data-a="rubriker"],.seo-demo[data-aspekt="mobil"] .seo-txt[data-a="mobil"],.seo-demo[data-aspekt="struktur"] .seo-txt[data-a="struktur"],.seo-demo[data-aspekt="bilder"] .seo-txt[data-a="bilder"]{display:block;animation:seo-txt .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes seo-txt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.seo-demo[data-aspekt="bilder"] .ph-alt{opacity:1;transform:none}
+/* Mobil och fart: hela telefonen lyser upp, laddningslinjen fylls snabbt och mätaren i koden slår i */
+.seo-demo[data-aspekt="mobil"] .seo-phone{box-shadow:0 0 0 4px rgba(0,16,91,.18),0 22px 40px -26px rgba(11,26,35,.6)}
+.seo-demo[data-aspekt="mobil"] .seo-phone>*{opacity:1}
+.seo-demo[data-aspekt="mobil"] .ph-load i{animation:seo-ladda .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes seo-ladda{to{transform:scaleX(1)}}
+.seo-demo[data-aspekt="mobil"] .fart-bar i{transform:scaleX(.94)}
+/* Pekar man på en del lyser samma del upp på båda sidor: i koden och i mobilen */
+.seo-code [data-m],.seo-phone [data-m]{cursor:crosshair}
+.seo-demo.seo-hov .kl:not(.seo-par){opacity:.22;background:none;box-shadow:none;transform:none}
+.seo-demo.seo-hov .seo-phone>[data-m]:not(.seo-par){opacity:.25;box-shadow:none;transform:none}
+.seo-demo.seo-hov .kl.seo-par{opacity:1;background:rgba(140,207,211,.24);box-shadow:inset 3px 0 0 var(--lavender),0 0 0 1px rgba(140,207,211,.45);transform:translateX(6px)}
+.seo-demo.seo-hov .seo-phone>.seo-par{opacity:1;box-shadow:0 0 0 2px var(--accent-2),0 0 0 7px rgba(43,116,132,.18);transform:scale(1.05)}
+.seo-demo.seo-hov .ph-load.seo-par{transform:none;box-shadow:none}
+.seo-demo.seo-hov .ph-load.seo-par i{animation:seo-ladda .9s cubic-bezier(.2,.7,.2,1) forwards}
+.seo-demo.seo-hov .ph-img.seo-par .ph-alt{opacity:1;transform:none}
+@media (max-width:900px){
+  .seo-split{grid-template-columns:minmax(0,1fr);gap:12px}
+  .seo-bro{flex-direction:column;height:56px;padding:0}
+  .seo-bro-line{width:2px;flex:1;background:repeating-linear-gradient(180deg,#9fbcc4 0 6px,transparent 6px 12px);background-size:2px 24px}
+  @keyframes seo-flod{to{background-position:0 24px}}
+  .seo-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+  .seo-hint{text-align:left;justify-content:flex-start;align-items:flex-start}
+  .seo-tab{flex:none}
+  .seo-code{font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){.seo-demo *,.seo-demo *::before,.seo-demo *::after{transition:none!important;animation:none!important}}
+.seo-mer{display:grid;justify-items:center;gap:.9rem;margin:34px 0 8px;text-align:center}
+.seo-mer p{margin:0;max-width:46ch;font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink)}
+/* Webbdesign med utvecklingen inbakad: tre kort på en ljus yta, förbundna av en streckad linje.
+   På linjen mellan korten står det som ingår på vägen (logga, och att det sker utan krångel). */
+.wd-section{padding-bottom:0}
+.wd-flow{position:relative;display:grid;grid-template-columns:minmax(140px,.62fr) minmax(0,1fr) minmax(140px,.62fr) minmax(0,1fr) minmax(140px,.62fr) minmax(0,1.1fr);align-items:center;padding:clamp(18px,2.4vw,30px);border-radius:28px;background:linear-gradient(180deg,#e7f1f4,#eef5f7);border:1px solid var(--line)}
+.wd-card{position:relative;z-index:1;display:grid;gap:.5rem;align-content:start;align-self:stretch;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px 22px 26px;box-shadow:0 18px 34px -28px rgba(11,26,35,.45)}
+.wd-card h3{font-size:1.25rem}
+.wd-card p{color:var(--ink-soft)}
+.wd-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#e6f1f4;color:#00105B}
+.wd-ico svg{width:22px;height:22px}
+.wd-n{position:absolute;top:22px;right:22px;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#8aa7b0}
+.wd-sum{background:#00105B;border-color:#00105B;color:#fff;box-shadow:0 26px 44px -26px rgba(0,16,91,.7)}
+.wd-sum p{color:#d3dcf5}
+.wd-sum .wd-ico{background:rgba(255,255,255,.12);color:#fff}
+.wd-sum .wd-n{color:#8f9bd1}
+/* Länken mellan två kort: streckad linje med en pil, en ikon på linjen och texten under */
+.wd-link{position:relative;display:grid;justify-items:center;gap:.3rem;padding:0 12px;text-align:center}
+.wd-link::before{content:"";position:absolute;left:0;right:6px;top:19px;border-top:2px dashed #9fbcc4}
+.wd-link::after{content:"";position:absolute;right:2px;top:15px;width:8px;height:8px;border-top:2px solid #9fbcc4;border-right:2px solid #9fbcc4;transform:rotate(45deg)}
+.wd-link-ico{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);color:#00105B;box-shadow:0 8px 18px -12px rgba(11,26,35,.5);margin-bottom:.3rem}
+.wd-link-ico svg{width:18px;height:18px}
+.wd-link b{font-size:.92rem;line-height:1.3}
+.wd-link-txt{font-size:.84rem;line-height:1.5;color:var(--ink-soft)}
+.wd-more{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.wd-more .btn{white-space:normal;max-width:100%}
+/* Den första länken (Domän) börjar vid ytans kant */
+.wd-start{padding-left:0}
+/* Mellanstora skärmar och mobil: korten under varandra, linjen går lodrätt och texten står bredvid ikonen */
+@media (max-width:1100px){
+  .wd-flow{grid-template-columns:minmax(0,1fr)}
+  .wd-start{padding-top:4px}
+  .wd-link{grid-template-columns:40px minmax(0,1fr);justify-items:start;align-items:center;gap:.15rem 14px;padding:22px 0 22px 22px;text-align:left}
+  .wd-link::before{left:41px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed #9fbcc4}
+  .wd-link::after{left:38px;right:auto;top:auto;bottom:2px;transform:rotate(135deg)}
+  .wd-link-ico{grid-row:span 2;margin:0}
+  .wd-link b{align-self:end}
+  .wd-link-txt{grid-column:2;align-self:start}
+}
+/* På dator rör sig flödet åt höger när man scrollar: sektionen står still (sticky) medan raden
+   med kort flyttas i sidled, och när sista kortet syns scrollar sidan vidare som vanligt.
+   Klassen wd-sida och sektionens höjd sätts av skriptet för #webbdesign-och-utveckling. */
+.wd-sida{padding-top:0!important;padding-bottom:0!important}
+.wd-sida .wd-pin{position:sticky;top:0;min-height:100vh;box-sizing:border-box;display:flex;align-items:center;padding:84px 0 28px;overflow-x:clip}
+/* Rubriken till vänster och ingressen till höger, så att korten får mer höjd */
+.wd-sida .section-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:clamp(32px,5vw,72px);align-items:end;max-width:none;margin-bottom:28px}
+.wd-sida .section-head .eyebrow{grid-column:1}
+.wd-sida .section-head h2{grid-column:1;margin-bottom:0}
+.wd-sida .section-head .lead{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0}
+.wd-sida .wd-flow{padding:36px}
+/* Korten blir höga när skärmen är hög, men aldrig så höga att knappen under hamnar utanför */
+.wd-sida .wd-card{display:flex;flex-direction:column;min-height:clamp(260px,calc(100vh - 490px),440px)}
+/* Ikonen överst, rubrik och text samlade längst ner */
+.wd-sida .wd-card h3{margin-top:auto}
+.wd-sida .wd-ico{margin-bottom:1rem}
+.wd-sida .wd-pin > .wrap{width:100%;box-sizing:border-box}
+.wd-sida .wd-flow{display:flex;width:max-content;align-items:center;will-change:transform}
+.wd-sida .wd-card{flex:none;width:340px}
+.wd-sida .wd-link{flex:none;width:210px}
+.wd-sida .wd-start{padding-left:0}
+/* Hur långt man har kommit i sidled */
+.wd-bar{display:none}
+.wd-sida .wd-bar{display:block;height:3px;margin-top:20px;border-radius:3px;background:var(--line);overflow:hidden}
+.wd-sida .wd-bar i{display:block;height:100%;width:100%;background:#00105B;transform-origin:left;transform:scaleX(0)}
 /* Ägande: tre byggklossar staplade på varandra. Varje kloss har en framsida med text,
    en ovansida (::before) och en sida (::after) så att den ser tredimensionell ut */
 .agande-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
 .agande-in .section-head{margin:0}
-.tower{--djup:22px;display:grid;padding:var(--djup) var(--djup) 0 0;filter:drop-shadow(0 28px 26px rgba(11,26,35,.16))}
-.blk{position:relative;display:grid;gap:.4rem;align-content:center;aspect-ratio:1.12/1;box-sizing:border-box;padding:clamp(20px,2.4vw,28px) clamp(20px,2.6vw,30px);background:var(--f);color:var(--ink)}
+.agande-txt{margin:1rem 0 0;color:var(--ink-soft);line-height:1.65;max-width:60ch}
+.agande-slut{margin:1.3rem 0 0;padding-left:14px;border-left:3px solid var(--accent-2);font-weight:700;color:var(--accent);max-width:60ch}
+.tower{--djup:22px;display:grid;grid-template-columns:minmax(0,1fr);padding:var(--djup) var(--djup) 0 0}
+.blk{position:relative;display:grid;box-shadow:0 26px 34px -20px rgba(11,26,35,.28);gap:.4rem;align-content:center;aspect-ratio:1.75/1;box-sizing:border-box;padding:clamp(20px,2.4vw,28px) clamp(20px,2.6vw,30px);background:var(--f);color:var(--ink)}
 .blk::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--djup);background:var(--t);transform:skewX(-45deg);transform-origin:bottom left}
 .blk::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:var(--djup);background:var(--s);transform:skewY(-45deg);transform-origin:top left}
-.blk-1{--f:#00105B;--t:#26357a;--s:#000a3d;width:min(46%,300px);margin-left:16%;z-index:3;color:#fff}
-.blk-2{--f:#dcebef;--t:#eef6f8;--s:#b3cfd6;width:min(52%,335px);margin-left:24%;z-index:2}
-.blk-3{--f:#ffffff;--t:#e3edf0;--s:#cbdbe0;width:min(58%,370px);margin-left:10%;z-index:1}
+.blk-1{--f:#00105B;--t:#26357a;--s:#000a3d;width:min(62%,400px);margin-left:14%;z-index:3;color:#fff}
+.blk-2{--f:#dcebef;--t:#eef6f8;--s:#b3cfd6;width:min(68%,440px);margin-left:20%;z-index:2}
+.blk-3{--f:#ffffff;--t:#e3edf0;--s:#cbdbe0;width:min(76%,490px);margin-left:6%;z-index:1}
 .blk h3{font-size:clamp(1.15rem,1.6vw,1.35rem)}
 .blk p{color:var(--ink-soft);font-size:.92rem;line-height:1.5}
 .blk-1 p{color:#d3dcf5}
@@ -579,20 +744,27 @@ body:has(.hero) .plan-example{display:none}
 .blk-1 .tag-name::before{background:#fff}
 /* Adressen och platsen står redan staplade. Själva sidan faller ner på dem i takt med att man scrollar
    (skriptet för .tower flyttar den) och studsar lätt när den landar */
-#agande{overflow:clip}
+/* Klipps bara i sidled, så att den översta klossen aldrig skärs av i överkanten */
+#agande{overflow-x:clip;overflow-y:visible}
 /* Luft ovanför tornet så att den översta klossen syns hela vägen när den faller */
 body:has(.hero) #agande{padding-top:clamp(120px,15vw,210px)!important}
-.tower .blk-1{will-change:transform}
+.tower .blk-1,.tower .blk-2{will-change:transform,translate}
 .tower .blk-1.landar{animation:blk-landa .55s cubic-bezier(.2,.6,.4,1)}
 @keyframes blk-landa{0%{transform:none}35%{transform:translateY(-10px) rotate(.4deg)}70%{transform:translateY(0)}85%{transform:translateY(-3px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.tower .blk-1.landar{animation:none}}
+/* Mittenklossen svävar ovanför den nedersta och sjunker sakta ner mot den medan man scrollar.
+   Hur högt den svävar (--lyft-nu) sätts av skriptet, som också sätter klassen svavar.
+   När den når ner blir det en duns och hela tornet skakar till. */
+.tower.svavar .blk-1,.tower.svavar .blk-2{translate:0 calc(var(--lyft-nu, 0px) * -1)}
+.tower.dunsat{animation:torn-skak .4s ease-out}
+@keyframes torn-skak{0%,100%{transform:none}20%{transform:translateY(4px)}45%{transform:translateY(-2px)}70%{transform:translateY(1px)}}
 @media (max-width:900px){
-  .agande-in{grid-template-columns:1fr}
+  .agande-in{grid-template-columns:minmax(0,1fr)}
   .tower{--djup:14px}
-  .blk{aspect-ratio:1.2/1}
-  .blk-3{width:84%;margin-left:0}
-  .blk-2{width:74%;margin-left:12%}
-  .blk-1{width:68%;margin-left:5%}
+  .blk{aspect-ratio:1.6/1}
+  .blk-3{width:90%;margin-left:0}
+  .blk-2{width:82%;margin-left:8%}
+  .blk-1{width:76%;margin-left:3%}
 }
 
 /* ---------- FAQ ---------- */
@@ -602,13 +774,16 @@ body:has(.hero) #agande{padding-top:clamp(120px,15vw,210px)!important}
 .faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 22px}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:18px 0;font-weight:600;font-size:1.05rem}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--ink-soft);transition:transform .2s;flex:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--ink-soft);transition:transform .45s cubic-bezier(.4,0,.2,1);flex:none}
+/* Under animationen (skriptet för .faq details) döljs det som sticker ut medan höjden ändras */
+.faq details.faq-anim{overflow:hidden}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 20px;color:var(--ink-soft)}
 @media (max-width:860px){.faq-grid{grid-template-columns:1fr}.faq-grid .section-head{position:static}}
 
 /* ---------- Contact ---------- */
-.contact{background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
+/* Kontaktrutan: stadskvarteret i sajtens färger som bakgrund, med en mörk ton över så att texten syns tydligt */
+.contact{background:linear-gradient(100deg,rgba(14,34,48,.92) 0%,rgba(14,34,48,.78) 45%,rgba(14,34,48,.4) 100%),var(--plum) url("bilder/kontakt-kvarter.webp") center/cover no-repeat;color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
 .contact h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.8rem 0 1rem}
 .contact .eyebrow{color:#8ccfd3}
 .contact .lead{color:#8ccfd3}
@@ -674,48 +849,32 @@ form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radiu
 .field textarea{min-height:110px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-note{font-size:.85rem;color:var(--ink-soft)}
-.reply-note{display:flex;align-items:center;gap:.6rem;font-size:.92rem;font-weight:600;color:var(--ink);background:var(--accent-soft);border-radius:12px;padding:.7rem .9rem}
+.reply-note{display:flex;align-items:center;gap:.8rem;margin:0 0 .4rem;font-size:.95rem;font-weight:500;color:var(--ink-soft)}
 .reply-note svg{width:20px;height:20px;flex:none;color:var(--ink)}
+.reply-foto{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover}
 .form-error{font-size:.9rem;font-weight:600;color:var(--accent-deep)}
 .field .req{color:var(--accent)}
 .field .opt{font-weight:400;color:var(--ink-soft)}
 .svc{border:0;margin:0;padding:0;min-width:0}
 .svc legend{padding:0;margin-bottom:.5rem;font-weight:600;font-size:.9rem}
-.svc-opts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+/* Vad vill du ha hjälp med: knappar som man kan välja en eller båda av */
+.svc-chips{display:flex;flex-wrap:wrap;gap:10px}
+.svc-chip{position:relative;display:inline-flex;align-items:center;padding:.75rem 1.4rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer;user-select:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.svc-chip:hover{border-color:var(--accent)}
+.svc-chip:active{transform:scale(.97)}
+.svc-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.svc-chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.svc-chip:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-reduced-motion:reduce){.svc-chip{transition:none}}
 .check{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.9rem;cursor:pointer;width:fit-content}
 .check input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-/* Formulärets val: en rad med reglage för "Jag har redan en hemsida" och två klickbara kort för tjänsterna */
-.toggle-row,.opt-card{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
-.toggle-row:hover,.opt-card:hover{border-color:#b9ccd2}
-.toggle-row input,.opt-card input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.toggle-row:has(input:focus-visible),.opt-card:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.opt-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent-2);flex:none;transition:background-color .2s ease,color .2s ease}
-.opt-ico svg{width:18px;height:18px}
-.tr-txt{flex:1;font-weight:600;font-size:.92rem}
-.sw{position:relative;width:42px;height:24px;border-radius:999px;background:#cbdbe0;flex:none;transition:background-color .2s ease}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(11,26,35,.3);transition:transform .2s cubic-bezier(.3,1.3,.5,1)}
-.svc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.oc-txt{display:grid;gap:1px;line-height:1.25}
-.oc-txt b{font-size:.95rem}
-.oc-txt small{font-size:.8rem;font-weight:500;color:var(--ink-soft)}
-.oc-mark{display:grid;place-items:center;width:22px;height:22px;margin-left:auto;border-radius:50%;border:1.5px solid #b9ccd2;flex:none;transition:background-color .2s ease,border-color .2s ease}
-.oc-mark::after{content:"";width:9px;height:5px;margin-top:-2px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
-/* Valt läge */
-.toggle-row:has(input:checked),.opt-card:has(input:checked){border-color:var(--accent);background:#f3f8fa;box-shadow:0 10px 24px -18px rgba(0,16,91,.55)}
-.toggle-row:has(input:checked) .opt-ico,.opt-card:has(input:checked) .opt-ico{background:var(--accent);color:#fff}
-.toggle-row:has(input:checked) .sw{background:var(--accent)}
-.toggle-row:has(input:checked) .sw::after{transform:translateX(18px)}
-.opt-card:has(input:checked) .oc-mark{background:var(--accent);border-color:var(--accent)}
-.opt-card:has(input:checked) .oc-mark::after{transform:rotate(-45deg) scale(1)}
-@media (max-width:520px){.svc-opts{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.toggle-row,.opt-card,.opt-ico,.sw,.sw::after,.oc-mark,.oc-mark::after{transition:none}}
 .field input[aria-invalid="true"]{border-color:var(--accent);background:#f0f6f8}
 .field-error{font-size:.82rem;font-weight:600;color:var(--accent-deep)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 form button[disabled]{opacity:.7;cursor:wait}
 .sent{display:grid;gap:.6rem;text-align:center;padding:30px 10px}
 .sent h3{font-size:1.6rem}
-@media (max-width:860px){.contact{grid-template-columns:1fr}}
+@media (max-width:860px){.contact{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(14,34,48,.9),rgba(14,34,48,.7)),var(--plum) url("bilder/kontakt-kvarter-900.webp") center/cover no-repeat}}
 @media (max-width:480px){.two{grid-template-columns:1fr}}
 
 /* ---------- Footer ---------- */
@@ -765,33 +924,6 @@ footer{padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--i
 }
 /* Tillgänglighet: platshållartext med tillräcklig kontrast */
 ::placeholder{color:#66767d;opacity:1}
-/* Kalender överst i kontaktformuläret */
-.pick{display:grid;gap:12px;padding-bottom:18px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-.step-t{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.02em;margin:0}
-.step-t span{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-family:var(--body);font-size:.8rem;font-weight:700;flex:none}
-.step-t small{font-family:var(--body);font-weight:500;font-size:.82rem;color:var(--ink-soft);letter-spacing:0}
-.cal-top{display:flex;align-items:center;justify-content:space-between}
-.cal-top b{font-size:1rem;text-transform:capitalize}
-.cal-nav{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:1.1rem;line-height:1}
-.cal-nav:disabled{opacity:.35;cursor:default}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.cal .dow{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:.2rem 0}
-.cal button{aspect-ratio:1;border:0;border-radius:10px;background:var(--accent-soft);font-weight:600;font-size:.92rem;cursor:pointer;transition:background .15s,color .15s}
-.cal button:hover:not(:disabled){background:var(--accent-soft)}
-.cal button:disabled{background:transparent;color:#66767d;text-decoration:line-through;text-decoration-color:rgba(113,106,117,.45);cursor:default;font-weight:400}
-.cal button.today{box-shadow:inset 0 0 0 1.5px var(--line)}
-.cal button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.slots button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:.55rem 0;font-weight:600;font-size:.9rem;cursor:pointer}
-.slots button:hover{border-color:var(--ink)}
-.slots button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.hint{color:var(--ink-soft);font-size:.92rem}
-.meet-note{font-size:.9rem;color:var(--ink-soft)}
-.picked{display:flex;align-items:center;gap:.6rem;background:var(--accent-soft);border-radius:12px;padding:.7rem .9rem;font-weight:600;font-size:.95rem}
-.picked svg{width:20px;height:20px;color:var(--ink);flex:none}
-.alt-time{color:var(--ink-soft);font-size:.88rem}
-.alt-time a{color:var(--accent-deep);font-weight:600}
-@media (max-width:420px){.slots{grid-template-columns:repeat(3,1fr)}}
 .skip{position:absolute;left:16px;top:-80px;z-index:100;background:#fff;color:#0b1a23;padding:.75rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 0 0 3px #0e2230}
 .skip:focus{top:12px}
 main:focus{outline:none}
@@ -821,7 +953,9 @@ main:focus{outline:none}
   .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .has-sub>a::after{display:none}
   .has-sub>a{padding-right:14px!important}
-  .has-sub>a::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.7}
+  .has-sub>a::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+  /* Pilen vid Tjänster vänds uppåt när rullgardinen är öppen */
+  .has-sub:hover>a::before,.has-sub:focus-within>a::before{transform:translateY(3px) rotate(-135deg);opacity:1}
   .nav-links .has-sub .sub a{padding:.65rem .8rem;border-radius:10px;color:#ece8e2;text-align:left;white-space:nowrap}
   .nav-links .has-sub .sub a::after{display:none}
   .nav-links .has-sub .sub a:hover,.nav-links .has-sub .sub a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
@@ -831,7 +965,7 @@ main:focus{outline:none}
   .nav-links .has-sub .sub a{font-size:1rem}
   .has-sub .sub small{display:none}
 }
-@media (prefers-reduced-motion:reduce){.has-sub .sub{transition:none}}
+@media (prefers-reduced-motion:reduce){.has-sub .sub,.has-sub>a::before{transition:none}}
 /* Tjänster-menyn: lika bred som listen, numrerade tjänster med kort text och Webbdesigns paket till höger */
 .has-sub .sub a{display:flex;align-items:baseline;gap:.75rem}
 .has-sub .sub a>span:last-child{display:grid;gap:1px}
@@ -1089,12 +1223,14 @@ html.nav-liten body:has(.hero) .nav .brand img{filter:brightness(0)}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("main a:not([class]), footer a:not([class])").forEach(a => {
+  document.querySelectorAll("main a:not([class])").forEach(a => {
     if (a.closest(".jump, .toc, .crumbs, nav")) return;
     const own = a.textContent.trim();
     if (!own || own.includes("@")) return;                       // e-postadresser markeras inte
-    const around = a.parentElement.textContent.replace(own, "").replace(/[\s·|–—,.:;!?()]+/g, "");
-    if (around.length >= 3) a.classList.add("hl-inline");      // bara länkar med annan text runt sig
+    // Texten runt länken, utan andra länkars text: länkar som bara står bredvid varandra (t.ex. i sidfoten) markeras inte
+    let around = a.parentElement.textContent;
+    a.parentElement.querySelectorAll("a").forEach(x => { around = around.replace(x.textContent, ""); });
+    if (around.replace(/[\s·|–—,.:;!?()©\d]+/g, "").length >= 3) a.classList.add("hl-inline"); // bara länkar i en förklarande text
   });
 });
 </script>
@@ -1102,7 +1238,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* Länkar som ligger mitt i en skriven mening färgas från vänster till höger, som med en överstrykningspenna, när man håller musen över dem.
    Fristående länkar (t.ex. "Se vad som ingår →") och e-postadresser får ingen markering. Klassen hl-inline sätts av skriptet nedan. */
 a.hl-inline,.hl-link{text-decoration-color:var(--accent-2);text-underline-offset:3px;background-image:linear-gradient(90deg,#bfe6e8,#bfe6e8);background-repeat:no-repeat;background-position:0 88%;background-size:0% 78%;border-radius:2px;transition:background-size .45s cubic-bezier(.3,.7,.3,1),text-decoration-color .3s ease,color .2s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent;color:var(--ink)}
+a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent}
 </style>
 </head>
 <body>
@@ -1110,10 +1246,10 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
+    <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><span class="brand-mark"><img class="brand-abi" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><img class="brand-s" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="" aria-hidden="true" width="554" height="164"></span><span class="brand-sub">media</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/" aria-current="page">Hem</a></li>
-      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/priser#tillagg"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
+      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/underhall-hemsida"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/alla-tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
       <li><a href="/branscher">Branscher</a></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss">Om oss</a></li>
@@ -1176,6 +1312,55 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
         </li>
       </ul>
     </div>
+  </section>
+
+  <!-- Webbdesign: design och utveckling är samma arbete. Texterna kommer från avsnittet Webbdesign på /tjanster -->
+  <section class="section wd-section" id="webbdesign-och-utveckling">
+    <div class="wd-pin"><div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Webbdesign och webbutveckling</span>
+        <h2>Webbdesign med utvecklingen <em class="hl-it">inbakad.</em></h2>
+        <p class="lead">Hos oss är design och utveckling samma arbete: vi tar hand om både hur hemsidan ser ut och hur den fungerar, så att du kan fokusera på dina kunder.</p>
+      </div>
+      <!-- Domän → Webbdesign → Webbutveckling → En färdig hemsida, med det som ingår på vägen mellan korten -->
+      <div class="wd-flow">
+        <div class="wd-link wd-start">
+          <span class="wd-link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <b>Domän</b>
+          <span class="wd-link-txt">Adressen registreras i ditt namn.</span>
+        </div>
+        <article class="wd-card">
+          <span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg></span>
+          <span class="wd-n">01</span>
+          <h3>Webbdesign</h3>
+          <p>Vi formar hemsidan efter ditt varumärke, med dina färger och bilder, så att den fungerar i mobil, surfplatta och dator.</p>
+        </article>
+        <div class="wd-link">
+          <span class="wd-link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg></span>
+          <b>Logga och företagsfärger</b>
+          <span class="wd-link-txt">Saknar du logga tar vi fram en tillsammans.</span>
+        </div>
+        <article class="wd-card">
+          <span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+          <span class="wd-n">02</span>
+          <h3>Webbutveckling</h3>
+          <p>Vi bygger funktionerna du behöver, som formulär, bokningar, beställningar och betalning. Vad som ingår beror på paketet.</p>
+        </article>
+        <div class="wd-link">
+          <span class="wd-link-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <b>Utan krångel</b>
+          <span class="wd-link-txt">Inget publiceras innan du är nöjd.</span>
+        </div>
+        <article class="wd-card wd-sum">
+          <span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8.5 14.5l2 2 4-4"/></svg></span>
+          <span class="wd-n">03</span>
+          <h3>En färdig hemsida</h3>
+          <p>Ett sammanhängande uppdrag med fast pris. Du väljer aldrig mellan design och funktion, båda ingår i alla paket.</p>
+        </article>
+      </div>
+      <div class="wd-bar" aria-hidden="true"><i></i></div>
+      <p class="wd-more"><a class="btn btn-line" href="/tjanster#webbdesign">Läs mer om webbdesign och webbutveckling →</a></p>
+    </div></div>
   </section>
 
   <!-- Kundcase -->
@@ -1309,18 +1494,7 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
       </div>
       <div class="plans" id="plans"></div>
       <!-- bara-hem -->
-      <div class="see-cta">
-        <div class="see-cta-txt">
-          <span class="eyebrow">Nästa steg</span>
-          <h3>Vill du se hur din sajt kan se ut?</h3>
-          <p>Boka ett kostnadsfritt möte så går vi igenom ditt företag, vad du behöver och hur din hemsida kan se ut.</p>
-          <ul class="see-cta-facts"><li>Kostnadsfritt</li><li>Via Microsoft Teams</li><li>Inga förpliktelser</li></ul>
-        </div>
-        <div class="see-cta-act">
-          <a class="btn see-cta-btn" href="/boka">Boka ett möte <span aria-hidden="true">→</span></a>
-          <a class="see-cta-alt" href="mailto:hej@sabimedia.se?subject=Hur%20kan%20min%20hemsida%20se%20ut%3F">eller mejla oss</a>
-        </div>
-      </div>
+      <div class="plans-compare"><a class="btn btn-ink" href="/priser#jamfor">Jämför paketen i detalj →</a></div>
       <!-- /bara-hem -->
       <div class="plan-help">
         <div class="help-card help-card-dark">
@@ -1341,7 +1515,21 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
         </div>
       </div>
       <!-- bara-hem -->
-      <div class="compare-link"><a class="btn btn-ink" href="/priser#jamfor">Jämför paketen i detalj →</a><a class="btn btn-line" href="/priser#anpassa">Har du redan domän eller logga? Anpassa paketet och se ditt pris →</a></div>
+      <div class="see-stage">
+        <!-- Startsidans video som bakgrund. Spelas bara när delen syns (skriptet för .see-cta-video) -->
+        <video class="see-cta-video" muted loop playsinline preload="none" poster="bilder/hero-video-poster.webp" aria-hidden="true"><source src="bilder/hero-video-1280.mp4" type="video/mp4" media="(max-width: 900px)"><source src="bilder/hero-video-1920.mp4" type="video/mp4"></video>
+      <div class="see-cta">
+        <div class="see-cta-txt">
+          <span class="eyebrow">Nästa steg</span>
+          <h3>Vill du se hur din sajt kan se ut?</h3>
+          <p>Boka ett kostnadsfritt möte så går vi igenom ditt företag, vad du behöver och hur din hemsida kan se ut.</p>
+        </div>
+        <div class="see-cta-act">
+          <a class="btn see-cta-btn" href="/boka">Boka ett möte <span aria-hidden="true">→</span></a>
+          <a class="see-cta-alt" href="mailto:hej@sabimedia.se?subject=Hur%20kan%20min%20hemsida%20se%20ut%3F">eller mejla oss</a>
+        </div>
+      </div>
+      </div>
       <!-- /bara-hem -->
       <!-- bara-priser: jämförelsen visas på /priser och tas bort från startsidan av scripts/build-pages.py -->
       <div class="compare-head" id="jamfor">
@@ -1350,7 +1538,76 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
       </div>
       <div class="compare" id="prices"></div>
       <!-- /bara-priser -->
+      <!-- bara-priser -->
       <p class="price-note" id="price-note"></p>
+      <!-- /bara-priser -->
+    </div>
+  </section>
+
+  <!-- SEO och webbdesign: samma beslut i designen hjälper både Google och kunden. Fakta från /grundlaggande-seo och /seo-tjanst -->
+  <section class="section seo-section" id="seo-och-webbdesign" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">SEO och webbdesign</span>
+        <h2>En hemsida som är byggd <em class="hl-it">för att hittas.</em></h2>
+        <p class="lead">En professionell hemsida ska inte bara se bra ut – den ska också hjälpa potentiella kunder att hitta ditt företag. Därför tänker vi på både design och synlighet redan från början.</p>
+        <p class="lead">Alla hemsidor från Sabi Media inkluderar <a href="/grundlaggande-seo">grundläggande SEO</a>, med genomtänkta rubriker, tydlig sidstruktur och tekniska inställningar som gör det enklare för sökmotorer att förstå ditt innehåll.</p>
+      </div>
+      <!-- Det Google ser och det kunden ser: samma påhittade sida som kod och som telefon. Flikarna (eller skriptet för
+           .seo-demo, som byter flik av sig själv när delen syns) lyser upp samma del på båda sidorna. -->
+      <div class="seo-demo" data-aspekt="rubriker">
+        <div class="seo-split" id="seo-split" role="tabpanel">
+          <div class="seo-pane seo-pane-g">
+            <p class="seo-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Det Google ser</p>
+            <div class="seo-code" aria-hidden="true">
+            <span class="kl" data-a="rubriker" data-m="h1">&lt;<span class="t">title</span>&gt;Eventbyrå i Borås – Nordljus Event&lt;/<span class="t">title</span>&gt;</span>
+            <span class="kl" data-a="mobil" data-m="fart">&lt;<span class="t">meta</span> <span class="n">name</span>=<span class="v">"viewport"</span> <span class="n">content</span>=<span class="v">"width=device-width"</span>&gt;</span>
+            <span class="kl" data-a="struktur" data-m="nav">&lt;<span class="t">nav</span>&gt;</span>
+            <span class="kl in" data-a="struktur" data-m="nav">&lt;<span class="t">a</span> <span class="n">href</span>=<span class="v">"/event"</span>&gt;Event&lt;/<span class="t">a</span>&gt;</span>
+            <span class="kl in" data-a="struktur" data-m="nav">&lt;<span class="t">a</span> <span class="n">href</span>=<span class="v">"/kontakt"</span>&gt;Kontakt&lt;/<span class="t">a</span>&gt;</span>
+            <span class="kl" data-a="struktur" data-m="nav">&lt;/<span class="t">nav</span>&gt;</span>
+            <span class="kl" data-a="rubriker" data-m="h1">&lt;<span class="t">h1</span>&gt;Event och fester i Borås&lt;/<span class="t">h1</span>&gt;</span>
+            <span class="kl" data-a="bilder" data-m="bild">&lt;<span class="t">img</span> <span class="n">src</span>=<span class="v">"dukat-festbord.webp"</span></span>
+            <span class="kl in" data-a="bilder" data-m="bild"><span class="n">alt</span>=<span class="v">"Dukat festbord"</span>&gt;</span>
+            <span class="kl" data-a="rubriker" data-m="h2">&lt;<span class="t">h2</span>&gt;Våra event&lt;/<span class="t">h2</span>&gt;</span>
+            <span class="kl" data-a="struktur" data-m="knapp">&lt;<span class="t">a</span> <span class="n">href</span>=<span class="v">"/boka"</span>&gt;Boka event →&lt;/<span class="t">a</span>&gt;</span>
+            <span class="kl seo-fart" data-a="mobil" data-m="fart"><span class="c">// Laddning i mobilen</span><span class="fart-bar"><i></i></span></span>
+            </div>
+          <p class="seo-txt" data-a="rubriker">En H1 per sida som säger vad och var, och underrubriker i rätt ordning.</p>
+          <p class="seo-txt" data-a="mobil">Snabba sidor som fungerar i mobilen, där de flesta söker.</p>
+          <p class="seo-txt" data-a="struktur">Menyn och länkarna visar vilka sidor som är viktigast.</p>
+          <p class="seo-txt" data-a="bilder">Alt-text och beskrivande filnamn som säger vad bilden visar.</p>
+          </div>
+          <div class="seo-bro" aria-hidden="true"><span class="seo-bro-line"></span><span class="seo-bro-pill"></span><span class="seo-bro-line"></span></div>
+          <div class="seo-pane seo-pane-k">
+            <p class="seo-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Det kunden ser</p>
+            <div class="seo-phone" aria-hidden="true">
+              <span class="ph-load" data-a="mobil" data-m="fart"><i></i></span>
+              <span class="ph-top" data-a="struktur" data-m="nav"><b>Nordljus</b><span>Event</span><span>Kontakt</span></span>
+              <span class="ph-h1" data-a="rubriker" data-m="h1">Event och fester i Borås</span>
+              <span class="ph-btn" data-a="struktur" data-m="knapp">Boka event →</span>
+              <span class="ph-img" data-a="bilder" data-m="bild"><span class="ph-alt">alt: Dukat festbord</span></span>
+              <span class="ph-h2" data-a="rubriker" data-m="h2">Våra event</span>
+            </div>
+          <p class="seo-txt" data-a="rubriker">Förstår direkt att hen har hittat rätt, och hittar rätt avsnitt utan att leta.</p>
+          <p class="seo-txt" data-a="mobil">Sidan öppnas direkt i telefonen, så besökaren stannar i stället för att gå tillbaka till Google.</p>
+          <p class="seo-txt" data-a="struktur">En tydlig väg till pris, tider och knappen för att boka eller beställa.</p>
+          <p class="seo-txt" data-a="bilder">Bilder som visar det du säljer, och som läses upp för den som använder skärmläsare.</p>
+          </div>
+        </div>
+        <p class="seo-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.2 15.4a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg>Dra musen över en del av koden eller mobilen, eller tryck på knapparna, för att se hur de hänger ihop.</p>
+        <div class="seo-tabs" role="tablist" aria-label="Del av designen">
+          <button type="button" role="tab" class="seo-tab" id="seo-tab-rubriker" data-a="rubriker" aria-selected="true" aria-controls="seo-split"><span>Rubriker</span><i class="seo-prog" aria-hidden="true"></i></button>
+          <button type="button" role="tab" class="seo-tab" id="seo-tab-mobil" data-a="mobil" aria-selected="false" aria-controls="seo-split"><span>Mobil och fart</span><i class="seo-prog" aria-hidden="true"></i></button>
+          <button type="button" role="tab" class="seo-tab" id="seo-tab-struktur" data-a="struktur" aria-selected="false" aria-controls="seo-split"><span>Struktur</span><i class="seo-prog" aria-hidden="true"></i></button>
+          <button type="button" role="tab" class="seo-tab" id="seo-tab-bilder" data-a="bilder" aria-selected="false" aria-controls="seo-split"><span>Bilder</span><i class="seo-prog" aria-hidden="true"></i></button>
+        </div>
+        <p class="seo-exempel">Påhittat eventföretag, bara som exempel.</p>
+      </div>
+      <div class="seo-mer">
+        <p>Vill du öka din synlighet ytterligare efter lanseringen erbjuder vi även löpande</p>
+        <a class="btn btn-ink" href="/seo-tjanst">Sökmotoroptimering (SEO) →</a>
+      </div>
     </div>
   </section>
 
@@ -1360,7 +1617,10 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
       <div class="section-head">
         <span class="eyebrow">Ägande</span>
         <h2>Du äger <em class="hl-it">allt.</em></h2>
-        <p class="lead">Hemsidan är något du köper, inte hyr. Vill du en dag byta webbyrå tar du med dig alltihop.</p>
+        <p class="lead">Vi tycker att du ska äga det du betalar för. Därför bygger vi hemsidor där du som kund står som ägare och har kontroll över din egen digitala närvaro. Det innebär att domän, webbplats och tillhörande material tillhör dig – inte oss.</p>
+        <p class="agande-txt">Hos Sabi Media tror vi inte på onödiga bindningstider eller lösningar som gör dig beroende av en och samma leverantör. Du ska själv kunna bestämma hur länge du vill samarbeta med oss och vad som passar ditt företag bäst.</p>
+        <p class="agande-txt">Skulle du i framtiden vilja byta webbyrå, ta över hanteringen själv eller utveckla hemsidan tillsammans med någon annan ska du kunna göra det utan att börja om från noll. Du tar med dig det du har investerat i, utan att förlora din webbplats eller behöva bygga upp allt på nytt.</p>
+        <p class="agande-slut">Vi bygger din hemsida – men du behåller friheten att bestämma över den.</p>
       </div>
       <!-- Tre byggklossar staplade på varandra: adressen längst ner, sedan platsen och överst själva sidan -->
       <div class="tower">
@@ -1418,38 +1678,22 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
           <div class="contact-alt" id="contact-alt"></div>
         </div>
         <form id="form" novalidate>
-          <div class="pick">
-            <p class="step-t"><span>01</span>Välj dag och tid för ett kostnadsfritt samtal <small>(valfritt)</small></p>
-            <div class="cal-top">
-              <button class="cal-nav" id="prev" type="button" aria-label="Föregående månad">‹</button>
-              <b id="month" aria-live="polite"></b>
-              <button class="cal-nav" id="next" type="button" aria-label="Nästa månad">›</button>
-            </div>
-            <div class="cal" id="cal"></div>
-            <div id="slots"><p class="hint">Välj en dag för att se lediga tider. Vardagar kl. 10–20.</p></div>
-            <p class="picked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="picked-text">Ingen tid vald än</span></p>
-            <p class="meet-note">Mötet sker via Microsoft Teams.</p>
-            <p class="alt-time">Funkar inte tiderna? <a id="alt-mail" href="mailto:hej@sabimedia.se">Skicka ett mejl</a> så hittar vi en tid.</p>
-          </div>
-          <p class="step-t"><span>02</span>Dina uppgifter</p>
+          <p class="reply-note"><img class="reply-foto" src="bilder/safiya-180.webp" width="48" height="48" alt="Safiya Ibrahim, grundare av Sabimedia" loading="lazy" decoding="async"><span>Safiya läser er förfrågan inom 24 timmar</span></p>
+          <fieldset class="field svc"><legend>Vad vill du ha hjälp med?</legend><div class="svc-chips"><label class="svc-chip"><input type="checkbox" name="services" value="Webbdesign">Webbdesign</label><label class="svc-chip"><input type="checkbox" name="services" value="SEO">SEO</label><label class="svc-chip"><input type="checkbox" name="services" value="Befintlig hemsida">Befintlig hemsida</label></div></fieldset>
+          <div class="field"><label for="f-msg">Berätta om ditt projekt</label><textarea id="f-msg" name="message"></textarea></div>
           <div class="two">
-            <div class="field"><label for="f-name">Ditt namn <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-name">Namn</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f-company">Företag</label><input id="f-company" name="company" autocomplete="organization"></div>
           </div>
           <div class="two">
             <div class="field"><label for="f-phone">Telefon <span class="opt">(valfritt)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="070-123 45 67"></div>
-            <div class="field"><label for="f-email">E-post <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="namn@foretag.se" required></div>
+            <div class="field"><label for="f-email">E-post</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="namn@foretag.se" required></div>
           </div>
-          <label class="toggle-row"><span class="opt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/></svg></span><span class="tr-txt">Jag har redan en hemsida</span><input type="checkbox" role="switch" id="f-has-web" aria-controls="web-field" aria-expanded="false"><span class="sw" aria-hidden="true"></span></label>
-          <div class="field" id="web-field" hidden><label for="f-web">Nuvarande hemsida</label><input id="f-web" name="website" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="dittforetag.se" disabled></div>
-          <fieldset class="field svc"><legend>Vad vill du ha hjälp med?</legend><div class="svc-opts"><label class="opt-card"><input type="checkbox" name="services" value="Webbdesign"><span class="opt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="oc-txt"><b>Webbdesign</b><small>Ny hemsida</small></span><span class="oc-mark" aria-hidden="true"></span></label><label class="opt-card"><input type="checkbox" name="services" value="SEO"><span class="opt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 13l2-2 2 1.5 2.5-3"/></svg></span><span class="oc-txt"><b>SEO</b><small>Synas på fler sökningar</small></span><span class="oc-mark" aria-hidden="true"></span></label></div></fieldset>
-          <div class="field"><label for="f-plan">Paket</label><select id="f-plan" name="plan"><option value="">Vet inte än</option></select></div>
-          <div class="field"><label for="f-msg">Berätta om ditt företag</label><textarea id="f-msg" name="message" placeholder="Vad säljer du? Har du Instagram? Något särskilt du vill ha på sidan?"></textarea></div>
+          <input type="hidden" id="f-plan" name="plan"><!-- fylls i av knapparna "Välj paket" -->
           <div class="hp" aria-hidden="true"><label for="f-hp">Lämna tomt</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
           <button class="btn btn-accent" type="submit" id="form-submit">Skicka förfrågan</button>
-          <p class="reply-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vi svarar på din förfrågan inom 24 timmar.</p>
-          <p class="form-note">Fält med * måste fyllas i. Dina uppgifter används bara för att besvara din förfrågan – läs mer i vår <a href="/integritetspolicy">integritetspolicy</a>.</p>
+          <p class="form-note">Dina uppgifter används bara för att besvara din förfrågan – läs mer i vår <a href="/integritetspolicy">integritetspolicy</a>.</p>
         </form>
       </div>
     </div>
@@ -1458,9 +1702,9 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 
 <footer>
   <div class="wrap foot">
-    <a class="brand brand-foot" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
+    <a class="brand brand-foot" href="/" aria-label="Sabimedia – till startsidan"><span class="brand-mark"><img class="brand-abi" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><img class="brand-s" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="" aria-hidden="true" width="554" height="164"></span><span class="brand-sub">media</span></a>
     <nav class="foot-cols" aria-label="Sidfot">
-      <div class="foot-col"><p class="foot-h">Tjänster</p><a href="/tjanster">Webbdesign</a><a href="/seo-tjanst">SEO</a><a href="/hjalp-med-befintlig-hemsida">Befintlig hemsida</a><a href="/priser#tillagg">Underhåll</a><a href="/tjanster#sa-funkar-det">Så funkar det</a></div>
+      <div class="foot-col"><p class="foot-h">Tjänster</p><a href="/alla-tjanster">Alla tjänster</a><a href="/tjanster">Webbdesign</a><a href="/seo-tjanst">SEO</a><a href="/hjalp-med-befintlig-hemsida">Befintlig hemsida</a><a href="/underhall-hemsida">Underhåll</a><a href="/tjanster#sa-funkar-det">Så funkar det</a></div>
       <div class="foot-col"><p class="foot-h">Priser</p><a href="/priser#paket-start">Start</a><a href="/priser#paket-business">Business</a><a href="/priser#paket-pro">Pro</a><a href="/priser#jamfor">Jämför paketen</a><a href="/priser#anpassa">Anpassa paketet</a><a href="/priskalkylator">Priskalkylator</a></div>
       <div class="foot-col"><p class="foot-h">Om Sabimedia</p><a href="/om-oss">Om oss</a><a href="/kundcase-cookie-munch">Kundcase</a><a href="/branscher">Branscher</a><a href="/hemsida-for-smaforetag">Hemsida för småföretag</a><a href="/webbyra-boras">Webbyrå i Borås</a></div>
       <div class="foot-col"><p class="foot-h">Hjälp och kontakt</p><a href="/faq">FAQ</a><a href="/guider">Guider</a><a href="/boka">Boka samtal</a><a href="/kontakt">Kontakt</a><a class="foot-ig" href="https://instagram.com/sabimediaa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@sabimediaa</a></div>
@@ -1556,7 +1800,8 @@ links.addEventListener("click", e => { if (e.target.closest("a")) { links.classL
 document.addEventListener("toggle", e => {
   const d = e.target;
   if (!(d instanceof HTMLDetailsElement) || !d.open || !d.parentElement) return;
-  for (const o of d.parentElement.children) if (o !== d && o.tagName === "DETAILS" && o.open) o.open = false;
+  // Frågor som redan håller på att glida igen (data-mal, se skriptet för .faq details) får stänga i lugn takt
+  for (const o of d.parentElement.children) if (o !== d && o.tagName === "DETAILS" && o.open && !o.dataset.mal) o.open = false;
 }, true);
 
 /* Arbetsprocessen: steget närmast skärmens mitt dras in mot rubriken, de andra skjuts längre bort ju längre ifrån de är */
@@ -1649,7 +1894,8 @@ if ($("#prices") && !$("#prices").children.length) $("#prices").innerHTML = `<ta
   <tfoot><tr><th></th>${CONFIG.plans.map((p, i) => `<td${pro(i)}><button class="btn ${p.featured ? "btn-accent" : "btn-line"}" type="button" data-plan="${esc(p.name)}"><span class="hide-sm">Välj </span>${esc(p.name)}</button></td>`).join("")}</tr></tfoot>
 </table>`;
 // Timpriset efter supportperioden visas bara på /priser, inte på startsidan
-$("#price-note").textContent = "Alla priser är från-priser och engångspriser exklusive moms. Slutpriset beror på vad du behöver." + ($(".hero") ? "" : " Efter supportperioden kostar vår hjälp 400 kr i timmen exkl. moms (200 kr med uppdateringsavtal).");
+// Prisnoten finns bara på /priser
+if ($("#price-note")) $("#price-note").textContent = "Alla priser är från-priser och engångspriser exklusive moms. Slutpriset beror på vad du behöver. Efter supportperioden kostar vår hjälp 400 kr i timmen exkl. moms (200 kr med uppdateringsavtal).";
 if (!$("#plans").children.length) $("#plans").innerHTML = CONFIG.plans.map(p => `
   <div class="plan-row">
   ${p.exampleImg ? `<a class="plan-shot" href="${esc(p.example)}"><span class="laptop"><span class="laptop-screen"><span class="laptop-view"><img src="bilder/${p.exampleImg}-680.webp" srcset="bilder/${p.exampleImg}-400.webp 400w, bilder/${p.exampleImg}-680.webp 680w, bilder/${p.exampleImg}-960.webp 960w" sizes="(max-width:900px) 92vw, 600px" width="960" height="720" alt="Exempel på en hemsida med ${esc(p.name)}: ${esc(p.exampleLabel)}" loading="lazy"></span></span><span class="laptop-deck" aria-hidden="true"><span class="deck"><span class="keys"></span><span class="trackpad"></span></span></span></span><span class="plan-shot-cap"><span class="psc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="psc-txt"><b>Se exempelsidan</b><small>${esc(p.exampleLabel.charAt(0).toUpperCase() + p.exampleLabel.slice(1))} · byggd med ${esc(p.name)}</small></span><span class="psc-pil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>` : ""}
@@ -1683,7 +1929,6 @@ if (CONFIG.booking) {
 
 /* ---------- Contact ---------- */
 if ($("#form")) {
-$("#f-plan").insertAdjacentHTML("beforeend", CONFIG.plans.map(p => `<option>${esc(p.name)}</option>`).join(""));
 /* /kontakt?paket=Business väljer paketet i listan */
 const wantedPlan = new URLSearchParams(location.search).get("paket");
 if (CONFIG.plans.some(p => p.name === wantedPlan)) $("#f-plan").value = wantedPlan;
@@ -1706,62 +1951,8 @@ if (CONFIG.phone) alt.push(`<a href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g, "
 alt.push(`<a href="mailto:${esc(CONFIG.email)}"><span>${ICON.mail}</span>${esc(CONFIG.email)}</a>`);
 $("#contact-alt").innerHTML = alt.join("");
 
-/* Kalender: vardagar kl. 10–20 i 30-minuterspass. Vald tid skickas med förfrågan. */
-const pad = n => String(n).padStart(2, "0");
-const dayFmt = new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long" });
-const monthFmt = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
-const today = new Date(); today.setHours(0, 0, 0, 0);
-let view = new Date(today.getFullYear(), today.getMonth(), 1);
-const lastView = new Date(today.getFullYear(), today.getMonth() + 2, 1);
-let picked = { date: null, time: null };
-function slotsFor(date) {
-  const out = [], now = new Date();
-  for (let m = 10 * 60; m < 20 * 60; m += 30) {
-    const t = new Date(date); t.setHours(0, m, 0, 0);
-    if (t - now >= 60 * 60 * 1000) out.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
-  }
-  return out;
-}
-const bookable = d => d.getDay() % 6 !== 0 && d >= today && slotsFor(d).length > 0;
-const cap = s => s.replace(/^./, c => c.toUpperCase());
-function renderCal() {
-  $("#month").textContent = monthFmt.format(view);
-  $("#prev").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
-  $("#next").disabled = view >= lastView;
-  const cells = ["mån", "tis", "ons", "tor", "fre", "lör", "sön"].map(d => `<span class="dow">${d}</span>`);
-  for (let i = 0; i < (view.getDay() + 6) % 7; i++) cells.push("<span></span>");
-  const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-  for (let i = 1; i <= n; i++) {
-    const d = new Date(view.getFullYear(), view.getMonth(), i);
-    cells.push(`<button type="button" data-d="${+d}" ${bookable(d) ? "" : "disabled"} class="${+d === +today ? "today" : ""}" aria-pressed="${!!picked.date && +d === +picked.date}" aria-label="${dayFmt.format(d)}">${i}</button>`);
-  }
-  $("#cal").innerHTML = cells.join("");
-}
-function renderSlots() {
-  $("#slots").innerHTML = picked.date
-    ? `<div class="slots">${slotsFor(picked.date).map(t => `<button type="button" data-t="${t}" aria-pressed="${t === picked.time}">${t}</button>`).join("")}</div>`
-    : '<p class="hint">Välj en dag för att se lediga tider. Vardagar kl. 10–20.</p>';
-  $("#picked-text").textContent = picked.date && picked.time ? cap(`${dayFmt.format(picked.date)} kl. ${picked.time}`)
-    : picked.date ? cap(`${dayFmt.format(picked.date)} – välj en tid`) : "Ingen tid vald än";
-}
-$("#cal").addEventListener("click", e => {
-  const b = e.target.closest("button[data-d]"); if (!b) return;
-  picked = { date: new Date(+b.dataset.d), time: null };
-  renderCal(); renderSlots();
-});
-$("#slots").addEventListener("click", e => {
-  const b = e.target.closest("button[data-t]"); if (!b) return;
-  picked.time = b.dataset.t; renderSlots();
-});
-$("#prev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); renderCal(); });
-$("#next").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); renderCal(); });
-$("#alt-mail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Önskar en annan tid för samtal")}`;
-renderCal();
-
 /* Fältkontroller: namn och e-post krävs, telefon är valfritt men måste vara ett giltigt nummer om det fylls i */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/* Webbadress: valfritt http(s):// och www, minst en punkt och en ändelse på två bokstäver, t.ex. sabimedia.se */
-const WEB_RE = /^(https?:\/\/)?([a-z0-9åäö]([a-z0-9åäö-]*[a-z0-9åäö])?\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
 function validPhone(v) {
   if (!/^\+?[\d\s\-()]+$/.test(v)) return false;
   const digits = v.replace(/\D/g, "");
@@ -1785,20 +1976,12 @@ function validate(f) {
   const checks = [
     [$("#f-name"), !f.name.trim() ? "Skriv ditt namn." : ""],
     [$("#f-email"), !f.email.trim() ? "Skriv din e-postadress." : !EMAIL_RE.test(f.email.trim()) ? "E-postadressen ser inte rätt ut, t.ex. namn@foretag.se." : ""],
-    [$("#f-phone"), f.phone.trim() && !validPhone(f.phone.trim()) ? "Telefonnumret ser inte rätt ut, t.ex. 070-123 45 67." : ""],
-    [$("#f-web"), $("#f-has-web").checked && !(f.website || "").trim() ? "Skriv adressen till din hemsida, t.ex. dittforetag.se." : (f.website || "").trim() && !WEB_RE.test(f.website.trim()) ? "Webbadressen ser inte rätt ut, t.ex. dittforetag.se." : ""]
+    [$("#f-phone"), f.phone.trim() && !validPhone(f.phone.trim()) ? "Telefonnumret ser inte rätt ut, t.ex. 070-123 45 67." : ""]
   ];
   checks.forEach(([el, msg]) => setFieldError(el, msg));
   return checks.filter(([, msg]) => msg).map(([el, msg]) => ({ el, msg }));
 }
-/* Fältet för nuvarande hemsida visas bara när rutan är ikryssad */
-$("#f-has-web").addEventListener("change", e => {
-  const on = e.target.checked, input = $("#f-web");
-  $("#web-field").hidden = !on; input.disabled = !on;
-  e.target.setAttribute("aria-expanded", on);
-  if (on) input.focus(); else { input.value = ""; setFieldError(input, ""); }
-});
-["#f-name", "#f-email", "#f-phone", "#f-web"].forEach(sel => $(sel).addEventListener("input", e => {
+["#f-name", "#f-email", "#f-phone"].forEach(sel => $(sel).addEventListener("input", e => {
   if (e.target.getAttribute("aria-invalid")) validate(Object.fromEntries(new FormData($("#form"))));
 }));
 
@@ -1824,7 +2007,8 @@ function sendErrorHtml(err, mailto) {
 
 $("#form").addEventListener("submit", async e => {
   e.preventDefault();
-  const form = e.target, f = Object.fromEntries(new FormData(form));
+  const form = e.target, fd = new FormData(form), f = Object.fromEntries(fd);
+  f.services = fd.getAll("services").join(", ");  // båda valen följer med om man väljer två
   f.services = [...form.querySelectorAll('input[name="services"]:checked')].map(i => i.value).join(", ");
   const error = $("#form-error"), submit = $("#form-submit");
   const showError = html => { error.innerHTML = html; error.hidden = false; };
@@ -1836,10 +2020,10 @@ $("#form").addEventListener("submit", async e => {
   }
   if (f._honey) return;
   error.hidden = true;
-  const when = picked.date && picked.time ? `${dayFmt.format(picked.date)} kl. ${picked.time}` : "";
+  const when = "";
   const subject = when ? `Bokat samtal: ${when} – ${f.name}` : `Ny hemsideförfrågan från ${f.company || f.name}`;
   const body = [
-    `Namn: ${f.name}`, `Företag: ${f.company || "-"}`, `Telefon: ${f.phone || "-"}`, `E-post: ${f.email || "-"}`, `Nuvarande hemsida: ${f.website || "Ingen"}`, ...(when ? ["Möte via: Teams"] : []),
+    `Namn: ${f.name}`, `Företag: ${f.company || "-"}`, `Telefon: ${f.phone || "-"}`, `E-post: ${f.email || "-"}`, ...(when ? ["Möte via: Teams"] : []),
     `Tjänst: ${f.services || "Inte vald"}`, `Paket: ${f.plan || "Vet inte än"}`, "", f.message || ""
   ].join("\n");
   const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1875,7 +2059,7 @@ $("#year").textContent = new Date().getFullYear();
 /* Subtila animationer: korten glider in när man scrollar fram till dem */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
   document.documentElement.classList.add("js-anim");
-  const groups = [".section-head", ".features > *", ".examples > *", ".change-note", ".plans > *", ".see-cta", ".plan-help > *", ".compare-link", ".price-note", ".compare", ".own > *", ".faq > *", ".next-box", ...($(".hero") ? [".contact"] : [])];
+  const groups = [".section-head", ".features > *", ".examples > *", ".change-note", ".plans > *", ".plans-compare", ".see-cta", ".plan-help > *", ".price-note", ".compare", ".own > *", ".wd-flow > *", ".wd-more", ".seo-demo", ".seo-mer", ".faq > *", ".next-box", ...($(".hero") ? [".contact"] : [])];
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) e.target.classList.add("in");
   }), { rootMargin: "0px 0px -8% 0px" });
@@ -1905,25 +2089,43 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 }
 </script>
 <script>
-/* Du äger allt: den översta klossen faller ner på de andra två i takt med att man scrollar.
-   Den börjar falla så fort sektionen kommer in på skärmen och landar när tornet står mitt på skärmen. */
+/* Du äger allt: den översta klossen faller ner i takt med scrollen, från att sektionen kommer in på skärmen
+   tills man ser hela sektionen. Mittenklossen svävar ovanför den nedersta och sjunker sakta ner
+   så att den dunsar ner på den när den nedersta börjar synas. */
 (() => {
-  const sec = document.getElementById("agande"), tower = sec && sec.querySelector(".tower"), blk = tower && tower.querySelector(".blk-1");
+  const sec = document.getElementById("agande"), tower = sec && sec.querySelector(".tower"), blk = tower && tower.querySelector(".blk-1"), bas = tower && tower.querySelector(".blk-3"), mid = tower && tower.querySelector(".blk-2");
   if (!blk || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let queued = false, landed = true, fall = 0;
-  // Fallhöjden: från sektionens överkant ner till klossens plats
+  tower.classList.add("svavar");
+  let queued = false, landed = false, inTower = 0;
+  // Hur högt mittenklossen svävar som mest
+  const LYFT = Math.min(50, Math.max(34, innerWidth * .04));
+  // Klossens avstånd från tornets överkant ändras inte när man scrollar och mäts därför bara ibland.
+  // Allt annat mäts vid varje scroll, eftersom innehåll ovanför kan ändra höjd efter att sidan laddats.
   const measure = () => {
     const t = blk.style.transform; blk.style.transform = "";
-    fall = Math.max(0, blk.getBoundingClientRect().top - sec.getBoundingClientRect().top - 6);
+    inTower = blk.getBoundingClientRect().top - tower.getBoundingClientRect().top;
     blk.style.transform = t;
   };
   const update = () => {
     queued = false;
-    const vh = innerHeight, s = sec.getBoundingClientRect().top, r = tower.getBoundingClientRect();
-    const start = vh, end = s + (vh / 2 - (r.top + r.height / 2));
-    const p = Math.min(1, Math.max(0, (start - s) / (start - end)));
-    // Fallet går fortare och fortare, som när något faller på riktigt
-    const e = .3 * p + .7 * p * p;
+    const vh = innerHeight, s = sec.getBoundingClientRect().top, tr = tower.getBoundingClientRect(), b = bas.getBoundingClientRect().top;
+    // Mittenklossen svävar från att den kommer in på skärmen och sjunker sakta, först långsamt och sist
+    // lite fortare. Den når ner så fort den nedersta klossen börjar synas (20 px upp på skärmen).
+    const drop = b - vh + 20, from = drop - mid.offsetHeight - vh * .15;
+    const q = Math.min(1, Math.max(0, from / (from - drop)));
+    // Ett lugnt gupp som avtar ju närmare den kommer
+    const gupp = q > 0 && q < 1 ? Math.sin(performance.now() / 380) * 6 * (1 - q) : 0;
+    tower.style.setProperty("--lyft-nu", (LYFT * (1 - Math.pow(q, 1.7)) + gupp).toFixed(1) + "px");
+    // (30 px marginal åt andra hållet, så att dunsens skakning inte kan växla tillbaka)
+    if (q === 1) tower.classList.add("dunsat"); else if (drop > 30) tower.classList.remove("dunsat");
+    // Guppet fortsätter medan mittenklossen svävar och syns, även när man inte scrollar
+    if (q > 0 && q < 1 && !queued) { queued = true; requestAnimationFrame(update); }
+    // Den översta faller från att sektionen kommer in på skärmen och landar strax efter mittenklossens duns,
+    // så att båda har landat när man ser sektionen
+    const start = s - vh, end = drop + vh * .12;
+    const p = Math.min(1, Math.max(0, -start / (end - start))), e = .3 * p + .7 * p * p;
+    // Den översta startar helt inne i sektionen, med sin ovansida och lutning synliga
+    const fall = Math.max(0, tr.top - s + inTower - 48);
     blk.style.transform = p < 1 ? `translateY(${(-fall * (1 - e)).toFixed(1)}px) rotate(${(-3 * (1 - p)).toFixed(2)}deg)` : "";
     if (p === 1 && !landed) { landed = true; blk.classList.remove("landar"); void blk.offsetWidth; blk.classList.add("landar"); }
     else if (p < 1) landed = false;
@@ -1933,6 +2135,148 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   addEventListener("load", () => { measure(); update(); });
   measure();
   update();
+})();
+</script>
+<script>
+/* Webbdesign-sektionen på dator: när man scrollar ner flyttas raden med kort åt höger i stället.
+   Sektionen görs så hög som raden är lång, och innehållet står still (sticky) medan raden flyttas.
+   När sista kortet syns tar den vanliga scrollen över igen. Mobil och minskad rörelse: vanlig lista. */
+(() => {
+  const sec = document.getElementById("webbdesign-och-utveckling");
+  if (!sec) return;
+  const pin = sec.querySelector(".wd-pin"), wrap = pin.querySelector(".wrap"), track = sec.querySelector(".wd-flow"), bar = sec.querySelector(".wd-bar i");
+  const mq = matchMedia("(min-width: 1101px) and (prefers-reduced-motion: no-preference)");
+  let on = false, dist = 0, run = 0, hold = 0, queued = false;
+  const update = () => {
+    queued = false;
+    if (!on) return;
+    const p = Math.min(1, Math.max(0, (parseFloat(pin.style.top) - sec.getBoundingClientRect().top - hold) / run));
+    // Mjuk i början och i slutet, så att raden bromsar in i stället för att tvärstanna
+    const e = p * p * (3 - 2 * p);
+    track.style.transform = `translateX(${(-e * dist).toFixed(1)}px)`;
+    bar.style.transform = `scaleX(${e.toFixed(3)})`;
+  };
+  const setup = () => {
+    sec.classList.toggle("wd-sida", mq.matches);
+    track.style.transform = ""; sec.style.height = ""; pin.style.top = "";
+    on = false;
+    if (!mq.matches) return;
+    const cs = getComputedStyle(wrap);
+    const view = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    dist = Math.max(0, track.scrollWidth - view);
+    if (dist < 40) { sec.classList.remove("wd-sida"); return; }
+    on = true;
+    // Är innehållet högre än skärmen står det still lite högre upp, så att knappen under raden syns
+    pin.style.top = Math.min(0, innerHeight - pin.offsetHeight) + "px";
+    // Raden flyttas under lite längre scroll än sin egen längd (lugnare tempo), och när den har
+    // nått slutet står sektionen kvar en stund innan sidan scrollar vidare. Samma paus finns i början,
+    // så att det känns lika lugnt när man scrollar uppåt ut ur sektionen.
+    run = dist * 1.35;
+    hold = innerHeight * .35;
+    sec.style.height = pin.offsetHeight + hold + run + hold + "px";
+    update();
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", setup);
+  mq.addEventListener("change", setup);
+  addEventListener("load", setup);
+  setup();
+})();
+</script>
+<script>
+/* Videon i Nästa steg-rutan laddas och spelas bara när rutan syns, och aldrig för den som bett om mindre rörelse */
+(() => {
+  const v = document.querySelector(".see-cta-video");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  v.addEventListener("loadedmetadata", () => { v.playbackRate = .6; });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.playbackRate = .6; v.play().catch(() => {}); }
+    else v.pause();
+  }, { rootMargin: "200px 0px" }).observe(v);
+})();
+</script>
+<script>
+/* Det Google ser / Det kunden ser: flikarna byter vilken del som lyser upp. När demon syns byts fliken av sig
+   själv var femte sekund. Pekar man på demon pausas det, och klickar man på en flik slutar den byta själv. */
+(() => {
+  const demo = document.querySelector(".seo-demo");
+  if (!demo) return;
+  const tabs = [...demo.querySelectorAll(".seo-tab")], pill = demo.querySelector(".seo-bro-pill");
+  const TID = 5000, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = 0, synlig = false, paus = false, manuell = false;
+  const valj = n => {
+    i = (n + tabs.length) % tabs.length;
+    const t = tabs[i];
+    demo.dataset.aspekt = t.dataset.a;
+    tabs.forEach(x => { x.setAttribute("aria-selected", x === t); x.tabIndex = x === t ? 0 : -1; });
+    pill.textContent = t.textContent.trim();
+    // Starta om fyllnaden i den valda fliken
+    const p = t.querySelector(".seo-prog"); p.style.animation = "none"; void p.offsetWidth; p.style.animation = "";
+  };
+  const schema = () => {
+    clearTimeout(timer);
+    const auto = !still && !manuell && synlig;
+    demo.classList.toggle("seo-auto", auto);
+    if (auto && !paus) timer = setTimeout(() => { valj(i + 1); schema(); }, TID);
+  };
+  tabs.forEach((t, n) => {
+    t.addEventListener("click", () => { manuell = true; valj(n); schema(); });
+    t.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); manuell = true; valj(i + d); tabs[i].focus(); schema(); }
+    });
+  });
+  // Peka på en rad i koden eller en del i mobilen: samma del lyser upp på andra sidan, och fliken följer med
+  const NAMN = { h1: "Titel och H1", h2: "Underrubrik", nav: "Meny", knapp: "Knapp och länk", bild: "Bild och alt-text", fart: "Mobil och fart" };
+  let aktiv = "", fore = 0;
+  const markera = k => {
+    if (k === aktiv) return;
+    if (k && !aktiv) fore = i;  // fliken som var vald innan man började peka
+    aktiv = k;
+    demo.querySelectorAll(".seo-par").forEach(x => x.classList.remove("seo-par"));
+    demo.classList.toggle("seo-hov", !!k);
+    if (!k) { valj(fore); return; }
+    const par = demo.querySelectorAll(`[data-m="${k}"]`);
+    par.forEach(x => x.classList.add("seo-par"));
+    const n = tabs.findIndex(t => t.dataset.a === par[0].dataset.a);
+    if (n !== i) valj(n);
+    pill.textContent = NAMN[k];
+  };
+  demo.querySelector(".seo-split").addEventListener("pointerover", e => markera(e.target.closest("[data-m]")?.dataset.m || ""));
+  demo.querySelector(".seo-split").addEventListener("pointerleave", () => markera(""));
+  demo.addEventListener("pointerenter", () => { paus = true; demo.classList.add("seo-paus"); clearTimeout(timer); });
+  demo.addEventListener("pointerleave", () => { paus = false; demo.classList.remove("seo-paus"); valj(i); schema(); });
+  new IntersectionObserver(([e]) => { synlig = e.isIntersecting; schema(); }, { threshold: .4 }).observe(demo);
+  valj(0);
+})();
+</script>
+<script>
+/* Vanliga frågor: svaren glider mjukt upp och ner i stället för att hoppa. Bara en fråga är öppen åt gången:
+   öppnar man en ny stängs den gamla samtidigt, i samma lugna tempo. */
+(() => {
+  const list = [...document.querySelectorAll(".faq details")];
+  if (!list.length || matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+  const EASE = "cubic-bezier(.4,0,.2,1)";
+  const closedHeight = d => d.querySelector("summary").offsetHeight + (d.offsetHeight - d.clientHeight);
+  const run = (d, open) => {
+    const from = d.offsetHeight;
+    if (d._anim) d._anim.cancel();
+    d.classList.add("faq-anim");
+    d.dataset.mal = open ? "oppen" : "stangd";
+    if (open) d.open = true;
+    const to = open ? d.scrollHeight + (d.offsetHeight - d.clientHeight) : closedHeight(d);
+    const p = d.querySelector("summary ~ *");
+    d._anim = d.animate({ height: [from + "px", to + "px"] }, { duration: open ? 480 : 400, easing: EASE });
+    if (p) p.animate({ opacity: open ? [0, 1] : [1, 0], transform: open ? ["translateY(-6px)", "none"] : ["none", "translateY(-4px)"] }, { duration: open ? 480 : 280, easing: EASE, delay: open ? 80 : 0, fill: "backwards" });
+    d._anim.onfinish = () => { if (!open) d.open = false; d.classList.remove("faq-anim"); d._anim = null; delete d.dataset.mal; };
+  };
+  list.forEach(d => d.querySelector("summary").addEventListener("click", e => {
+    e.preventDefault();
+    const isOpen = d.dataset.mal ? d.dataset.mal === "oppen" : d.open;
+    if (isOpen) { run(d, false); return; }
+    list.forEach(o => { if (o !== d && (o.dataset.mal === "oppen" || (o.open && !o.dataset.mal))) run(o, false); });
+    run(d, true);
+  }));
 })();
 </script>
 <script src="/sok.js" defer></script>
