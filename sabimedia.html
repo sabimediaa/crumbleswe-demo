@@ -734,6 +734,8 @@ body:has(.hero) .plan-example{display:none}
 .blk-1{--f:#00105B;--t:#26357a;--s:#000a3d;width:min(62%,400px);margin-left:14%;z-index:3;color:#fff}
 .blk-2{--f:#dcebef;--t:#eef6f8;--s:#b3cfd6;width:min(68%,440px);margin-left:20%;z-index:2}
 .blk-3{--f:#ffffff;--t:#e3edf0;--s:#cbdbe0;width:min(76%,490px);margin-left:6%;z-index:1}
+/* Skuggan på marken under adressblocket, så att tornet ser ut att stå på något */
+.tower-skugga{display:block;width:calc(min(76%,490px) + var(--djup) * 2);height:40px;margin:-16px 0 0 calc(6% - var(--djup) * .5);background:radial-gradient(50% 50% at 50% 50%,rgba(11,26,35,.46),rgba(11,26,35,.2) 55%,rgba(11,26,35,0) 100%);filter:blur(3px);pointer-events:none}
 .blk h3{font-size:clamp(1.15rem,1.6vw,1.35rem)}
 .blk p{color:var(--ink-soft);font-size:.92rem;line-height:1.5}
 .blk-1 p{color:#d3dcf5}
@@ -763,6 +765,7 @@ body:has(.hero) #agande{padding-top:clamp(120px,15vw,210px)!important}
   .tower{--djup:14px}
   .blk{aspect-ratio:1.6/1}
   .blk-3{width:90%;margin-left:0}
+  .tower-skugga{width:calc(90% + var(--djup) * 2);margin-left:calc(var(--djup) * -.5);height:26px;margin-top:-10px}
   .blk-2{width:82%;margin-left:8%}
   .blk-1{width:76%;margin-left:3%}
 }
@@ -1627,6 +1630,7 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
         <div class="blk blk-1"><span class="tag-name">Din</span><h3>Själva sidan</h3><p>Efter lanseringen är den din att använda, utan slutdatum och utan avgift till oss.</p></div>
         <div class="blk blk-2"><span class="tag-name">Din</span><h3>Platsen på nätet</h3><p>Avtalet med webbhotellet är ditt, så du väljer själv var sidan ska ligga.</p></div>
         <div class="blk blk-3"><span class="tag-name">Din</span><h3>Adressen</h3><p>Domänen, till exempel dittforetag.se, registreras i ditt namn med din egen inloggning. Hjälp med den ingår i alla paket.</p></div>
+        <span class="tower-skugga" aria-hidden="true"></span>
       </div>
     </div>
   </section>
