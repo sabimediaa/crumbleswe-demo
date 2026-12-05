@@ -217,6 +217,9 @@ TJANSTFRAGOR = '''  <section class="section band" id="tjanst-fragor">
   </section>
 '''
 
+def INTRO_DOWN(href, label):
+    return f'        <a class="intro-down" href="{href}" aria-label="{label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>\n'
+
 PAGES = {
     "tjanster": dict(
         menu="Tjänster", title="Skapa hemsida för företag – webbdesign · Sabimedia", keyword="skapa hemsida för företag",
@@ -298,6 +301,23 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 @media (max-width:640px){#webbdesign .own{grid-template-columns:1fr}}
 @media (max-width:900px){.case-grid{grid-template-columns:minmax(0,1fr)}}
 .only-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Rubrikblock som på Om oss: centrerad H1 med versaler, ett markerat ord, mjuk bakgrund och en pil neråt */
+.intro-head{position:relative;isolation:isolate;display:grid;justify-items:center;gap:1.1rem;text-align:center;max-width:1040px;margin-left:auto;margin-right:auto}
+.intro-head::before{content:"";position:absolute;top:-60px;bottom:-20px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(420px 300px at 18% 20%,rgba(43,116,132,.10),transparent 70%),radial-gradient(380px 280px at 85% 30%,rgba(43,116,132,.08),transparent 70%)}
+.section-head.intro-head h1{font-size:clamp(2.3rem,6.2vw,4.8rem);line-height:1;text-transform:uppercase;margin:.2rem 0 0}
+.intro-head .lead{max-width:60ch;margin-left:auto;margin-right:auto}
+.intro-head .head-btns,.intro-head .trust{justify-content:center}
+.intro-down{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--accent);margin-top:.2rem;animation:bob 1.8s ease-in-out infinite}
+.intro-down svg{width:24px;height:24px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.intro-head > :not(.intro-down){animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.intro-head > h1{animation-name:rise-syns}
+.intro-head > :nth-child(3){animation-delay:.08s}
+.intro-head > :nth-child(4){animation-delay:.16s}
+.intro-head > :nth-child(5){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.intro-head > *,.intro-down{animation:none}}
+/* Rubriken syns direkt som på Om oss, utan scroll-intoningen */
+.js-anim .intro-head.reveal{opacity:1;transform:none;transition:none}
 .page-first{padding-top:clamp(40px,6vw,72px)!important}
 .next-box{display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
 .next-box h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
@@ -338,7 +358,8 @@ for name, p in PAGES.items():
     for before, text in (('<div class="features">', "Det här ingår"), ('<div class="plans" id="plans">', "Paketen")):
         body = body.replace(before, f'<h2 class="only-sr">{text}</h2>\n      {before}', 1)
     if name == "priser":  # knapp högst upp till "Ta bort det du redan har"
-        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></div>\n', body, count=1, flags=re.S)
+        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></div>\n' + INTRO_DOWN("#plans", "Till paketen"), body, count=1, flags=re.S)
+        body = body.replace('<div class="section-head">', '<div class="section-head intro-head">', 1)
     if name == "priser":  # "Ta bort det du redan har" direkt under paketkorten
         body = one(body, '  <section class="section" id="vad-kostar" style="padding-top:0">',
                    BYGG + '  <section class="section" id="vad-kostar">')

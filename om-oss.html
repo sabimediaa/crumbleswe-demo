@@ -55,6 +55,13 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
 .brand{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
 .brand-sub{font-family:var(--display);font-size:.6rem;font-weight:700;letter-spacing:.5em;margin-right:-.5em;line-height:1;color:#ece8e2;text-transform:uppercase}
 .brand img{display:block;height:32px;width:auto}
+/* S:et i loggan rätar på sig, står rakt en stund och lutar sig sedan tillbaka. Loggan visas två gånger
+   ovanpå varandra: den ena visar bara ABI, den andra bara S:et, som vrids runt sin egen mitt. */
+.brand-mark{position:relative;display:block}
+.brand-mark .brand-abi{clip-path:inset(0 0 0 30.8%)}
+.brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%;animation:s-ratar 7s cubic-bezier(.45,0,.25,1) 1.2s infinite}
+@keyframes s-ratar{0%,100%{transform:none}8%{transform:rotate(-74deg)}11%,24%{transform:rotate(-70deg)}31%{transform:rotate(4deg)}34%{transform:none}}
+@media (prefers-reduced-motion:reduce){.brand-mark .brand-s{animation:none}}
 .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin:0;padding:0}
 .nav-links a{text-decoration:none;font-weight:500;color:#ece8e2}
 .nav-links a:hover{color:#fff}
@@ -289,7 +296,9 @@ html,body{overflow-x:clip}
   .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .has-sub>a::after{display:none}
   .has-sub>a{padding-right:14px!important}
-  .has-sub>a::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.7}
+  .has-sub>a::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+  /* Pilen vid Tjänster vänds uppåt när rullgardinen är öppen */
+  .has-sub:hover>a::before,.has-sub:focus-within>a::before{transform:translateY(3px) rotate(-135deg);opacity:1}
   .nav-links .has-sub .sub a{padding:.65rem .8rem;border-radius:10px;color:#ece8e2;text-align:left;white-space:nowrap}
   .nav-links .has-sub .sub a::after{display:none}
   .nav-links .has-sub .sub a:hover,.nav-links .has-sub .sub a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
@@ -299,7 +308,7 @@ html,body{overflow-x:clip}
   .nav-links .has-sub .sub a{font-size:1rem}
   .has-sub .sub small{display:none}
 }
-@media (prefers-reduced-motion:reduce){.has-sub .sub{transition:none}}
+@media (prefers-reduced-motion:reduce){.has-sub .sub,.has-sub>a::before{transition:none}}
 /* Tjänster-menyn: lika bred som listen, numrerade tjänster med kort text och Webbdesigns paket till höger */
 .has-sub .sub a{display:flex;align-items:baseline;gap:.75rem}
 .has-sub .sub a>span:last-child{display:grid;gap:1px}
@@ -546,12 +555,14 @@ html.nav-liten body:has(.hero) .nav .brand img{filter:brightness(0)}
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("main a:not([class]), footer a:not([class])").forEach(a => {
+  document.querySelectorAll("main a:not([class])").forEach(a => {
     if (a.closest(".jump, .toc, .crumbs, nav")) return;
     const own = a.textContent.trim();
     if (!own || own.includes("@")) return;                       // e-postadresser markeras inte
-    const around = a.parentElement.textContent.replace(own, "").replace(/[\s·|–—,.:;!?()]+/g, "");
-    if (around.length >= 3) a.classList.add("hl-inline");      // bara länkar med annan text runt sig
+    // Texten runt länken, utan andra länkars text: länkar som bara står bredvid varandra (t.ex. i sidfoten) markeras inte
+    let around = a.parentElement.textContent;
+    a.parentElement.querySelectorAll("a").forEach(x => { around = around.replace(x.textContent, ""); });
+    if (around.replace(/[\s·|–—,.:;!?()©\d]+/g, "").length >= 3) a.classList.add("hl-inline"); // bara länkar i en förklarande text
   });
 });
 </script>
@@ -559,17 +570,17 @@ document.addEventListener("DOMContentLoaded", () => {
 /* Länkar som ligger mitt i en skriven mening färgas från vänster till höger, som med en överstrykningspenna, när man håller musen över dem.
    Fristående länkar (t.ex. "Se vad som ingår →") och e-postadresser får ingen markering. Klassen hl-inline sätts av skriptet nedan. */
 a.hl-inline,.hl-link{text-decoration-color:var(--accent-2);text-underline-offset:3px;background-image:linear-gradient(90deg,#bfe6e8,#bfe6e8);background-repeat:no-repeat;background-position:0 88%;background-size:0% 78%;border-radius:2px;transition:background-size .45s cubic-bezier(.3,.7,.3,1),text-decoration-color .3s ease,color .2s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent;color:var(--ink)}
+a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent}
 </style>
 </head>
 <body>
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><img src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><span class="brand-sub">media</span></a>
+    <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><span class="brand-mark"><img class="brand-abi" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><img class="brand-s" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="" aria-hidden="true" width="554" height="164"></span><span class="brand-sub">media</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/">Hem</a></li>
-      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/priser#tillagg"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
+      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/underhall-hemsida"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/alla-tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
       <li><a href="/branscher">Branscher</a></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss" aria-current="page">Om oss</a></li>
