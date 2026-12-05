@@ -86,7 +86,7 @@ BYGG = '''  <section class="section band" id="anpassa">
           </fieldset>
           <fieldset style="margin-top:18px">
             <legend>03 Lägg till om du vill</legend>
-            <label class="calc-opt"><input type="checkbox" name="tillagg" value="avtal" data-label="Uppdateringsavtal, per år"><span><b>Uppdateringsavtal</b><small>Underhåll och 4 mindre ändringar per år, och timpris 200 kr i stället för 400 kr. Faktureras årsvis.</small></span><span class="calc-cost" id="avtal-cost">+1 300 kr/år</span></label>
+            <label class="calc-opt"><input type="checkbox" name="tillagg" value="avtal" data-label="Uppdateringsavtal, per år"><span><b>Uppdateringsavtal</b><small>Underhåll och 4 mindre ändringar per år, och timpris 150 kr i stället för 300 kr. Faktureras årsvis.</small></span><span class="calc-cost" id="avtal-cost">+1 300 kr/år</span></label>
             <label class="calc-opt"><input type="checkbox" name="tillagg" value="seo" data-label="SEO-tjänst"><span><b>Omfattande SEO-arbete</b><small>För dig som vill synas på fler sökningar än företagsnamnet: sökord, konkurrentanalys, lokal synlighet och uppföljning. <a href="/seo-tjanst">Läs om SEO-tjänsten</a></small></span><span class="calc-cost">Enligt offert</span></label>
           </fieldset>
         </div>
@@ -147,7 +147,7 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
         <details><summary>Hur många sidor ingår?</summary><p>Start har upp till 4 sidor och Business upp till 12. Varje extra sida kostar 200 kr exkl. moms. I Pro bestäms antalet i offerten.</p></details>
         <details><summary>Vad betyder Google-anpassning i paketen?</summary><p>Det är grundläggande SEO, alltså hur hemsidan är byggd: tydliga rubriker och titlar, snabb i mobilen och lätt att använda, så att den både hittas och leder till köp. Det ingår i alla paket. <a href="/grundlaggande-seo">Se exakt vad som ingår</a>.</p></details>
         <details><summary>Kan jag köpa en hemsida utan abonnemang?</summary><p>Ja, hos oss får du en hemsida utan abonnemang. Du betalar en gång, och sedan är hemsidan din. Vi tar ingen månadsavgift.</p></details>
-        <details><summary>Vilken kostnad har en hemsida efter lansering?</summary><p>Räkna med avgifter för domän och webbhotell, som du betalar till den leverantör du väljer. När supporttiden är slut kostar vår hjälp 400 kr i timmen exkl. moms (200 kr med uppdateringsavtal).</p></details>
+        <details><summary>Vilken kostnad har en hemsida efter lansering?</summary><p>Räkna med avgifter för domän och webbhotell, som du betalar till den leverantör du väljer. När supporttiden är slut kostar vår hjälp 300 kr i timmen exkl. moms (150 kr med uppdateringsavtal).</p></details>
         <details><summary>Är en billig hemsida för småföretag bra nog?</summary><p>Det kan den vara. Med Start får du en billig hemsida med egen design, mobilanpassning och kontaktformulär. Vill du ha en hemsida billigt till att börja med kan du lägga till funktioner senare mot offert.</p></details>
         <details><summary>Hemsida för småföretag: vilket pris och paket passar?</summary><p>Start räcker långt om du vill synas och bli kontaktad. Business passar dig som tar emot förfrågningar, bokningar eller beställningar. Pro är för dig som behöver till exempel webbshop eller bokningssystem. Alla våra paket för en ny hemsida är gjorda för småföretag, och du ser priset innan du bestämmer dig.</p></details>
         <details><summary>Hur jämför jag priser hos olika webbyråer?</summary><p>När du jämför pris på hemsida bör du titta på vad som ingår, om det tillkommer månadsavgifter och vem som äger hemsidan. Jämför också med hemsidebyggare, som ofta tar en avgift varje månad. <a href="#jamfor">Här ser du vad som ingår hos oss.</a></p></details>
@@ -166,7 +166,7 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
       <div class="own">
         <div class="own-card"><span class="tag-name">Frivilligt</span><h3>Uppdateringsavtal</h3><p>Underhåll av hemsidan och temat, plus mindre ändringar 4 gånger per år. Faktureras årsvis.</p><p class="answer-line">Start 700 kr · Business 1 300 kr · Pro 2 100 kr per år</p></div>
         <div class="own-card"><span class="tag-name">Ingår</span><h3>Domän och logotyp</h3><p>Hjälp med domän, webbhotell och e-post och en enklare logotyp med företagsfärger ingår i alla paket. Har du redan det dras 250 kr respektive 300 kr av. <a href="#anpassa">Anpassa ditt paket</a></p></div>
-        <div class="own-card"><span class="tag-name">Vid behov</span><h3>Timpris</h3><p>När supportperioden är slut hjälper vi dig per timme.</p><p class="answer-line">400 kr i timmen, 200 kr med uppdateringsavtal</p></div>
+        <div class="own-card"><span class="tag-name">Vid behov</span><h3>Timpris</h3><p>När supportperioden är slut hjälper vi dig per timme.</p><p class="answer-line">300 kr i timmen, 150 kr med uppdateringsavtal</p></div>
       </div>
       <div class="change-note" style="margin-top:18px">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
@@ -211,7 +211,7 @@ TJANSTFRAGOR = '''  <section class="section band" id="tjanst-fragor">
         <details><summary>Vem äger hemsidan?</summary><p>Du. Domän, webbhotell och hemsida står i ditt namn. <a href="/vem-ager-hemsidan">Så fungerar ägandet</a>.</p></details>
         <details><summary>Ingår SEO?</summary><p>Ja, grundläggande SEO ingår i alla paket. Vi bygger hemsidan rätt från början, så att den både hittas på Google och leder besökaren till att boka eller köpa. <a href="/grundlaggande-seo">Se exakt vad som ingår</a>. Mer omfattande SEO? <a href="/seo-tjanst">Se vår SEO-tjänst</a>.</p></details>
         <details><summary>Använder ni AI?</summary><p>Ja, för kod och textutkast. Designen bestämmer vi tillsammans med dig, och vi granskar allt. <a href="/sa-anvander-vi-ai">Så använder vi AI</a>.</p></details>
-        <details><summary>Vad kostar hjälp efter lanseringen?</summary><p>400 kr i timmen exkl. moms (200 kr med uppdateringsavtal) när supportperioden är slut. Ingen månadsavgift.</p></details>
+        <details><summary>Vad kostar hjälp efter lanseringen?</summary><p>300 kr i timmen exkl. moms (150 kr med uppdateringsavtal) när supportperioden är slut. Ingen månadsavgift.</p></details>
       </div>
     </div>
   </section>
