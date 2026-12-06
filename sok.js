@@ -167,12 +167,17 @@
 
   const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
-  const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "sok-btn"; btn.setAttribute("aria-label", "Sök på sidan"); btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-keyshortcuts", mac ? "Meta+K /" : "Control+K /");
-  btn.innerHTML = `${icon}<span>Sök</span>`;
   const navIn = document.querySelector(".nav-in");
   if (!navIn) return;
-  navIn.insertBefore(btn, navIn.querySelector(".nav-cta") || navIn.querySelector(".menu-btn"));
+  // Knappen står i sidans HTML (så att topbaren inte hoppar). Saknas den skapas den här.
+  let btn = navIn.querySelector(".sok-btn");
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button"; btn.className = "sok-btn"; btn.setAttribute("aria-label", "Sök på sidan"); btn.setAttribute("aria-haspopup", "dialog");
+    btn.innerHTML = `${icon}<span>Sök</span>`;
+    navIn.insertBefore(btn, navIn.querySelector(".nav-cta") || navIn.querySelector(".menu-btn"));
+  }
+  btn.setAttribute("aria-keyshortcuts", mac ? "Meta+K /" : "Control+K /");
   document.documentElement.classList.add("has-sok");
 
   const dlg = document.createElement("dialog");
