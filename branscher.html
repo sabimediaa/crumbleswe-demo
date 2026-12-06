@@ -58,8 +58,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
    ovanpå varandra: den ena visar bara ABI, den andra bara S:et, som vrids runt sin egen mitt. */
 .brand-mark{position:relative;display:block}
 .brand-mark .brand-abi{clip-path:inset(0 0 0 30.8%)}
-.brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%;animation:s-ratar 7s cubic-bezier(.45,0,.25,1) 1.2s infinite}
-@keyframes s-ratar{0%,100%{transform:none}8%{transform:rotate(-74deg)}11%,24%{transform:rotate(-70deg)}31%{transform:rotate(4deg)}34%{transform:none}}
+.brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%}
+/* S:et rätar på sig och lutar sig igen bara när man pekar på (eller tabbar till) loggan */
+a:hover .brand-mark .brand-s,a:focus-visible .brand-mark .brand-s{animation:s-ratar 2.4s cubic-bezier(.45,0,.25,1)}
+@keyframes s-ratar{0%,100%{transform:none}23.5%{transform:rotate(-74deg)}32%,70.5%{transform:rotate(-70deg)}91%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.brand-mark .brand-s{animation:none}}
 .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin:0;padding:0}
 .nav-links a{text-decoration:none;font-weight:500;color:#ece8e2}
@@ -275,14 +277,19 @@ h1,h2{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif!i
 /* Topbaren. Högst upp: loggan till vänster, menyn i mitten och sök till höger.
    När man har scrollat samlas allt i en gemensam genomskinlig topbar: loggan krymper,
    ett streck står där loggan slutar, menyn står kvar i mitten och sök visas som ikon. */
-document.addEventListener("DOMContentLoaded", () => {
+/* Anropas direkt efter topbarens HTML, innan sidan visas, så att knapparna står rätt från början */
+function startTopbar() {
+  if (startTopbar.klar) return; startTopbar.klar = true;
   const navIn = document.querySelector(".nav .nav-in"), brand = navIn && navIn.querySelector(".brand");
   if (!brand) return;
   const root = document.documentElement, pill = navIn.querySelector(".nav-links");
   // Sök, Kontakt och menyknappen samlas i en egen list (syns som list bara i mobilen)
-  const tools = document.createElement("div"), parts = [".sok-btn", ".nav-cta", ".menu-btn"].map(s => navIn.querySelector(s)).filter(Boolean);
-  tools.className = "nav-tools";
-  if (parts.length) { parts[0].before(tools); tools.append(...parts); }
+  // (står redan i HTML-koden; skapas bara om en sida saknar den)
+  if (!navIn.querySelector(".nav-tools")) {
+    const tools = document.createElement("div"), parts = [".sok-btn", ".nav-cta", ".menu-btn"].map(s => navIn.querySelector(s)).filter(Boolean);
+    tools.className = "nav-tools";
+    if (parts.length) { parts[0].before(tools); tools.append(...parts); }
+  }
   const sok = navIn.querySelector(".sok-btn");
   // Hur långt menyn ska flyttas för att stå i mitten, utan att gå in över loggan eller sökknappen
   const offset = () => {
@@ -316,9 +323,15 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.fonts) document.fonts.ready.then(measure);
   measure();
   place();
-});
+}
+document.addEventListener("DOMContentLoaded", startTopbar);
 </script>
 <style id="topbar">
+/* Sökknappen står i HTML-koden så att topbaren inte flyttar sig när sidan laddas (sok.js kopplar på sökrutan) */
+.sok-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:44px;min-width:44px;padding:0 .8rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#ece8e2;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:border-color .2s,color .2s}
+.sok-btn:hover{border-color:#fff;color:#fff}
+.sok-btn svg{width:19px;height:19px;flex:none}
+@media (max-width:900px){.sok-btn{margin-left:auto;padding:0;width:44px}.sok-btn span{display:none}.sok-btn + .nav-cta{margin-left:.5rem}}
 /* Topbaren: loggan till vänster, menyn i en rundad och genomskinligt vit list i mitten och sök till höger */
 html{scroll-padding-top:92px}
 .nav{background:transparent;border-bottom:0;padding:10px 12px 0}
@@ -491,10 +504,14 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
       <li><a href="/faq">FAQ</a></li>
       <li><a class="cta" href="/kontakt">Kontakt</a></li>
     </ul>
-    <a class="nav-cta" href="/kontakt">Kontakt</a>
-    <button class="menu-btn" id="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    <div class="nav-tools">
+      <button type="button" class="sok-btn" aria-label="Sök på sidan" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Sök</span></button>
+      <a class="nav-cta" href="/kontakt">Kontakt</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
   </div>
 </header>
+<script>startTopbar()</script>
 
 <main class="wrap page" id="innehall" tabindex="-1">
       <section class="intro">
@@ -661,11 +678,11 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 (() => {
   const li = document.querySelector(".nav .has-sub"), v = li && li.querySelector(".sub-video video");
   if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const play = () => { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.playbackRate = .6; v.play().catch(() => {}); };
+  const play = () => { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.playbackRate = .25; v.play().catch(() => {}); };
   const stop = () => setTimeout(() => { if (!li.matches(":hover,:focus-within")) v.pause(); }, 300);
   li.addEventListener("mouseenter", play); li.addEventListener("focusin", play);
   li.addEventListener("mouseleave", stop); li.addEventListener("focusout", stop);
-  v.addEventListener("loadeddata", () => { v.playbackRate = .6; });
+  v.addEventListener("loadeddata", () => { v.playbackRate = .25; });
 })();
 </script>
 </body>
