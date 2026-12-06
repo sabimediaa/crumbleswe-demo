@@ -59,8 +59,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
    ovanpå varandra: den ena visar bara ABI, den andra bara S:et, som vrids runt sin egen mitt. */
 .brand-mark{position:relative;display:block}
 .brand-mark .brand-abi{clip-path:inset(0 0 0 30.8%)}
-.brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%;animation:s-ratar 7s cubic-bezier(.45,0,.25,1) 1.2s infinite}
-@keyframes s-ratar{0%,100%{transform:none}8%{transform:rotate(-74deg)}11%,24%{transform:rotate(-70deg)}31%{transform:rotate(4deg)}34%{transform:none}}
+.brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%}
+/* S:et rätar på sig och lutar sig igen bara när man pekar på (eller tabbar till) loggan */
+a:hover .brand-mark .brand-s,a:focus-visible .brand-mark .brand-s{animation:s-ratar 2.4s cubic-bezier(.45,0,.25,1)}
+@keyframes s-ratar{0%,100%{transform:none}23.5%{transform:rotate(-74deg)}32%,70.5%{transform:rotate(-70deg)}91%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.brand-mark .brand-s{animation:none}}
 .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin:0;padding:0}
 .nav-links a{text-decoration:none;font-weight:500;color:#ece8e2}
