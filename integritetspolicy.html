@@ -633,6 +633,8 @@ menuBtn.addEventListener("click", () => {
   if (open) document.documentElement.style.setProperty("--meny-topp", Math.round(links.getBoundingClientRect().top) + "px");
   menuBtn.setAttribute("aria-expanded", open);
 });
+/* Kommer man tillbaka med bakåt-knappen ska menyn vara stängd */
+addEventListener("pageshow", e => { if (e.persisted && links.classList.contains("open")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
 </script>
 <script src="/sok.js" defer></script>
 <a class="fab-book" id="fab-book" href="/boka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Boka tid</a>

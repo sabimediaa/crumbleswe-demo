@@ -1951,7 +1951,12 @@ menuBtn.addEventListener("click", () => {
   if (open) document.documentElement.style.setProperty("--meny-topp", Math.round(links.getBoundingClientRect().top) + "px");
   menuBtn.setAttribute("aria-expanded", open);
 });
-links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.add("stang-direkt"); links.classList.remove("open"); requestAnimationFrame(() => requestAnimationFrame(() => links.classList.remove("stang-direkt"))); menuBtn.setAttribute("aria-expanded", false); } });
+/* Menyn stängs bara för länkar som stannar på samma sida (t.ex. #faq). Leder länken till en annan sida får menyn
+   ligga kvar tills nya sidan tar över, annars hinner sidan bakom hoppa till innan den nya visas */
+const stangMeny = () => { links.classList.add("stang-direkt"); links.classList.remove("open"); requestAnimationFrame(() => requestAnimationFrame(() => links.classList.remove("stang-direkt"))); menuBtn.setAttribute("aria-expanded", false); };
+links.addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; const u = new URL(a.href, location.href); if (u.origin === location.origin && u.pathname.replace(/\.html$|\/$/, "") === location.pathname.replace(/\.html$|\/$/, "")) stangMeny(); });
+/* Kommer man tillbaka med bakåt-knappen ska menyn vara stängd */
+addEventListener("pageshow", e => { if (e.persisted && links.classList.contains("open")) stangMeny(); });
 
 /* ---------- Frågor: en öppen åt gången i samma lista ---------- */
 document.addEventListener("toggle", e => {
