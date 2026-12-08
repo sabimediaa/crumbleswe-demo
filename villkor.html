@@ -668,6 +668,8 @@ menuBtn.addEventListener("click", () => {
   if (open) document.documentElement.style.setProperty("--meny-topp", Math.round(links.getBoundingClientRect().top) + "px");
   menuBtn.setAttribute("aria-expanded", open);
 });
+/* Kommer man tillbaka med bakåt-knappen ska menyn vara stängd */
+addEventListener("pageshow", e => { if (e.persisted && links.classList.contains("open")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
 </script>
 <script>
 /* Markera avsnittet du läser i innehållsförteckningen */
