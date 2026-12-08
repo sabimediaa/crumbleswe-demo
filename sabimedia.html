@@ -160,6 +160,9 @@ a:hover .brand-mark .brand-s,a:focus-visible .brand-mark .brand-s{animation:s-ra
 .hero-grid{display:grid;grid-template-columns:minmax(0,760px);gap:clamp(32px,5vw,64px);align-items:center;width:100%}
 /* Video bakom texten som fyller hela skärmen, med en mörk toning så att den ljusa texten går att läsa */
 .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
+/* Mobilens egen play-knapp (t.ex. iPhone i strömsparläge) visas aldrig över bakgrundsvideorna */
+.hero-bg,.see-cta-video{pointer-events:none}
+.hero-bg::-webkit-media-controls,.hero-bg::-webkit-media-controls-start-playback-button,.hero-bg::-webkit-media-controls-overlay-play-button,.see-cta-video::-webkit-media-controls,.see-cta-video::-webkit-media-controls-start-playback-button,.see-cta-video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}
 .case-section .stage-wrap{max-width:740px;margin:0 auto}
 /* Kundcaset: datorn står på ett bord och man kan scrolla på skärmen */
 .stage.desk{aspect-ratio:auto;min-height:0;padding:clamp(28px,4vw,40px) 0 clamp(40px,9vw,112px)}
@@ -1242,6 +1245,10 @@ html{scroll-padding-top:92px}
   .nav .sok-btn,.nav .menu-btn{border-radius:999px}
   .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
   .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(11,26,35,.45)}
+  /* Lång meny: menyn scrollar själv och sidan bakom står still medan menyn är öppen */
+  .nav .nav-links{max-height:calc(100vh - var(--meny-topp,90px) - 16px);max-height:calc(100dvh - var(--meny-topp,90px) - 16px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  html:has(.nav-links.open),html:has(.nav-links.open) body{overflow:hidden}
+  .nav .nav-links .has-sub .sub .sub-video{display:none}
   .nav .nav-links li a{border-bottom-color:rgba(11,26,35,.1)}
   .nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{color:var(--accent-2)}
   .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:var(--accent);color:#fff;box-shadow:none}
@@ -1937,6 +1944,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">
 const links = $("#nav-links"), menuBtn = $("#menu-btn");
 menuBtn.addEventListener("click", () => {
   const open = links.classList.toggle("open");
+  if (open) document.documentElement.style.setProperty("--meny-topp", Math.round(links.getBoundingClientRect().top) + "px");
   menuBtn.setAttribute("aria-expanded", open);
 });
 links.addEventListener("click", e => { if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
@@ -2468,6 +2476,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   /* Videon spelas i 25 % av sin vanliga fart, så vågorna rör sig lugnt (filen har 60 bilder i sekunden, så den blir ändå mjuk) */
   v.defaultPlaybackRate = v.playbackRate = .25;
   v.addEventListener("loadedmetadata", () => { v.playbackRate = .25; });
+  /* Mobiler kan stoppa autoplay (t.ex. i strömsparläge). Då startar vi videon vid första tryck eller scroll i stället */
+  v.muted = true;
+  const starta = () => { v.playbackRate = .25; const p = v.play(); if (p) p.catch(() => {}); };
+  const forsok = () => { if (v.paused) starta(); };
+  ["touchstart", "pointerdown", "scroll", "keydown"].forEach(t => addEventListener(t, forsok, { passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) forsok(); });
+  starta();
 })();
 </script>
 <script>
