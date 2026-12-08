@@ -457,6 +457,10 @@ html{scroll-padding-top:92px}
   .nav .sok-btn,.nav .menu-btn{border-radius:999px}
   .nav .nav-cta{border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
   .nav .nav-links{top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:.4rem 18px 1rem;box-shadow:0 24px 50px -24px rgba(11,26,35,.45)}
+  /* Lång meny: menyn scrollar själv och sidan bakom står still medan menyn är öppen */
+  .nav .nav-links{max-height:calc(100vh - var(--meny-topp,90px) - 16px);max-height:calc(100dvh - var(--meny-topp,90px) - 16px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  html:has(.nav-links.open),html:has(.nav-links.open) body{overflow:hidden}
+  .nav .nav-links .has-sub .sub .sub-video{display:none}
   .nav .nav-links li a{border-bottom-color:rgba(11,26,35,.1)}
   .nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{color:var(--accent-2)}
   .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:var(--accent);color:#fff;box-shadow:none}
@@ -668,6 +672,7 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 const links = document.getElementById("nav-links"), menuBtn = document.getElementById("menu-btn");
 menuBtn.addEventListener("click", () => {
   const open = links.classList.toggle("open");
+  if (open) document.documentElement.style.setProperty("--meny-topp", Math.round(links.getBoundingClientRect().top) + "px");
   menuBtn.setAttribute("aria-expanded", open);
 });
 </script>
