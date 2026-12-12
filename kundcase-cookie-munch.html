@@ -11,10 +11,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
   location.replace("https://sabimedia.se" + location.pathname + location.search + location.hash);
 </script>
 <meta name="description" content="Kundcase: så byggde Sabimedia en webbshop till hembageriet Cookie Munch i Borås, med betalning och egen adminsida – så att ägarna kan fokusera på bakningen.">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="/bilder/favicon-32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/bilder/favicon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/bilder/favicon-192.png">
+<link rel="icon" href="/bilder/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/bilder/apple-touch-icon.png">
 <meta name="theme-color" content="#f4f8f9">
 <meta property="og:type" content="article">
@@ -60,8 +57,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
 .brand-mark .brand-abi{clip-path:inset(0 0 0 30.8%)}
 .brand-mark .brand-s{position:absolute;top:0;left:0;clip-path:inset(-30% 69.2% -30% -30%);transform-origin:15.4% 50%}
 /* S:et rätar på sig och lutar sig igen bara när man pekar på (eller tabbar till) loggan */
-a:hover .brand-mark .brand-s,a:focus-visible .brand-mark .brand-s{animation:s-ratar 2.4s cubic-bezier(.45,0,.25,1)}
-@keyframes s-ratar{0%,100%{transform:none}23.5%{transform:rotate(-74deg)}32%,70.5%{transform:rotate(-70deg)}91%{transform:rotate(4deg)}}
+/* S:et lutar sig mjukt, stannar en stund och rätar mjukt upp sig igen. Klassen s-snurr sätts av skriptet
+   (i startTopbar) när man pekar på loggan och tas bort när animationen är klar, så att den aldrig avbryts mitt i */
+.brand-mark.s-snurr .brand-s{animation:s-ratar 2.4s both}
+@keyframes s-ratar{0%{transform:none;animation-timing-function:cubic-bezier(.45,0,.2,1)}30%{transform:rotate(-70deg);animation-timing-function:linear}62%{transform:rotate(-70deg);animation-timing-function:cubic-bezier(.45,0,.2,1)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.brand-mark .brand-s{animation:none}}
 .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;margin:0;padding:0}
 .nav-links a{text-decoration:none;font-weight:500;color:#ece8e2}
@@ -225,7 +224,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .nav .has-sub .sub-paket,.nav .has-sub .sub-video{grid-column:2;grid-row:1;transition:opacity .25s ease,visibility .25s}
   .nav .has-sub .sub-paket{opacity:0;visibility:hidden}
   .nav .nav-links .has-sub .sub .sub-video{position:relative;display:block;padding:0;border-radius:16px;overflow:hidden;background:#04141a;min-height:100%;color:#fff}
-  .nav .has-sub .sub-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.25)}
+  .nav .has-sub .sub-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% center}
   .nav .has-sub .sub-video::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,8,30,.05) 30%,rgba(0,8,30,.7))}
   .nav .has-sub .sub-video-txt{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:.35rem}
   .nav .has-sub .sub-video-txt b{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-weight:700;font-size:1.15rem;line-height:1.25;color:#fff}
@@ -240,7 +239,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 }
 </style>
 <style>
-/* Boka tid-knapp som följer med nere till höger */
+/* Kontakt-knapp som följer med nere till höger */
 .fab-book{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:.5rem;background:#00105B;color:#fff;font:700 .98rem/1 "Inter","Inter Reserv",system-ui,sans-serif;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;box-shadow:0 14px 30px -10px rgba(43,116,132,.55),0 4px 12px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s,background .2s}
 .fab-book.show{opacity:1;visibility:visible;transform:none}
 .fab-book:hover{background:#000a3d;color:#fff}
@@ -269,6 +268,13 @@ h1,h2{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif!i
 /* Anropas direkt efter topbarens HTML, innan sidan visas, så att knapparna står rätt från början */
 function startTopbar() {
   if (startTopbar.klar) return; startTopbar.klar = true;
+  // Loggans S: animationen startar när man pekar på en logga och spelar alltid klart
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const snurra = e => { const m = e.target.closest && e.target.closest(".brand") && e.target.closest(".brand").querySelector(".brand-mark");
+      if (m && !m.classList.contains("s-snurr")) m.classList.add("s-snurr"); };
+    document.addEventListener("mouseover", snurra); document.addEventListener("focusin", snurra);
+    document.addEventListener("animationend", e => { if (e.animationName === "s-ratar") e.target.closest(".brand-mark").classList.remove("s-snurr"); });
+  }
   const navIn = document.querySelector(".nav .nav-in"), brand = navIn && navIn.querySelector(".brand");
   if (!brand) return;
   const root = document.documentElement, pill = navIn.querySelector(".nav-links");
@@ -316,6 +322,7 @@ function startTopbar() {
 document.addEventListener("DOMContentLoaded", startTopbar);
 </script>
 <style id="topbar">
+.nav-links .meny-sok{display:none}
 /* Sökknappen står i HTML-koden så att topbaren inte flyttar sig när sidan laddas (sok.js kopplar på sökrutan) */
 .sok-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;height:44px;min-width:44px;padding:0 .8rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#ece8e2;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:border-color .2s,color .2s}
 .sok-btn:hover{border-color:#fff;color:#fff}
@@ -386,6 +393,10 @@ html{scroll-padding-top:92px}
   .nav .nav-links li:not(:last-child) a::before{display:none}
   .nav .nav-links li:not(:last-child) a,.nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{padding-left:0;transition:color .15s ease;-webkit-tap-highlight-color:transparent}
   .nav .nav-links.stang-direkt{transition:none}
+  .nav .nav-links .meny-sok{display:block;order:-1;margin:.5rem 0 .3rem}
+  .nav .nav-links .meny-sok-btn{display:flex;align-items:center;gap:.6rem;width:100%;min-height:48px;padding:0 1rem;border:1px solid rgba(11,26,35,.14);border-radius:12px;background:#f4f7f8;color:var(--ink-soft);font:500 1rem/1 var(--body);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nav .nav-links .meny-sok-btn svg{width:19px;height:19px;flex:none;color:var(--ink)}
+  .nav .nav-links .meny-sok-btn:hover,.nav .nav-links .meny-sok-btn:focus-visible{border-color:var(--accent-2);color:var(--ink)}
   .nav .nav-links li a{border-bottom-color:rgba(11,26,35,.1)}
   .nav .nav-links li:not(:last-child) a:hover,.nav .nav-links li:not(:last-child) a:focus-visible{color:var(--accent-2)}
   .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-links li:last-child a.btn:hover,.nav .nav-links li:last-child a.cta:hover{background:var(--accent);color:#fff;box-shadow:none}
@@ -415,6 +426,13 @@ html{scroll-padding-top:92px}
 @media (max-width:350px){
   .nav .nav-tools .sok-btn span{display:none}
 }
+/* Topbaren i mobilen: bara meny-ikonen. Sök och Kontakt finns inne i menyn */
+@media (max-width:900px){
+  .nav .nav-tools .nav-cta,.nav .nav-tools .sok-btn{display:none}
+  .nav .nav-tools{gap:0;padding:4px}
+  .nav .nav-tools .menu-btn{display:grid;place-items:center;width:44px;min-width:44px;height:44px;padding:0}
+  .nav .nav-tools .menu-btn::after{content:none}
+}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.nav .nav-tools{transition:none}}
 /* Kontakt-knappen i topbaren i mörkblått */
 .nav .nav-links li:last-child a.btn,.nav .nav-links li:last-child a.cta,.nav .nav-cta{background:#00105B;color:#fff}
@@ -427,10 +445,11 @@ html{scroll-padding-top:92px}
 /* Scrollat: loggan, menyn och sök samlas i en gemensam genomskinlig topbar. Loggan krymper och byter färg
    som knapparna, ett streck står där loggan slutar och menyn står kvar i mitten */
 .nav .brand{position:relative;z-index:2;box-sizing:border-box;justify-content:center;transition:padding .5s cubic-bezier(.22,.8,.24,1)}
-.nav .brand img{transition:height .5s cubic-bezier(.22,.8,.24,1),filter .4s ease}
-.nav .brand-sub{transition:font-size .5s cubic-bezier(.22,.8,.24,1),color .4s ease}
+.nav .brand img{transition:height .5s cubic-bezier(.22,.8,.24,1),filter .5s cubic-bezier(.22,.8,.24,1)}
+.nav .brand-sub{transition:font-size .5s cubic-bezier(.22,.8,.24,1),color .5s cubic-bezier(.22,.8,.24,1)}
 .nav-liten .nav .brand img{height:13px}
-html.nav-liten body:has(.hero) .nav .brand img{filter:brightness(0)}
+/* Samma filterlista i båda lägena, så att loggan tonar mjukt från vit till mörk */
+html.nav-liten body:has(.hero) .nav .brand img{filter:brightness(0) invert(0)}
 .nav-liten .nav .brand-sub,html.nav-liten body:has(.hero) .nav .brand-sub{font-size:.3rem;color:var(--ink)}
 @media (min-width:901px){
   /* Själva topbaren: en yta bakom loggan, menyn och sök */
@@ -460,7 +479,8 @@ html.nav-liten body:has(.hero) .nav .brand img{filter:brightness(0)}
 }
 /* Mobil: loggan får en egen liten genomskinlig ruta */
 @media (max-width:900px){
-  .nav .brand{transition:padding .5s cubic-bezier(.22,.8,.24,1),background-color .4s ease,box-shadow .4s ease}
+  /* Rutan finns redan (osynlig) innan man scrollar, så att den bara tonar fram i stället för att hoppa fram */
+  .nav .brand{height:44px;border:1px solid transparent;border-radius:999px;background-color:rgba(255,255,255,0);transition:padding .5s cubic-bezier(.22,.8,.24,1),background-color .5s cubic-bezier(.22,.8,.24,1),border-color .5s cubic-bezier(.22,.8,.24,1),box-shadow .5s cubic-bezier(.22,.8,.24,1),-webkit-backdrop-filter .5s cubic-bezier(.22,.8,.24,1),backdrop-filter .5s cubic-bezier(.22,.8,.24,1)}
   .nav-liten .nav .brand{height:44px;padding:0 16px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(11,26,35,.09);border-radius:999px;box-shadow:0 12px 32px -20px rgba(11,26,35,.4)}
 }
 /* Används när topbar-js mäter lägena */
@@ -486,6 +506,55 @@ document.addEventListener("DOMContentLoaded", () => {
 a.hl-inline,.hl-link{text-decoration-color:var(--accent-2);text-underline-offset:3px;background-image:linear-gradient(90deg,#bfe6e8,#bfe6e8);background-repeat:no-repeat;background-position:0 88%;background-size:0% 78%;border-radius:2px;transition:background-size .45s cubic-bezier(.3,.7,.3,1),text-decoration-color .3s ease,color .2s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visible{background-size:100% 78%;text-decoration-color:transparent}
 </style>
+<style id="hem-farger">
+/* Skapas av scripts/hem-farger.py – ändra där, inte här. Sajtens röda färger (från startsidans bilder) */
+:root{
+  --bg:#fff6f2;
+  --ink:#2a0f10;
+  --ink-soft:#6b4542;
+  --line:#f2dcd3;
+  --accent:#8a1616;
+  --accent-deep:#5c0b0e;
+  --accent-soft:#fde9e1;--accent-2:#b12623;--lavender:#fdc1ad;
+  --plum:#3b0306;
+}
+@media (max-width:900px){:where(body) .nav-links li:last-child a.btn,:where(body) .nav-links li:last-child a.cta,:where(body) .nav-links li:last-child a.btn:hover,:where(body) .nav-links li:last-child a.cta:hover{box-shadow:0 0 0 3px rgba(177,38,35,.55)}}
+@media (max-width:900px){:where(body) .nav-links li:last-child a.btn:active,:where(body) .nav-links li:last-child a.cta:active{background:#fdeae2}}
+:where(body) .case-shots .bar{background:#fdeae2}
+:where(body) .case-shots .bar i{background:#eec5b8}
+:where(body) .case-shots .bar i:first-child{background:#eec5b8}
+:where(body) .quote figcaption img{background:#fdeae2}
+:where(body) .quote figcaption span{color:#fdc1ad}
+:where(body) .cta-box p{color:#eec5b8}
+:where(body) .skip{color:#2a0f10;box-shadow:0 0 0 3px #8a1616}
+@media (min-width:901px){:where(body) .nav .nav-links .has-sub .sub .sub-video{background:#2a0204}}
+@media (min-width:901px){:where(body) .nav .has-sub .sub-video::before{background:linear-gradient(180deg,rgba(42,2,4,.05) 30%,rgba(42,2,4,.7))}}
+@media (min-width:901px){:where(body) .nav .has-sub .sub-video-txt small{color:#f6d6cc}}
+:where(body) .fab-book{background:#8a1616;box-shadow:0 14px 30px -10px rgba(177,38,35,.55),0 4px 12px rgba(0,0,0,.18)}
+:where(body) .fab-book:hover{background:#5c0b0e}
+:where(body) .fab-book:focus-visible{outline:3px solid #2a0f10}
+:where(body) .nav .sok-btn,:where(body) .nav .menu-btn{border:1px solid rgba(42,15,16,.1);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}
+@media (min-width:901px){:where(body) .nav .nav-links{border:1px solid rgba(42,15,16,.09);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
+@media (min-width:901px){:where(body) .nav .has-sub .sub{box-shadow:0 24px 50px -24px rgba(42,15,16,.35)}}
+@media (min-width:901px){:where(html.nav-liten body) .nav .nav-links{box-shadow:0 14px 34px -18px rgba(42,15,16,.45)}}
+@media (max-width:900px){:where(body) .nav .nav-cta{box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
+@media (max-width:900px){:where(body) .nav .nav-links{box-shadow:0 24px 50px -24px rgba(42,15,16,.45)}}
+@media (max-width:900px){:where(body) .nav .nav-links .meny-sok-btn{border:1px solid rgba(42,15,16,.14);background:#fff4ef}}
+@media (max-width:900px){:where(body) .nav .nav-links li a{border-bottom-color:rgba(42,15,16,.1)}}
+@media (max-width:900px){:where(body) .nav .nav-tools{border:1px solid rgba(42,15,16,.09);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
+:where(body) .nav .nav-links li:last-child a.btn,:where(body) .nav .nav-links li:last-child a.cta,:where(body) .nav .nav-cta{background:#8a1616}
+:where(body) .nav .nav-links li:last-child a.btn:hover,:where(body) .nav .nav-links li:last-child a.cta:hover,:where(body) .nav .nav-cta:hover{background:#5c0b0e}
+@media (max-width:900px){:where(body) .nav .nav-links li:last-child a.btn,:where(body) .nav .nav-links li:last-child a.cta,:where(body) .nav .nav-links li:last-child a.btn:hover,:where(body) .nav .nav-links li:last-child a.cta:hover{background:#8a1616}}
+@media (max-width:900px){:where(body) .nav .nav-links li:last-child a.btn:active,:where(body) .nav .nav-links li:last-child a.cta:active,:where(body) .nav .nav-cta:active{background:#5c0b0e}}
+@media (min-width:901px){:where(body) .nav .nav-in::before{border:1px solid rgba(42,15,16,.09);box-shadow:0 14px 34px -18px rgba(42,15,16,.45)}}
+@media (min-width:901px){:where(body) .nav .brand::after{background:rgba(42,15,16,.16)}}
+@media (max-width:900px){:where(html.nav-liten body) .nav .brand{border:1px solid rgba(42,15,16,.09);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
+:where(body) a.hl-inline,:where(body) .hl-link{background-image:linear-gradient(90deg,#fbd0c2,#fbd0c2)}
+body:not(:has(.hero)) .brand .brand-abi,body:not(:has(.hero)) .brand .brand-s{filter:brightness(0)}
+body .brand-foot .brand-abi,body .brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
+body .brand-foot .brand-sub{color:#7a0f14}
+@media (max-width:900px){body:not(:has(.hero)) .nav .nav-tools .menu-btn{border-radius:999px;background:rgba(255,255,255,.72);border:0;box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
@@ -494,11 +563,12 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
     <a class="brand" href="/" aria-label="Sabimedia – till startsidan"><span class="brand-mark"><img class="brand-abi" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="Sabimedia" width="554" height="164"><img class="brand-s" src="bilder/sabi-logo-bla.png" srcset="bilder/sabi-logo-bla-220.webp 220w, bilder/sabi-logo-bla-340.webp 340w" sizes="(max-width:900px) 95px, 150px" alt="" aria-hidden="true" width="554" height="164"></span><span class="brand-sub">media</span></a>
     <ul class="nav-links" id="nav-links">
       <li><a href="/">Hem</a></li>
-      <li class="has-sub"><a href="/tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/underhall-hemsida"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/alla-tjanster" tabindex="-1" aria-hidden="true"><video muted loop playsinline preload="none" poster="/bilder/hero-video-poster.webp"><source src="/bilder/hero-video-1280.mp4" type="video/mp4"></video><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
+      <li class="has-sub"><a href="/alla-tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/underhall-hemsida"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/alla-tjanster" tabindex="-1" aria-hidden="true"><img src="/bilder/hem-topp-1100.webp" alt="" width="1100" height="733" loading="lazy" decoding="async"><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
       <li><a href="/branscher">Branscher</a></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss">Om oss</a></li>
       <li><a href="/faq">FAQ</a></li>
+      <li class="meny-sok"><button type="button" class="meny-sok-btn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Sök på sidan</span></button></li>
       <li><a class="cta" href="/kontakt">Kontakt</a></li>
     </ul>
     <div class="nav-tools">
@@ -592,26 +662,14 @@ menuBtn.addEventListener("click", () => {
 addEventListener("pageshow", e => { if (e.persisted && links.classList.contains("open")) { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
 </script>
 <script src="/sok.js" defer></script>
-<a class="fab-book" id="fab-book" href="/boka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Boka tid</a>
+<a class="fab-book" id="fab-book" href="/kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Kontakt</a>
 <script>
 (() => {
   const b = document.getElementById("fab-book");
-  if (/^\/boka/.test(location.pathname)) { b.remove(); return; }
-  if (/^\/seo-tjanst/.test(location.pathname)) b.href = "/boka?tjanst=seo";
+  // Knappen leder till kontaktsidan, så den behövs inte där (eller på bokningssidan)
+  if (/^\/(boka|kontakt)/.test(location.pathname)) { b.remove(); return; }
   const t = () => b.classList.toggle("show", scrollY > 320);
   addEventListener("scroll", t, { passive: true }); t();
-})();
-</script>
-<script>
-/* Tjänster-menyn: den lilla videon laddas och spelas bara när menyn är öppen */
-(() => {
-  const li = document.querySelector(".nav .has-sub"), v = li && li.querySelector(".sub-video video");
-  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const play = () => { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.playbackRate = .25; v.play().catch(() => {}); };
-  const stop = () => setTimeout(() => { if (!li.matches(":hover,:focus-within")) v.pause(); }, 300);
-  li.addEventListener("mouseenter", play); li.addEventListener("focusin", play);
-  li.addEventListener("mouseleave", stop); li.addEventListener("focusout", stop);
-  v.addEventListener("loadeddata", () => { v.playbackRate = .25; });
 })();
 </script>
 </body>

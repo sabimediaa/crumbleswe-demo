@@ -20,11 +20,11 @@ cp kundcase-cookie-munch.html site/kundcase-cookie-munch.html
 cp favicon.ico robots.txt sitemap.xml sok.js llms.txt site/
 cp bilder/sabi-logo.png bilder/sabi-logo-bla.png bilder/cookiemunch-desktop.jpg bilder/cookiemunch-mobil.jpg bilder/cookiemunch-logo.webp \
    bilder/exempel-kladbutik.jpg bilder/exempel-restaurang.jpg bilder/exempel-stadforetag.jpg bilder/safiya.jpg \
-   bilder/favicon-32.png bilder/favicon-96.png bilder/favicon-192.png bilder/apple-touch-icon.png bilder/ikon-512.png bilder/delningsbild.jpg site/bilder/
+   bilder/favicon.svg bilder/favicon-32.png bilder/favicon-96.png bilder/favicon-192.png bilder/apple-touch-icon.png bilder/ikon-512.png bilder/delningsbild.jpg site/bilder/
 # Mindre WebP-storlekar som används via srcset
 cp bilder/{sabi-logo,sabi-logo-bla,cookiemunch-desktop,cookiemunch-hel,cookiemunch-mobil-hel,cookiemunch-mobil,cookiemunch-logo,exempel-kladbutik,exempel-restaurang,exempel-stadforetag,safiya}-[0-9]*.webp site/bilder/
 cp bilder/hero-video-1280.mp4 bilder/hero-video-1920.mp4 bilder/hero-video-poster.webp site/bilder/
-cp bilder/kontakt-kvarter.webp bilder/kontakt-kvarter-900.webp site/bilder/
+cp bilder/kontakt-kvarter.webp bilder/kontakt-kvarter-900.webp bilder/hem-topp-1920.webp bilder/hem-topp-1100.webp bilder/kund-bakgrund-1600.webp bilder/kund-bakgrund-900.webp bilder/agande-bakgrund-1600.webp bilder/agande-bakgrund-900.webp bilder/nasta-steg-bakgrund-1600.webp bilder/nasta-steg-bakgrund-900.webp bilder/kontakt-bakgrund-1600.webp bilder/kontakt-bakgrund-900.webp site/bilder/
 
 cp typsnitt/*.woff2 site/typsnitt/
 

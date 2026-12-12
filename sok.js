@@ -226,9 +226,11 @@
     q.value = ""; render(); dlg.showModal(); q.focus();
   }
   btn.addEventListener("click", open);
+  // I mobilen ligger Sök inne i menyn i stället för i topbaren
+  document.querySelectorAll(".meny-sok-btn").forEach(b => b.addEventListener("click", open));
   dlg.querySelector(".sok-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => btn.focus());
+  dlg.addEventListener("close", () => (btn.offsetParent ? btn : document.getElementById("menu-btn") || btn).focus());
   q.addEventListener("input", render);
   q.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
