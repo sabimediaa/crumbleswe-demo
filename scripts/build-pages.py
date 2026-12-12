@@ -224,7 +224,7 @@ PAGES = {
     "tjanster": dict(
         menu="Tjänster", title="Skapa hemsida för företag – webbdesign · Sabimedia", keyword="skapa hemsida för företag",
         desc="Skapa hemsida för företag med Sabimedia: webbdesign och webbutveckling med funktioner som bokning, beställning och betalning. Se vad som ingår.",
-        eyebrow="Tjänster", h1='Skapa hemsida för företag – utan krångel.', parts=["ingar", "sa-funkar-det", "agande"],
+        eyebrow="Webbdesign", h1='Skapa hemsida för företag – utan krångel.', parts=["ingar", "sa-funkar-det", "agande"],
         after=TJANSTFRAGOR + next_step("Vad kostar det?", "Tre paket med fast pris. Jämför dem eller fråga oss vad som passar dig.",
                         [("btn-accent", "/priser", "Se priserna →"), ("btn-line", "/kontakt", "Kontakta oss")])),
     "priser": dict(
@@ -345,7 +345,7 @@ for name, p in PAGES.items():
         body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#cookie-munch">Se exempel: Cookie Munch ↓</a></div>\n', body, count=1, flags=re.S)
         cut = body.index("</section>\n") + len("</section>\n")
         body = body[:cut] + cookie_munch() + WEBBDESIGN + body[cut:]
-        body = one(body, "Vi jobbar med webbdesign i Borås och i hela Sverige. Varje hemsida är byggd för små företag som", "Sabimedia skapar hemsidor för företag: design, utveckling, publicering och support till fast engångspris från 1 500 kr exkl. moms, med funktioner som beställning, bokning och betalning. Vi gör webbdesign och webbutveckling för små företag som")
+        body = one(body, "Vi jobbar med webbdesign i Borås och i hela Sverige. Varje hemsida är byggd för små företag som säljer via Instagram idag och", "Sabimedia skapar hemsidor för företag: design, utveckling, publicering och support till fast engångspris från 1 500 kr exkl. moms, med funktioner som beställning, bokning och betalning. Vi gör webbdesign och webbutveckling för små företag som")
         body = one(body, "ett proffsigare sätt att ta emot beställningar.", "ett proffsigare sätt att ta emot beställningar online.")
     if name == "kontakt":
         body = one(body, '<p class="contact-sub">– med en egen hemsida.</p>', '<p class="contact-sub">– och låt dina kunder enkelt hitta, välja och beställa.</p>')
@@ -383,7 +383,10 @@ for name, p in PAGES.items():
     if n != 1: raise SystemExit("build-pages: JSON-LD")
 
     page = one(page, '<li><a href="/" aria-current="page">Hem</a></li>', '<li><a href="/">Hem</a></li>')
-    page, n = re.subn(r'(<li(?: class="[^"]*")?><a (?:class="[^"]*" )?href="/%s")' % name, r'\1 aria-current="page"', page, count=1)
+    if name == "tjanster":  # Tjänster i menyn leder till Alla tjänster; webbdesignsidan ligger under den
+        page, n = re.subn(r'(<li class="has-sub"><a href="/alla-tjanster")', r'\1 aria-current="true"', page, count=1)
+    else:
+        page, n = re.subn(r'(<li(?: class="[^"]*")?><a (?:class="[^"]*" )?href="/%s")' % name, r'\1 aria-current="page"', page, count=1)
     if n != 1: raise SystemExit("build-pages: menyn saknar /" + name)
     page = one(page, "</style>\n</head>", CSS)
     page = re.sub(r'href="#(ingar|priser|fragor|kontakt)"', lambda m: 'href="/%s"' % {"ingar": "tjanster", "priser": "priser", "fragor": "faq", "kontakt": "kontakt"}[m[1]], page)
@@ -771,6 +774,8 @@ for path in sorted(glob.glob("sidor/*.html")):
                       lambda x: "\n".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>" for d in data), page, flags=re.S)
     if n != 1: raise SystemExit("build-pages: JSON-LD i " + slug)
     page = one(page, '<li><a href="/" aria-current="page">Hem</a></li>', '<li><a href="/">Hem</a></li>')
+    if slug == "alla-tjanster":  # Tjänster i menyn leder hit
+        page = one(page, '<li class="has-sub"><a href="/alla-tjanster">', '<li class="has-sub"><a href="/alla-tjanster" aria-current="page">')
     page = one(page, "</style>\n</head>", CSS.replace("</style>\n</head>", "") + SIDOR_CSS)
     page = re.sub(r'href="#(ingar|priser|fragor|kontakt)"', lambda m: 'href="/%s"' % {"ingar": "tjanster", "priser": "priser", "fragor": "faq", "kontakt": "kontakt"}[m[1]], page)
     open(f"site/{slug}.html", "w", encoding="utf-8").write(page)
