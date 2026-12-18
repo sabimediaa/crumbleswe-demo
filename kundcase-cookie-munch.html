@@ -509,7 +509,7 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 <style id="hem-farger">
 /* Skapas av scripts/hem-farger.py – ändra där, inte här. Sajtens röda färger (från startsidans bilder) */
 :root{
-  --bg:#fff6f2;
+  --bg:#ffffff;
   --ink:#2a0f10;
   --ink-soft:#6b4542;
   --line:#f2dcd3;
@@ -551,9 +551,36 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 @media (max-width:900px){:where(html.nav-liten body) .nav .brand{border:1px solid rgba(42,15,16,.09);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
 :where(body) a.hl-inline,:where(body) .hl-link{background-image:linear-gradient(90deg,#fbd0c2,#fbd0c2)}
 body:not(:has(.hero)) .brand .brand-abi,body:not(:has(.hero)) .brand .brand-s{filter:brightness(0)}
-body .brand-foot .brand-abi,body .brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
+/* Sidfotens logga röd på alla sidor: väljaren är starkare än undersidornas svarta logga (body:not(:has(.hero)) .brand ...) */
+body .foot .brand.brand-foot .brand-abi,body .foot .brand.brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
 body .brand-foot .brand-sub{color:#7a0f14}
-@media (max-width:900px){body:not(:has(.hero)) .nav .nav-tools .menu-btn{border-radius:999px;background:rgba(255,255,255,.72);border:0;box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}}
+/* Mobilmenyn: tjänsterna under "Tjänster" får en animation när man håller musen över (eller tabbar till) dem:
+   en ljusrosa bakgrund tonar in, numret och texten glider lite åt höger (utan att bli större) och en pil dyker upp till vänster om dem. På pekskärm syns samma sak när man trycker. */
+@media (max-width:900px){
+  body .nav-links .sub-list a{isolation:isolate;transition:color .2s ease}
+  body .nav .nav-links .sub-list a::before{content:"";display:block;width:auto;height:auto;position:absolute;inset:3px -10px;z-index:-1;border-radius:12px;background:#fdeee9;opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a::after{content:"→";position:absolute;left:4px;right:auto;top:50%;color:#8a1616;font-weight:500;font-size:.72em;line-height:1;opacity:0;transform:translate(-8px,-50%);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a .nr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s ease}
+  body .nav-links .sub-list a .nr + span{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active){color:#8a1616}
+  body .nav .nav-links .sub-list a:is(:hover,:focus-visible,:active)::before{opacity:1;transform:scaleX(1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active)::after{opacity:1;transform:translate(0,-50%)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr{transform:translateX(24px);color:#8a1616}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr + span{transform:translateX(24px)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  body .nav-links .sub-list a::before,body .nav-links .sub-list a::after,body .nav-links .sub-list a .nr,body .nav-links .sub-list a .nr + span{transition:opacity .2s ease;transform:none!important}
+  body .nav-links .sub-list a::after{transform:translate(0,-50%)!important}
+}
+/* Mobil på alla andra sidor (startsidans topp är section.hero; Villkor och Integritetspolicy har en div.hero och räknas hit): samma som på startsidan, bara en rund genomskinlig cirkel runt meny-ikonen (ingen ljus ram runt den).
+   Över en mörk bild högst upp (klassen over-bild) blir cirkeln nästan genomskinlig och ikonen vit, annars ljus cirkel och röd ikon. */
+@media (max-width:900px){
+  body:not(:has(section.hero)) .nav .nav-tools{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn{border:0;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);transition:background-color .3s ease}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:var(--accent);box-shadow:0 6px 0 var(--accent),0 -6px 0 var(--accent);transition:background-color .3s ease,box-shadow .3s ease}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn{background:rgba(255,255,255,.14);box-shadow:none}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+}
 </style>
 </head>
 <body>

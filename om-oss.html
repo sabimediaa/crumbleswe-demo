@@ -25,7 +25,7 @@ if (/\.(web\.app|firebaseapp\.com)$/.test(location.hostname) || location.hostnam
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sabimedia – hemsidor för småföretag från 1 500 kr">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://sabimedia.se/om-oss", "mainEntity": {"@id": "https://sabimedia.se/#foretag", "@type": "ProfessionalService", "name": "Sabimedia", "alternateName": ["Sabi media", "Sabi"], "description": "Webbyrå i Borås som bygger hemsidor åt småföretag i hela Sverige.", "address": {"@type": "PostalAddress", "addressLocality": "Borås", "addressCountry": "SE"}, "email": "hej@sabimedia.se", "founder": {"@type": "Person", "name": "Safiya Ibrahim", "jobTitle": "Grundare, lead developer och SEO-specialist", "image": "https://sabimedia.se/bilder/safiya.jpg"}, "employee": [{"@type": "Person", "name": "Warda Ahmed", "jobTitle": "Head of design och user experience"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "url": "https://sabimedia.se/om-oss", "mainEntity": {"@id": "https://sabimedia.se/#foretag", "@type": "ProfessionalService", "name": "Sabimedia", "alternateName": ["Sabi media", "Sabi"], "description": "Webbyrå i Borås som bygger hemsidor åt småföretag i hela Sverige.", "address": {"@type": "PostalAddress", "addressLocality": "Borås", "addressCountry": "SE"}, "email": "hej@sabimedia.se", "founder": {"@type": "Person", "name": "Safiya Ibrahim", "jobTitle": "Grundare, lead developer och SEO-specialist", "image": "https://sabimedia.se/bilder/safiya-v2.jpg"}, "employee": [{"@type": "Person", "name": "Warda Ahmed", "jobTitle": "Head of Design & User Experience"}]}}</script>
 <link rel="preload" href="typsnitt/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="typsnitt/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -112,7 +112,29 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.03
 /* About */
 footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area-inset-bottom,0px));color:var(--ink-soft);font-size:.9rem}
 .intro{position:relative;isolation:isolate;display:grid;justify-items:center;gap:1.1rem;text-align:center;max-width:1040px;margin:0 auto clamp(40px,6vw,72px);padding:clamp(24px,5vw,56px) 0 8px}
-.intro::before{content:"";position:absolute;top:-60px;bottom:-20px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:radial-gradient(420px 300px at 18% 20%,rgba(43,116,132,.10),transparent 70%),radial-gradient(380px 280px at 85% 30%,rgba(43,116,132,.08),transparent 70%)}
+/* Toppen: den röda bilden (bilder/om-oss-topp-*.webp) bakom rubriken, från sidans överkant, med en mörk ton så att den vita texten går att läsa */
+.intro::before{content:"";position:absolute;top:calc(-1 * var(--intro-topp,124px));bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(30,2,4,.45) 0%,rgba(30,2,4,.3) 45%,rgba(30,2,4,.6) 100%),#3b0306 url(bilder/om-oss-topp-v3-1920.webp) center 45%/cover no-repeat}
+.intro{--intro-topp:124px;padding-bottom:clamp(48px,7vw,88px);color:#fff}
+/* Bilden är lika hög som startsidans: från sidans överkant till skärmens nederkant (--intro-topp = menyn + sidans luft ovanför) */
+.intro{min-height:calc(100vh - var(--intro-topp));min-height:calc(100svh - var(--intro-topp));align-content:center;box-sizing:border-box;margin-bottom:clamp(56px,8vw,96px)}
+@media (max-width:600px){.intro{--intro-topp:96px}}
+body .intro h1,body .intro .eyebrow{color:#fff}
+body .intro .eyebrow::before{background:#fff}
+body .intro p:not(.intro-sub){color:rgba(255,255,255,.92)}
+body .intro .intro-down{color:#fff}
+body .intro .intro-sub{color:rgba(255,255,255,.92)}
+body .intro p a{color:#fff;text-decoration-color:rgba(255,255,255,.6)}
+body .intro p a.hl-inline:hover,body .intro p a.hl-inline:focus-visible{color:var(--ink)}
+/* Texten om företaget under toppen */
+.om-text{max-width:760px;margin:0 auto clamp(56px,8vw,96px);display:grid;gap:1.1rem}
+.om-text p{margin:0;font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.7;color:var(--ink-soft)}
+.om-text p:first-child{font-family:"Libre Baskerville",Georgia,serif;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.5;color:var(--ink);letter-spacing:-.01em}
+/* Loggan är vit så länge den ligger över bilden (klassen sätts av skriptet längst ner) */
+html.over-bild body .nav .brand .brand-abi,html.over-bild body .nav .brand .brand-s{filter:brightness(0) invert(1)}
+html.over-bild body .nav .brand .brand-sub{color:#fff}
+/* Rubriken är lika stor som startsidans (.hero h1) */
+body .intro h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;text-transform:none;max-width:20ch;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+@media (max-width:900px){.intro::before{background-image:linear-gradient(180deg,rgba(30,2,4,.45) 0%,rgba(30,2,4,.3) 45%,rgba(30,2,4,.6) 100%),url(bilder/om-oss-topp-v3-1000.webp)}}
 .intro h1{font-size:clamp(2.3rem,6.2vw,4.8rem);line-height:1;letter-spacing:-.045em;text-transform:uppercase;margin:.2rem 0 0}
 .intro-accent{display:block;color:var(--accent-2)}
 .intro-sub{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.45rem);color:var(--ink-soft);margin:.2rem 0 0}
@@ -120,9 +142,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area
 .intro-down{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--accent);margin-top:.2rem;animation:bob 1.8s ease-in-out infinite}
 .intro-down svg{width:24px;height:24px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(56px,8vw,96px)}
+/* Varför välja oss: bilden till vänster, punkterna i en lista under varandra till höger */
+.values-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin-bottom:clamp(56px,8vw,96px)}
+.values{display:grid;grid-template-columns:1fr;gap:12px;align-content:start}
+.values article{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:.4rem 1.6rem;align-items:baseline}
+.values-bild{order:-1;margin:0;border-radius:var(--radius);overflow:hidden;background:#eadfe2;min-height:100%}
+.values-bild img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .values article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.values h2{font-size:1.2rem;margin-bottom:.5rem}
+.values h3{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-size:1.2rem;letter-spacing:-.01em;margin:0}
+.values-wrap{display:grid;gap:1rem}
+.values-wrap .sec-h{margin-bottom:.5rem}
 .values p{color:var(--ink-soft);margin:0}
 .team-wrap{display:grid;gap:1rem;margin-bottom:clamp(56px,8vw,96px)}
 .sec-h{font-size:clamp(2rem,4.4vw,3.2rem);margin:0 0 1rem}
@@ -144,18 +173,83 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area
   .member-foto > div:last-child{max-width:720px}
 }
 /* Platshållare tills Warda har en bild: samma format som Safiyas foto, i sajtens färger */
-.member-plats{aspect-ratio:1;display:grid;border-radius:calc(var(--radius) - 10px);background:linear-gradient(160deg,#eef6f8 0%,var(--accent-soft) 55%,#cfe5e9 100%);overflow:hidden}
+.member-plats{aspect-ratio:1;display:grid;border-radius:calc(var(--radius) - 10px);background:linear-gradient(160deg,#fffaf8 0%,#fff1ec 55%,#fde6dd 100%);overflow:hidden}
 .member-plats svg{display:block;width:100%;height:100%}
-.member-plats .mp-ring{fill:none;stroke:rgba(43,116,132,.22);stroke-width:1.5;stroke-dasharray:4 7}
-.member-plats .mp-skugga{fill:var(--lavender);opacity:.55}
-.member-plats .mp-kropp{fill:var(--accent)}
-.member-plats .mp-huvud{fill:var(--accent-2)}
-.member-plats .mp-glans{fill:rgba(255,255,255,.22)}
-.member-plats .mp-prick{fill:var(--lavender)}
-.member-plats .mp-ruta{fill:none;stroke:var(--accent);stroke-width:2.5}
+.member-plats .mp-skugga{fill:#fbd9cd;opacity:.6}
+.member-plats .mp-kropp{fill:#efb4a3}
+.member-plats .mp-huvud{fill:#f6c6b7}
+.member-plats .mp-glans{fill:rgba(255,255,255,.45)}
 .member-bio{color:var(--ink-soft);font-size:.97rem;line-height:1.6;margin:.9rem 0 0}
 .member h3{font-size:1.35rem}
 .member .role{color:var(--ink-soft);margin:.2rem 0 0}
+/* process-css start */
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step.wide{grid-column:span 2}
+.step ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1.2rem}
+.step li{display:flex;gap:.5rem;color:var(--ink-soft)}
+.step li::before{content:"✓";color:var(--ink);font-weight:700}
+.change-note{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:1rem 1.4rem;align-items:start;padding:24px 26px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid #c9dde2}
+.change-note .ico{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.change-note .ico svg{width:22px;height:22px}
+.change-note h3{font-size:1.25rem;margin-bottom:.35rem}
+.change-note p{color:var(--ink)}
+.step{position:relative;padding:26px 24px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent-deep);font-family:var(--display);font-weight:600;font-size:.95rem;margin-bottom:1rem}
+.step h3{font-size:1.25rem;margin-bottom:.4rem}
+.step p{color:var(--ink-soft)}
+/* Arbetsprocessen: stegen spelas upp ett i taget */
+.step::before{transition:background .3s,color .3s}
+.js-anim .steps .step{opacity:0;transform:translate(-24px,18px)}
+.js-anim .steps .step li{opacity:0;transform:translateX(-10px)}
+.js-anim .steps .step.play{animation:stepIn .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * .55s)}
+.js-anim .steps .step.play::before{animation:stepNum .45s ease forwards;animation-delay:calc(var(--i) * .55s + .45s)}
+.js-anim .steps .step.play li{animation:stepLi .4s ease forwards;animation-delay:calc(var(--i) * .55s + .45s + var(--j) * .09s)}
+.step::before{background:var(--plum);color:#fff}
+.js-anim .steps .step::before{background:var(--accent-soft);color:var(--accent-deep)}
+@keyframes stepIn{to{opacity:1;transform:none}}
+@keyframes stepNum{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1);background:var(--plum);color:#fff}}
+/* Siffran (01, 02 …) är brun bara på steget som står bredvid rubriken (klassen near sätts av skriptet för trappan);
+   de andra är ljusa. Studsen när stegen kommer in är kvar, men utan att färga siffran */
+@keyframes stepNumStuds{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+#sa-funkar-det .steps .step::before,.js-anim #sa-funkar-det .steps .step.play::before{animation-name:stepNumStuds;background:var(--accent-soft);color:var(--accent-deep)}
+#sa-funkar-det .steps .step.near::before,.js-anim #sa-funkar-det .steps .step.near.play::before{background:var(--plum);color:#fff}
+@keyframes stepLi{to{opacity:1;transform:none}}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.step.wide{grid-column:auto}.step ul{grid-template-columns:1fr}.change-note{grid-template-columns:1fr}}
+/* Info-knapp (i) med förklaring, t.ex. vad som ingår i en ändringsrunda */
+.step-h{display:flex;align-items:center;gap:.5rem}
+.info-wrap{position:relative;display:inline-flex}
+.info{display:grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--accent-2);background:transparent;color:var(--accent-2);font:italic 700 .8rem/1 Georgia,"Times New Roman",serif;cursor:pointer;transition:background .2s,color .2s}
+.info:hover,.info:focus-visible,.info[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.info:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.tip{position:absolute;z-index:20;left:50%;bottom:calc(100% + 12px);width:min(300px,80vw);transform:translate(-50%,6px);padding:14px 16px;border-radius:12px;background:var(--plum);color:#fff;font:400 .88rem/1.5 var(--body);letter-spacing:0;box-shadow:0 18px 40px -18px rgba(11,26,35,.6);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.tip b{display:block;font-weight:700;margin-bottom:.3rem;font-size:.92rem}
+.tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--plum)}
+.info-wrap:hover .tip,.info:focus-visible + .tip,.info[aria-expanded="true"] + .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (max-width:560px){.tip{left:auto;right:-12px;transform:translateY(6px)}.info-wrap:hover .tip,.info:focus-visible + .tip,.info[aria-expanded="true"] + .tip{transform:none}.tip::after{left:auto;right:16px}}
+/* Arbetsprocessen på bred skärm: rubriken till vänster, stegen till höger som en trappa nedåt */
+@media (min-width:1101px){
+  #sa-funkar-det > .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 clamp(32px,5vw,72px);align-items:start}
+  #sa-funkar-det .section-head{grid-column:1;grid-row:1 / span 2;position:sticky;top:110px;margin:0}
+  #sa-funkar-det .steps{grid-column:2}
+  #sa-funkar-det .steps{grid-template-columns:1fr;gap:14px}
+  #sa-funkar-det .step.wide{grid-column:auto}
+  /* Steget man tittar på glider in mot rubriken, stegen över och under hamnar längre bort (styrs av --off från skriptet) */
+  #sa-funkar-det .step{width:calc(100% - var(--stair-max));margin-left:var(--off,0px);transition:margin-left .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+  #sa-funkar-det .steps{--stair-max:clamp(90px,11vw,170px)}
+  #sa-funkar-det .step.near{border-color:var(--accent-2);box-shadow:0 22px 44px -30px rgba(11,26,35,.45)}
+}
+/* process-css slut */
+/* Arbetsprocessen på Om oss: kopian från startsidan anpassad till sidans bredd och typsnitt */
+.process-wrap{margin-bottom:clamp(56px,8vw,96px)}
+.process-wrap > .wrap{padding:0;max-width:none}
+.process-wrap .section-head{display:grid;gap:.9rem;margin-bottom:clamp(28px,4vw,44px);max-width:760px}
+.process-wrap .section-head .sec-h{margin:0}
+.process-wrap .step h3,.process-wrap .step::before{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;letter-spacing:-.01em}
+.process-wrap .step h3{font-size:1.2rem}
+.process-wrap .step p{margin:0}
+.process-wrap .tip{font-family:"Inter Tight","Inter Tight Reserv",Inter,system-ui,sans-serif}
 .company{display:grid;gap:1rem;margin-bottom:clamp(56px,8vw,96px)}
 /* Ett kort med två kolumner. Varje uppgift står på en egen rad: etikett till vänster, värde till höger */
 .company-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
@@ -171,6 +265,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(32px + env(safe-area
 .company-col a:hover{text-decoration:underline}
 @media (max-width:820px){.company-col + .company-col{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:820px){.values,.team,.company-card{grid-template-columns:1fr}}
+@media (max-width:820px){.values-grid{grid-template-columns:1fr}.values article{grid-template-columns:1fr}.values-bild{order:-1;aspect-ratio:4/3;min-height:0}}
 @media (max-width:600px){.page{padding-top:28px;padding-bottom:56px}}
 .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--ink-soft);max-width:60ch;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -183,7 +278,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 /* ---------- Contact ---------- */
 /* kontakt-css start */
 /* Kontaktrutan: stadskvarteret i sajtens färger som bakgrund, med en mörk ton över så att texten syns tydligt */
-.contact{background:linear-gradient(100deg,rgba(14,34,48,.92) 0%,rgba(14,34,48,.78) 45%,rgba(14,34,48,.4) 100%),var(--plum) url("bilder/kontakt-kvarter.webp") center/cover no-repeat;color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
+.contact{background:linear-gradient(100deg,rgba(59,3,6,.95) 0%,rgba(59,3,6,.88) 38%,rgba(59,3,6,.35) 62%,rgba(59,3,6,0) 80%),#3b0306 url("bilder/kontakt-bakgrund-1600.webp") right 35%/cover no-repeat;color:#fff;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px)}
 .contact h2{font-size:clamp(2rem,4.4vw,3.2rem);margin:.8rem 0 1rem}
 .contact .eyebrow{color:#8ccfd3}
 .contact .lead{color:#8ccfd3}
@@ -229,7 +324,7 @@ form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radiu
 form button[disabled]{opacity:.7;cursor:wait}
 .sent{display:grid;gap:.6rem;text-align:center;padding:30px 10px}
 .sent h3{font-size:1.6rem}
-@media (max-width:860px){.contact{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(14,34,48,.9),rgba(14,34,48,.7)),var(--plum) url("bilder/kontakt-kvarter-900.webp") center/cover no-repeat}}
+@media (max-width:860px){.contact{grid-template-columns:1fr;background:linear-gradient(180deg,rgba(59,3,6,.94) 0%,rgba(59,3,6,.86) 45%,rgba(59,3,6,.55) 100%),#3b0306 url("bilder/kontakt-bakgrund-900.webp") center/cover no-repeat}}
 @media (max-width:480px){.two{grid-template-columns:1fr}}
 /* kontakt-css slut */
 /* Tillgänglighet: platshållartext med tillräcklig kontrast */
@@ -608,7 +703,7 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 <style id="hem-farger">
 /* Skapas av scripts/hem-farger.py – ändra där, inte här. Sajtens röda färger (från startsidans bilder) */
 :root{
-  --bg:#fff6f2;
+  --bg:#ffffff;
   --ink:#2a0f10;
   --ink-soft:#6b4542;
   --line:#f2dcd3;
@@ -619,15 +714,13 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 }
 @media (max-width:900px){:where(body) .nav-links li:last-child a.btn,:where(body) .nav-links li:last-child a.cta,:where(body) .nav-links li:last-child a.btn:hover,:where(body) .nav-links li:last-child a.cta:hover{box-shadow:0 0 0 3px rgba(177,38,35,.55)}}
 @media (max-width:900px){:where(body) .nav-links li:last-child a.btn:active,:where(body) .nav-links li:last-child a.cta:active{background:#fdeae2}}
-:where(body) .intro::before{background:radial-gradient(420px 300px at 18% 20%,rgba(177,38,35,.10),transparent 70%),radial-gradient(380px 280px at 85% 30%,rgba(177,38,35,.08),transparent 70%)}
-:where(body) .member-plats{background:linear-gradient(160deg,#fff0ea 0%,var(--accent-soft) 55%,#f9ddd3 100%)}
-:where(body) .member-plats .mp-ring{stroke:rgba(177,38,35,.22)}
-:where(body) .contact{background:linear-gradient(100deg,rgba(59,3,6,.92) 0%,rgba(59,3,6,.78) 45%,rgba(59,3,6,.4) 100%),var(--plum) url("bilder/kontakt-kvarter.webp") center/cover no-repeat}
+:where(body) .change-note{border:1px solid #efcfc4}
+:where(body) .tip{box-shadow:0 18px 40px -18px rgba(42,15,16,.6)}
+@media (min-width:1101px){:where(body) #sa-funkar-det .step.near{box-shadow:0 22px 44px -30px rgba(42,15,16,.45)}}
 :where(body) .contact .eyebrow{color:#fdc1ad}
 :where(body) .contact .lead{color:#fdc1ad}
 :where(body) .contact-sub{color:#fdc1ad}
 :where(body) .field input[aria-invalid="true"]{background:#fff1eb}
-@media (max-width:860px){:where(body) .contact{background:linear-gradient(180deg,rgba(59,3,6,.9),rgba(59,3,6,.7)),var(--plum) url("bilder/kontakt-kvarter-900.webp") center/cover no-repeat}}
 :where(body) .skip{color:#2a0f10;box-shadow:0 0 0 3px #8a1616}
 :where(body) .values article:hover,:where(body) .member:hover{border-color:#eec5b8}
 @media (min-width:901px){:where(body) .nav .nav-links .has-sub .sub .sub-video{background:#2a0204}}
@@ -654,9 +747,36 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 @media (max-width:900px){:where(html.nav-liten body) .nav .brand{border:1px solid rgba(42,15,16,.09);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
 :where(body) a.hl-inline,:where(body) .hl-link{background-image:linear-gradient(90deg,#fbd0c2,#fbd0c2)}
 body:not(:has(.hero)) .brand .brand-abi,body:not(:has(.hero)) .brand .brand-s{filter:brightness(0)}
-body .brand-foot .brand-abi,body .brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
+/* Sidfotens logga röd på alla sidor: väljaren är starkare än undersidornas svarta logga (body:not(:has(.hero)) .brand ...) */
+body .foot .brand.brand-foot .brand-abi,body .foot .brand.brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
 body .brand-foot .brand-sub{color:#7a0f14}
-@media (max-width:900px){body:not(:has(.hero)) .nav .nav-tools .menu-btn{border-radius:999px;background:rgba(255,255,255,.72);border:0;box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}}
+/* Mobilmenyn: tjänsterna under "Tjänster" får en animation när man håller musen över (eller tabbar till) dem:
+   en ljusrosa bakgrund tonar in, numret och texten glider lite åt höger (utan att bli större) och en pil dyker upp till vänster om dem. På pekskärm syns samma sak när man trycker. */
+@media (max-width:900px){
+  body .nav-links .sub-list a{isolation:isolate;transition:color .2s ease}
+  body .nav .nav-links .sub-list a::before{content:"";display:block;width:auto;height:auto;position:absolute;inset:3px -10px;z-index:-1;border-radius:12px;background:#fdeee9;opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a::after{content:"→";position:absolute;left:4px;right:auto;top:50%;color:#8a1616;font-weight:500;font-size:.72em;line-height:1;opacity:0;transform:translate(-8px,-50%);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a .nr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s ease}
+  body .nav-links .sub-list a .nr + span{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active){color:#8a1616}
+  body .nav .nav-links .sub-list a:is(:hover,:focus-visible,:active)::before{opacity:1;transform:scaleX(1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active)::after{opacity:1;transform:translate(0,-50%)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr{transform:translateX(24px);color:#8a1616}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr + span{transform:translateX(24px)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  body .nav-links .sub-list a::before,body .nav-links .sub-list a::after,body .nav-links .sub-list a .nr,body .nav-links .sub-list a .nr + span{transition:opacity .2s ease;transform:none!important}
+  body .nav-links .sub-list a::after{transform:translate(0,-50%)!important}
+}
+/* Mobil på alla andra sidor (startsidans topp är section.hero; Villkor och Integritetspolicy har en div.hero och räknas hit): samma som på startsidan, bara en rund genomskinlig cirkel runt meny-ikonen (ingen ljus ram runt den).
+   Över en mörk bild högst upp (klassen over-bild) blir cirkeln nästan genomskinlig och ikonen vit, annars ljus cirkel och röd ikon. */
+@media (max-width:900px){
+  body:not(:has(section.hero)) .nav .nav-tools{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn{border:0;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);transition:background-color .3s ease}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:var(--accent);box-shadow:0 6px 0 var(--accent),0 -6px 0 var(--accent);transition:background-color .3s ease,box-shadow .3s ease}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn{background:rgba(255,255,255,.14);box-shadow:none}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+}
 </style>
 </head>
 <body>
@@ -687,17 +807,30 @@ body .brand-foot .brand-sub{color:#7a0f14}
       <!-- Om Sabimedia -->
       <section class="intro">
         <span class="eyebrow">Om oss</span>
-        <h1>Hemsidor som gör det <em class="hl">enkelt</em> att bli kund.</h1>
-        <p class="intro-sub">Möt teamet bakom Sabi</p>
-        <p>Sabimedia, eller Sabi media, är en webbyrå i Borås som bygger hemsidor åt småföretag i hela Sverige. Hemsidorna kostar från 1&nbsp;500&nbsp;kr exkl. moms, utan månadsavgift. Vi tar fram sidor som visar vad du erbjuder, gör det lätt för kunder att höra av sig och tar emot förfrågningar, bokningar och beställningar åt dig. Det finns ingen bästa webbyrå för alla, men hos oss är det alltid samma två personer som svarar.</p>
+        <h1>Vi hjälper ditt företag att synas, växa och bli valt</h1>
+        <p class="intro-sub">Möt teamet bakom Sabimedia</p>
         <a class="intro-down" href="#team" aria-label="Till teamet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       </section>
 
+      <section class="om-text" aria-label="Om Sabimedia">
+        <p>Vi tror att alla företag förtjänar en hemsida som gör dem rättvisa. En hemsida som ser bra ut, fungerar smidigt och hjälper till att omvandla besökare till kunder. Oavsett om det handlar om ett etablerat företag eller en <a href="/hemsida-for-smaforetag">mindre verksamhet</a> med en <a href="/hemsida-under-5000-kr">begränsad budget</a>.</p>
+        <p>Sabimedia grundades med en vision om att göra professionell digital närvaro mer tillgänglig. För oss ska möjligheten att <a href="/synas-pa-google">synas</a>, bygga ett starkt varumärke och nå nya kunder inte vara begränsad av företagets storlek eller budget. Därför erbjuder vi tjänster inom <a href="/tjanster">webbdesign</a>, <a href="/tjanster#webbdesign">webbutveckling</a> och <a href="/seo-tjanst">SEO</a>. Genom att kombinera kreativitet och teknik skapar vi hemsidor som inte bara ser bra ut, utan också förmedlar företagets värde, lyfter fram det som gör verksamheten unik och gör det enkelt för potentiella kunder att ta nästa steg.</p>
+      </section>
+      <section class="values-wrap" aria-labelledby="varfor-h">
+        <span class="eyebrow">Därför Sabimedia</span>
+        <h2 class="sec-h" id="varfor-h">Varför välja oss?</h2>
+      <div class="values-grid">
       <div class="values">
-        <article><h2>Du vet summan</h2><p>Du får ett pris att säga ja eller nej till. Sedan kommer ingen månadsavgift från oss.</p></article>
-        <article><h2>Inga mellanhänder</h2><p>Safiya utvecklar och Warda formger. Det är också dem du möter, mejlar och får svar av.</p></article>
-        <article><h2>Lätt att gå vidare</h2><p>Vill du byta byrå följer hemsidan, adressen och webbhotellet med dig.</p></article>
+        <article><h3>Du vet summan</h3><p>Du får ett pris att säga ja eller nej till. Sedan kommer ingen <a href="/hemsida-utan-manadskostnad">månadsavgift</a> från oss.</p></article>
+        <article><h3>Inga mellanhänder</h3><p>Safiya utvecklar och Warda formger. Det är också dem du möter, mejlar och får svar av.</p></article>
+        <article><h3>Lätt att gå vidare</h3><p>Vill du byta byrå följer <a href="/vem-ager-hemsidan">hemsidan, adressen och webbhotellet</a> med dig.</p></article>
+        <article><h3>Från 1&nbsp;500&nbsp;kr</h3><p>Hemsidorna kostar från <a href="/priser">1&nbsp;500&nbsp;kr</a> exkl. moms, utan månadsavgift.</p></article>
+        <article><h3>Visar vad du erbjuder</h3><p>Vi tar fram sidor som visar vad du erbjuder och gör det lätt för kunder att höra av sig.</p></article>
+        <article><h3>Tar emot åt dig</h3><p>Hemsidan tar emot förfrågningar, <a href="/hemsida-med-bokning">bokningar och beställningar</a> åt dig.</p></article>
       </div>
+        <figure class="values-bild"><img src="bilder/varfor-bild-900.webp" srcset="bilder/varfor-bild-560.webp 560w, bilder/varfor-bild-900.webp 900w" sizes="(max-width:820px) 92vw, 380px" alt="" width="900" height="1600" loading="lazy" decoding="async"></figure>
+      </div>
+      </section>
 
       <!-- Teamet: fyll i roll och presentation för var och en -->
       <section class="team-wrap" id="team">
@@ -705,15 +838,45 @@ body .brand-foot .brand-sub{color:#7a0f14}
         <h2 class="sec-h">Personerna bakom Sabi.</h2>
         <div class="team">
           <article class="member member-foto">
-            <div class="member-bild"><img src="bilder/safiya.jpg" srcset="bilder/safiya-320.webp 320w, bilder/safiya.jpg 640w" sizes="(max-width:820px) 90vw, 300px" alt="Safiya Ibrahim" width="640" height="640" loading="lazy" decoding="async"></div>
-            <div><h3>Safiya Ibrahim</h3><p class="role">Grundare, lead developer och SEO&#8209;specialist</p><p class="member-bio">Safiya är grundare av Sabimedia och ansvarar för webbdesign, webbutveckling och SEO. Med ett öga för design och ett intresse för teknik ser hon till att varje hemsida inte bara ser bra ut, utan också fungerar smidigt och hjälper företag att synas på Google.</p></div>
+            <div class="member-bild"><img src="bilder/safiya-v2.jpg" srcset="bilder/safiya-v2-320.webp 320w, bilder/safiya-v2.jpg 640w" sizes="(max-width:820px) 90vw, 300px" alt="Safiya Ibrahim" width="640" height="640" loading="lazy" decoding="async"></div>
+            <div><h3>Safiya Ibrahim</h3><p class="role">Grundare, lead developer och SEO&#8209;specialist</p><p class="member-bio">På Sabimedia arbetar jag med allt från <a href="/tjanster">webbdesign</a> och <a href="/tjanster#webbdesign">webbutveckling</a> till <a href="/seo-tjanst">SEO</a>. Jag tycker om att vara med genom hela processen, från de första idéerna och designvalen till att bygga och finslipa en färdig hemsida. Det är viktigt för mig att varje hemsida får sin egen känsla och speglar företaget bakom den, samtidigt som den är enkel att navigera och fungerar som den ska.</p></div>
           </article>
           <article class="member member-foto">
-            <div class="member-bild member-plats" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="mp-ring" cx="100" cy="100" r="78"/><path class="mp-skugga" d="M42 212v-36a50 50 0 0 1 50-50h28a50 50 0 0 1 50 50v36z"/><path class="mp-kropp" d="M34 206v-36a50 50 0 0 1 50-50h32a50 50 0 0 1 50 50v36z"/><circle class="mp-huvud" cx="100" cy="76" r="30"/><circle class="mp-glans" cx="110" cy="66" r="9"/><circle class="mp-prick" cx="160" cy="46" r="6"/><rect class="mp-ruta" x="30" y="38" width="16" height="16" rx="4" transform="rotate(18 38 46)"/></svg></div>
-            <div><h3>Warda Ahmed</h3><p class="role">Head of design och user experience</p><p class="member-bio">Warda ansvarar för design och användarupplevelse på Sabimedia. Med känsla för estetik och detaljer ser hon till att varje hemsida får ett genomtänkt uttryck och är enkel och behaglig att använda. Hennes fokus är att skapa design som både tilltalar besökaren och gör det enkelt att hitta rätt.</p></div>
+            <div class="member-bild member-plats" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="mp-skugga" d="M42 212v-36a50 50 0 0 1 50-50h28a50 50 0 0 1 50 50v36z"/><path class="mp-kropp" d="M34 206v-36a50 50 0 0 1 50-50h32a50 50 0 0 1 50 50v36z"/><circle class="mp-huvud" cx="100" cy="76" r="30"/><circle class="mp-glans" cx="110" cy="66" r="9"/></svg></div>
+            <div><h3>Warda Ahmed</h3><p class="role">Head of Design &amp; User Experience</p><p class="member-bio">Jag brinner för <a href="/tjanster">webbdesign</a> och gillar att skapa hemsidor som både ser bra ut och är enkla att använda. På Sabimedia ansvarar jag för att ta fram en webbdesign som känns genomtänkt, där både helheten och de små detaljerna får ta plats. För mig handlar bra webbdesign inte bara om utseende, utan också om att skapa en riktigt bra upplevelse för den som besöker sidan.</p></div>
           </article>
         </div>
       </section>
+
+      <!-- Arbetsprocessen: kopieras från startsidan av scripts/sync-kontakt.py -->
+      <!-- process-html start -->
+      <section class="process-wrap" id="sa-funkar-det">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Arbetsprocess</span>
+            <h2 class="sec-h">Från idé till färdig hemsida, steg för steg.</h2>
+            <p class="lead">Så går det till när vi bygger hemsidor. Du är med hela vägen, och inget publiceras innan du är nöjd.</p>
+          </div>
+          <div class="steps">
+            <div class="step wide"><h3>Uppstart &amp; kravmöte</h3><p>En personlig genomgång där vi tillsammans går igenom dina behov, önskemål och idéer innan utvecklingen börjar. Vi pratar om:</p>
+              <ul>
+                <li>Vad du behöver</li>
+                <li>Din målgrupp</li>
+                <li>Vilka sidor som ska finnas</li>
+                <li>Funktioner</li>
+                <li>Färger och stil</li>
+                <li>Hemsidor du gillar</li>
+                <li>Vad du vill kunna göra med hemsidan</li>
+              </ul>
+            </div>
+            <div class="step"><h3>Första utkast</h3><p>Vi bygger hemsidan utifrån det vi har kommit överens om. Första utkastet får du inom 24 timmar.</p></div>
+            <div class="step"><h3>Feedbackmöte</h3><p>Vi går igenom hemsidan tillsammans och du berättar vad som behöver ändras. Vi fångar upp feedbacken direkt – du behöver inte skriva några långa listor.</p></div>
+            <div class="step"><h3 class="step-h">Ändringsrunda <span class="info-wrap"><button class="info" type="button" aria-expanded="false" aria-controls="tip-andring" aria-label="Vad ingår i en ändringsrunda?">i</button><span class="tip" id="tip-andring" role="tooltip"><b>Vad ingår i en ändringsrunda?</b>Mindre justeringar av text, bilder, färger, layout och design ingår. Nya sidor, funktioner eller större förändringar av projektets omfattning offereras separat.</span></span></h3><p>Vi genomför ändringarna från feedbackmötet. Mindre justeringar utifrån den feedback vi kommit överens om ingår i paketet.</p></div>
+            <div class="step"><h3>Slutkontroll &amp; lansering</h3><p>Vi kontrollerar att allt fungerar och att du är nöjd. Innan publicering visar vi också hur du gör ändringar framöver – med Pro går vi igenom adminpanelen tillsammans, så att du vet hur du hanterar beställningar, bokningar och kunder. Först då publiceras hemsidan.</p></div>
+          </div>
+        </div>
+      </section>
+      <!-- process-html slut -->
 
       <!-- Företagsuppgifter: ett kort med två delar, företaget och hur man når oss -->
       <section class="company">
@@ -744,13 +907,12 @@ body .brand-foot .brand-sub{color:#7a0f14}
       <div class="contact" id="kontakt">
         <div>
           <span class="eyebrow">Kontakt</span>
-          <h2>Låt dina kunder enkelt hitta, välja och beställa</h2>
-          <p class="contact-sub">– med en egen hemsida.</p>
+          <h2>Låt dina kunder välja dig</h2>
           <p class="lead">Berätta lite om ditt företag och vilket paket du är intresserad av. Vi återkommer inom 24 timmar med ett förslag – helt utan förpliktelser.</p>
           <div class="contact-alt" id="contact-alt"></div>
         </div>
         <form id="form" novalidate>
-          <p class="reply-note"><img class="reply-foto" src="bilder/safiya-180.webp" width="48" height="48" alt="Safiya Ibrahim, grundare av Sabimedia" loading="lazy" decoding="async"><span class="reply-txt">Safiya läser er förfrågan inom 24 timmar<a href="mailto:safiya@sabimedia.se">safiya@sabimedia.se</a></span></p>
+          <p class="reply-note"><img class="reply-foto" src="bilder/safiya-v2-180.webp" width="48" height="48" alt="Safiya Ibrahim, grundare av Sabimedia" loading="lazy" decoding="async"><span class="reply-txt">Safiya läser er förfrågan inom 24 timmar<a href="mailto:safiya@sabimedia.se">safiya@sabimedia.se</a></span></p>
           <fieldset class="field svc"><legend>Vad vill du ha hjälp med?</legend><div class="svc-chips"><label class="svc-chip"><input type="checkbox" name="services" value="Webbdesign">Webbdesign</label><label class="svc-chip"><input type="checkbox" name="services" value="SEO">SEO</label><label class="svc-chip"><input type="checkbox" name="services" value="Befintlig hemsida">Befintlig hemsida</label></div></fieldset>
           <div class="field"><label for="f-msg">Berätta om ditt projekt</label><textarea id="f-msg" name="message"></textarea></div>
           <div class="two">
@@ -932,7 +1094,22 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
   const reset = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) e.target.classList.remove("in");
   }));
-  [".values > *", ".team-wrap > .eyebrow", ".team-wrap > .sec-h", ".team > *", ".company > .eyebrow", ".company > .sec-h", ".company-card > *", ".contact"].forEach(sel =>
+  /* process-js-2 start */
+  // Arbetsprocessen spelas upp steg för steg: varje kort glider in, linjen fylls och numret bockas av.
+  // Kort som kommer in samtidigt får var sin fördröjning; på mobilen startar varje kort när det syns.
+  const stepIO = new IntersectionObserver(entries => {
+    let k = 0;
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.setProperty("--i", k++); e.target.classList.add("play"); }
+      else e.target.classList.remove("play");
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".steps > .step").forEach(st => {
+    st.querySelectorAll("li").forEach((li, j) => li.style.setProperty("--j", j));
+    stepIO.observe(st);
+  });
+  /* process-js-2 slut */
+  [".om-text > p", ".process-wrap .section-head", ".values-wrap > .eyebrow", ".values-wrap > .sec-h", ".values > *", ".values-bild", ".team-wrap > .eyebrow", ".team-wrap > .sec-h", ".team > *", ".company > .eyebrow", ".company > .sec-h", ".company-card > *", ".contact"].forEach(sel =>
     document.querySelectorAll(sel).forEach((el, i) => {
       el.classList.add("reveal");
       el.style.setProperty("--d", Math.min(i, 5) * 0.07 + "s");
@@ -940,6 +1117,57 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
       reset.observe(el);
     }));
 }
+</script>
+<script>
+/* process-js-1 start */
+/* Arbetsprocessen: steget närmast skärmens mitt dras in mot rubriken, de andra skjuts längre bort ju längre ifrån de är */
+(() => {
+  const list = document.querySelector("#sa-funkar-det .steps");
+  if (!list || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const steps = [...list.children], wide = matchMedia("(min-width:1101px)");
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const max = parseFloat(getComputedStyle(list).getPropertyValue("--stair-max")) || 140;
+    const mid = innerHeight * .45;
+    // Smal skärm: ingen trappa, men steget mitt på skärmen markeras ändå (brun siffra)
+    if (!wide.matches) {
+      let best = null, bestD = Infinity;
+      steps.forEach(st => { st.style.removeProperty("--off"); const r = st.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = st; } });
+      steps.forEach(st => st.classList.toggle("near", st === best));
+      return;
+    }
+    let best = null, bestD = Infinity;
+    steps.forEach(st => {
+      const r = st.getBoundingClientRect(), c = r.top + r.height / 2, d = Math.abs(c - mid);
+      if (d < bestD) { bestD = d; best = st; }
+      const k = Math.min(d / (innerHeight * .55), 1);
+      st.style.setProperty("--off", (k * max).toFixed(1) + "px");
+    });
+    steps.forEach(st => st.classList.toggle("near", st === best));
+  }
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  update();
+})();
+
+/* Info-knappar: klick visar och döljer förklaringen (för mobil), Esc stänger */
+document.querySelectorAll(".info").forEach(btn => {
+  btn.addEventListener("click", e => { e.stopPropagation(); btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
+});
+document.addEventListener("click", () => document.querySelectorAll('.info[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false")));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll('.info[aria-expanded="true"]').forEach(b => b.setAttribute("aria-expanded", "false")); });
+/* process-js-1 slut */
+</script>
+<script>
+/* Om oss: loggan blir vit medan den ligger över bilden i toppen */
+(() => { const i = document.querySelector(".intro"), b = document.querySelector(".nav .brand"); if (!i || !b) return;
+  let vantar = false;
+  const kolla = () => { vantar = false; document.documentElement.classList.toggle("over-bild", i.getBoundingClientRect().bottom > b.getBoundingClientRect().bottom); };
+  addEventListener("scroll", () => { if (!vantar) { vantar = true; requestAnimationFrame(kolla); } }, { passive: true });
+  addEventListener("resize", kolla); kolla();
+})();
 </script>
 <script src="/sok.js" defer></script>
 <a class="fab-book" id="fab-book" href="/kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Kontakt</a>

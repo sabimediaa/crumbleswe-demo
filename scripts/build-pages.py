@@ -14,32 +14,23 @@ def section(sid):
     if not m: raise SystemExit("build-pages: sektionen saknas: " + sid)
     return m.group(0)
 
-def next_step(h, p, btns):
+def next_step(h, p, btns, bild=None):
     links = "".join(f'<a class="btn {c}" href="{u}">{t}</a>' for c, u, t in btns)
+    if bild:  # samma ruta som vanligt, men med bilden som bakgrund och en röd ton över
+        return f'''  <section class="section next-step" style="padding-top:0">
+    <div class="wrap"><div class="next-box next-bild" style="--next-bild:url(bilder/{bild}-1400.webp);--next-bild-liten:url(bilder/{bild}-800.webp)"><div><h2>{h}</h2><p>{p}</p></div><div class="next-btns">{links}</div></div></div>
+  </section>
+'''
     return f'''  <section class="section next-step" style="padding-top:0">
     <div class="wrap"><div class="next-box"><div><h2>{h}</h2><p>{p}</p></div><div class="next-btns">{links}</div></div></div>
   </section>
 '''
 
 def cookie_munch():
-    """Exemplet och omdömet från startsidan, samlade i en egen sektion."""
-    stage = re.search(r'        <div class="stage[^"]*">.*?\n        </div>\n', src, re.S)
-    review = re.search(r'        <figure class="review[^"]*".*?</figure>\n', src, re.S)
-    if not stage or not review: raise SystemExit("build-pages: Cookie Munch-exemplet saknas")
-    review = re.sub(r'\s*<a class="review-link".*?</a>', "", review.group(0)).replace(" review-case", "")
-    return f'''  <section class="section" id="cookie-munch" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Exempel</span>
-        <h2>Så blev det för Cookie Munch.</h2>
-        <p class="lead">En webbshop vi har byggt åt ett bageri i Borås, med betalning och en egen adminsida.</p>
-      </div>
-      <div class="case-grid">
-{stage.group(0).replace("<img ", '<img loading="lazy" ')}{review}      </div>
-      <div class="case-btns"><a class="btn btn-accent" href="/kundcase-cookie-munch">Läs hela kundcaset →</a><a class="btn btn-line" href="https://cookiemunch.se" target="_blank" rel="noopener">Besök cookiemunch.se ↗</a></div>
-    </div>
-  </section>
-'''
+    """Kundcaset från startsidan, likadant (laptopen och mobilen på det röda bandet, omdömet och knappen)."""
+    m = re.search(r'  <section class="section case-section" id="kundcase">.*?\n  </section>\n', src, re.S)
+    if not m: raise SystemExit("build-pages: kundcaset saknas på startsidan")
+    return m.group(0)
 
 WEBBDESIGN = '''  <section class="section" id="webbdesign" style="padding-top:0">
     <div class="wrap">
@@ -238,11 +229,11 @@ PAGES = {
         desc="Vanliga frågor om hemsidor: svar om pris, tid, ägande, publicering och support när Sabimedia bygger din hemsida.",
         eyebrow="FAQ", h1='Vanliga frågor om hemsidor.', parts=["fragor"],
         after=next_step("Redo att komma igång?", "Boka ett kostnadsfritt samtal så går vi igenom vad din hemsida behöver.",
-                        [("btn-accent", "/boka", "Boka samtal →"), ("btn-line", "/priser", "Se priserna")])),
+                        [("btn-accent", "/kontakt", "Kontakta oss →"), ("btn-line", "/priser", "Se priserna")], bild="faq-redo")),
     "kontakt": dict(
         menu="Kontakt", title="Kontakta Sabimedia – förfrågan om ny hemsida", keyword="kontakta Sabimedia",
         desc="Kontakta Sabimedia: berätta om ditt företag och välj en tid för ett kostnadsfritt samtal om din nya hemsida. Vi svarar inom 24 timmar.",
-        eyebrow="Kontakt", h1="Kontakta Sabimedia", parts=["kontakt"], after=""),
+        eyebrow="Kontakt", h1=None, parts=["kontakt"], after=""),
 }
 
 CSS = """/* Undersidor skapade av scripts/build-pages.py */
@@ -253,7 +244,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:center}
 .case-grid .stage{min-height:0}
 .case-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,36px)}
-#cookie-munch{scroll-margin-top:60px}
+#kundcase{scroll-margin-top:60px}
 .plan[id^="paket-"]{scroll-margin-top:110px}
 #hemsidebyggare .plans{margin-bottom:0}
 .calc{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,36px);align-items:start}
@@ -318,6 +309,23 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 @media (prefers-reduced-motion:reduce){.intro-head > *,.intro-down{animation:none}}
 /* Rubriken syns direkt som på Om oss, utan scroll-intoningen */
 .js-anim .intro-head.reveal{opacity:1;transform:none;transition:none}
+/* Priser: bilden längst upp är lika hög som startsidans (från sidans överkant till skärmens nederkant), rubriken lika stor som startsidans */
+.pris-sida.page-first{padding-top:0!important}
+.pris-topp{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;gap:1.1rem;width:100%;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);padding:40px 0 56px;box-sizing:border-box;color:#fff;margin-bottom:clamp(20px,3vw,32px)}
+.pris-topp::before{content:"";position:absolute;top:-68px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(30,2,4,.5) 0%,rgba(30,2,4,.35) 45%,rgba(30,2,4,.6) 100%),#2a0204 url(bilder/priser-topp-1920.webp) center/cover no-repeat}
+@media (max-width:900px){.pris-topp::before{background-image:linear-gradient(180deg,rgba(30,2,4,.5) 0%,rgba(30,2,4,.35) 45%,rgba(30,2,4,.6) 100%),url(bilder/priser-topp-1000.webp)}}
+/* Alla tjänster: samma topp som Priser, med en egen bild */
+.tj-topp::before{background:linear-gradient(180deg,rgba(30,2,4,.45) 0%,rgba(30,2,4,.3) 45%,rgba(30,2,4,.6) 100%),#2a0204 url(bilder/tjanster-topp-1920.webp) center/cover no-repeat}
+@media (max-width:900px){.tj-topp::before{background-image:linear-gradient(180deg,rgba(30,2,4,.45) 0%,rgba(30,2,4,.3) 45%,rgba(30,2,4,.6) 100%),url(bilder/tjanster-topp-1000.webp)}}
+body .section-head.intro-head .pris-topp h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;text-transform:none;color:#fff;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+body .pris-topp h1 .hl{color:#fff}
+body .pris-topp .eyebrow{color:#fff}
+body .pris-topp .eyebrow::before{background:#fff}
+body .pris-topp .intro-down{color:#fff}
+.pris-anpassa{margin:0}
+.pris-anpassa a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html.over-bild body .nav .brand .brand-abi,html.over-bild body .nav .brand .brand-s{filter:brightness(0) invert(1)}
+html.over-bild body .nav .brand .brand-sub{color:#fff}
 .page-first{padding-top:clamp(40px,6vw,72px)!important}
 .next-box{display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
 .next-box h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
@@ -326,6 +334,20 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .next-btns .btn-line{background:transparent;color:#fff;border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .next-btns .btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
 @media (max-width:760px){.next-box{grid-template-columns:1fr}}
+/* FAQ: bilden (bilder/faq-bakgrund-*.webp) ligger stilla bakom hela innehållet medan man scrollar. clip-path håller den inom sidans innehåll (inte bakom sidfoten).
+   Rubriken står på en vit, lätt genomskinlig ruta och frågorna i sina vita kort, så att texten går att läsa ovanpå bilden. */
+.faq-sida{position:relative;isolation:isolate;clip-path:inset(-200px 0 0 0);padding-bottom:clamp(40px,6vw,72px)}
+.faq-sida::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(bilder/faq-bakgrund-1920.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 30%,rgba(0,0,0,.55) 65%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,transparent 30%,rgba(0,0,0,.55) 65%,#000 100%)}
+.faq-sida{background:#fff}
+@media (max-width:900px){.faq-sida::before{background-image:url(bilder/faq-bakgrund-1000.webp);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.75) 35%,rgba(0,0,0,.5) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.75) 35%,rgba(0,0,0,.5) 100%)}}
+body .faq-sida .section-head{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px -30px rgba(0,0,0,.45)}
+body .faq-sida .faq details{box-shadow:0 12px 30px -22px rgba(0,0,0,.5)}
+html.over-bild body .nav .brand .brand-abi,html.over-bild body .nav .brand .brand-s{filter:brightness(0) invert(1)}
+html.over-bild body .nav .brand .brand-sub{color:#fff}
+/* Rutan med bild (FAQ): bilden som bakgrund, tonad med sajtens mörkröda så att den vita texten går att läsa */
+.next-box.next-bild{background:linear-gradient(100deg,rgba(59,3,6,.94) 0%,rgba(59,3,6,.86) 45%,rgba(122,15,20,.7) 100%),#3b0306 var(--next-bild) center/cover no-repeat}
+.next-box.next-bild p{color:rgba(255,255,255,.85)}
+@media (max-width:760px){.next-box.next-bild{background:linear-gradient(180deg,rgba(59,3,6,.92) 0%,rgba(59,3,6,.86) 60%,rgba(122,15,20,.75) 100%),#3b0306 var(--next-bild-liten) center/cover no-repeat}}
 </style>
 </head>"""
 
@@ -342,13 +364,12 @@ for name, p in PAGES.items():
     url = f"https://sabimedia.se/{name}"
     body = only("".join(section(s) for s in p["parts"]), "bara-priser")
     if name == "tjanster":  # knapp under ingressen och exemplet direkt efter det som ingår
-        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#cookie-munch">Se exempel: Cookie Munch ↓</a></div>\n', body, count=1, flags=re.S)
+        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#kundcase">Se exempel: Cookie Munch ↓</a></div>\n', body, count=1, flags=re.S)
         cut = body.index("</section>\n") + len("</section>\n")
         body = body[:cut] + cookie_munch() + WEBBDESIGN + body[cut:]
         body = one(body, "Vi jobbar med webbdesign i Borås och i hela Sverige. Varje hemsida är byggd för små företag som säljer via Instagram idag och", "Sabimedia skapar hemsidor för företag: design, utveckling, publicering och support till fast engångspris från 1 500 kr exkl. moms, med funktioner som beställning, bokning och betalning. Vi gör webbdesign och webbutveckling för små företag som")
         body = one(body, "ett proffsigare sätt att ta emot beställningar.", "ett proffsigare sätt att ta emot beställningar online.")
-    if name == "kontakt":
-        body = one(body, '<p class="contact-sub">– med en egen hemsida.</p>', '<p class="contact-sub">– och låt dina kunder enkelt hitta, välja och beställa.</p>')
+    # Kontaktsidan visar exakt samma formulär som startsidan (rubriken blir bara h1)
     if name == "priser":
         body = one(body, "Vill du köpa hemsida till ditt företag? Sabi media är en webbyrå med fast pris och tydligt innehåll. Prisvärt, men aldrig slarvigt: innan något publiceras testar vi varje sida i mobil och dator, provar formulär och länkar och korrekturläser texterna. Välj den hemsida som passar din budget och hur ditt företag tar emot kunder.", "Start kostar från 1 500 kr, Business från 2 800 kr och Pro från 4 300 kr, exklusive moms. Du betalar en gång, utan abonnemang och utan månadsavgift till Sabimedia. Prisvärt, men aldrig slarvigt: innan något publiceras testar vi varje sida i mobil och dator, provar formulär och länkar och korrekturläser texterna. Välj det paket som passar din budget och hur ditt företag tar emot kunder.") + PRISFRAGOR
     body = re.sub(r'<section class="section([^"]*)" id="([^"]+)"( style="padding-top:0")?', r'<section class="section\1 page-first" id="\2"', body, count=1)
@@ -358,12 +379,18 @@ for name, p in PAGES.items():
     for before, text in (('<div class="features">', "Det här ingår"), ('<div class="plans" id="plans">', "Paketen")):
         body = body.replace(before, f'<h2 class="only-sr">{text}</h2>\n      {before}', 1)
     if name == "priser":  # knapp högst upp till "Ta bort det du redan har"
-        body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></div>\n' + INTRO_DOWN("#plans", "Till paketen"), body, count=1, flags=re.S)
-        body = body.replace('<div class="section-head">', '<div class="section-head intro-head">', 1)
+        # Toppen: bilden (bilder/priser-topp-*.webp) med rubriken ovanpå, lika hög som startsidans. Texten och länken står under bilden.
+        body = re.sub(r'<div class="section-head">\s*(<span class="eyebrow">.*?</span>)\s*(<h1>.*?</h1>)\s*(<p class="lead">.*?</p>)\n',
+                      lambda m: '<div class="section-head intro-head">\n        <div class="pris-topp">\n          ' + m[1] + '\n          ' + m[2] + '\n  ' + INTRO_DOWN("#pris-text", "Till texten") + '        </div>\n        '
+                                + m[3].replace('<p class="lead">', '<p class="lead" id="pris-text">') + '\n        <p class="pris-anpassa"><a href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></p>\n',
+                      body, count=1, flags=re.S)
+        if 'class="pris-topp"' not in body: raise SystemExit("build-pages: priser-toppen saknas")
+        body = body.replace('class="section page-first" id="priser"', 'class="section page-first pris-sida" id="priser"', 1)
     if name == "priser":  # "Ta bort det du redan har" direkt under paketkorten
         body = one(body, '  <section class="section" id="vad-kostar" style="padding-top:0">',
                    BYGG + '  <section class="section" id="vad-kostar">')
-    page = src[:main0] + '<main id="top" tabindex="-1">\n' + body + p["after"] + src[main1:]
+    main_tag = '<main id="top" tabindex="-1" class="faq-sida">' if name == "faq" else '<main id="top" tabindex="-1">'  # FAQ har en egen bakgrundsbild
+    page = src[:main0] + main_tag + '\n' + body + p["after"] + src[main1:]
 
     page = re.sub(r"<title>.*?</title>", f'<title>{p["title"]}</title>', page, count=1)
     page = one(page, '<link rel="canonical" href="https://sabimedia.se/">', f'<link rel="canonical" href="{url}">')
@@ -392,6 +419,21 @@ for name, p in PAGES.items():
     page = re.sub(r'href="#(ingar|priser|fragor|kontakt)"', lambda m: 'href="/%s"' % {"ingar": "tjanster", "priser": "priser", "fragor": "faq", "kontakt": "kontakt"}[m[1]], page)
     if 'class="hl"' not in body:
         page = re.sub(r'<link rel="preload" href="typsnitt/fraunces[^\n]*\n', "", page)
+    if name == "faq":  # på smala skärmar ligger bildens mörka del bakom loggan högst upp: då blir loggan vit
+        page = page.replace("</body>", """<script>
+(() => { let v = false; const k = () => { v = false; document.documentElement.classList.toggle("over-bild", innerWidth <= 900 && scrollY < 30); };
+  addEventListener("scroll", () => { if (!v) { v = true; requestAnimationFrame(k); } }, { passive: true }); addEventListener("resize", k); k();
+})();
+</script>
+</body>""", 1)
+    if name == "priser":  # loggan blir vit medan den ligger över bilden i toppen
+        page = page.replace("</body>", """<script>
+(() => { const t = document.querySelector(".pris-topp"), b = document.querySelector(".nav .brand"); if (!t || !b) return;
+  let v = false; const k = () => { v = false; document.documentElement.classList.toggle("over-bild", t.getBoundingClientRect().bottom > b.getBoundingClientRect().bottom); };
+  addEventListener("scroll", () => { if (!v) { v = true; requestAnimationFrame(k); } }, { passive: true }); addEventListener("resize", k); k();
+})();
+</script>
+</body>""", 1)
     open(f"site/{name}.html", "w", encoding="utf-8").write(page)
 
 open("site/index.html", "w", encoding="utf-8").write(only(src, "bara-hem"))
@@ -777,6 +819,14 @@ for path in sorted(glob.glob("sidor/*.html")):
     if slug == "alla-tjanster":  # Tjänster i menyn leder hit
         page = one(page, '<li class="has-sub"><a href="/alla-tjanster">', '<li class="has-sub"><a href="/alla-tjanster" aria-current="page">')
     page = one(page, "</style>\n</head>", CSS.replace("</style>\n</head>", "") + SIDOR_CSS)
+    if 'class="pris-topp' in page:  # loggan blir vit medan den ligger över bilden i toppen (som på Priser)
+        page = page.replace("</body>", """<script>
+(() => { const t = document.querySelector(".pris-topp"), b = document.querySelector(".nav .brand"); if (!t || !b) return;
+  let v = false; const k = () => { v = false; document.documentElement.classList.toggle("over-bild", t.getBoundingClientRect().bottom > b.getBoundingClientRect().bottom); };
+  addEventListener("scroll", () => { if (!v) { v = true; requestAnimationFrame(k); } }, { passive: true }); addEventListener("resize", k); k();
+})();
+</script>
+</body>""", 1)
     page = re.sub(r'href="#(ingar|priser|fragor|kontakt)"', lambda m: 'href="/%s"' % {"ingar": "tjanster", "priser": "priser", "fragor": "faq", "kontakt": "kontakt"}[m[1]], page)
     open(f"site/{slug}.html", "w", encoding="utf-8").write(page)
 
