@@ -17,7 +17,7 @@
     { t: "Vad kostar en hemsida till företag?", p: "Priser", u: "/priser#vad-kostar", d: "Svar om fast pris, engångskostnad, hemsida utan abonnemang och vilket paket som passar.", k: "hemsida pris kostnad billig billigt billig hemsida för småföretag fast pris utan abonnemang engångskostnad webbyrå priser webbyrå med fast pris småföretag paket" },
     { t: "Jämför paketen i detalj", p: "Priser", u: "/priser#jamfor", d: "Se exakt vilka funktioner som ingår i Start, Business och Pro.", k: "jämför jämförelse tabell skillnad funktioner paket ingår" },
     { t: "Tillägg utanför paketen", p: "Priser", u: "/priser", d: "Vill du ha något som inte ingår i paketet? Då tar vi fram en offert och skräddarsyr funktionen.", k: "tillägg extra funktion offert skräddarsy" },
-    { t: "Exempel: Cookie Munch", p: "Tjänster", u: "/tjanster#cookie-munch", d: "Webbshop med betalning och adminsida för ett bageri i Borås, med kundens omdöme.", k: "exempel cookie munch recension omdöme webbshop bageri kundcase" },
+    { t: "Exempel: Cookie Munch", p: "Tjänster", u: "/tjanster#kundcase", d: "Webbshop med betalning och adminsida för ett bageri i Borås, med kundens omdöme.", k: "exempel cookie munch recension omdöme webbshop bageri kundcase" },
     { t: "Du behåller nyckeln", p: "Tjänster", u: "/tjanster#agande", d: "Hemsidan är något du köper, inte hyr. Vill du byta webbyrå tar du med dig alltihop.", k: "äga ägande domän webbhotell inlåst namn" },
     { t: "Vanliga frågor (FAQ)", p: "FAQ", u: "/faq", d: "Svar på de vanligaste frågorna om pris, tid, ägande och support.", k: "faq frågor svar hjälp" },
     { t: "Kontakt och förfrågan", p: "Kontakt", u: "/kontakt", d: "Skicka en förfrågan eller boka ett kostnadsfritt samtal via Microsoft Teams. Vi svarar inom 24 timmar.", k: "kontakt kontakta mejl e-post hej@sabimedia.se formulär förfrågan" },
@@ -136,27 +136,27 @@
 .sok-btn svg{width:19px;height:19px;flex:none}
 @media (max-width:900px){.sok-btn{margin-left:auto;padding:0;width:44px}.sok-btn span{display:none}.sok-btn + .nav-cta{margin-left:.5rem}}
 .sok{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;color:var(--ink)}
-.sok::backdrop{background:rgba(20,16,24,.18)}
+.sok::backdrop{background:rgba(40,4,6,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .sok-panel{width:min(640px,calc(100% - 32px));margin:min(12vh,96px) auto 0;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);overflow:hidden;animation:sok-in .22s cubic-bezier(.2,.7,.2,1)}
 @keyframes sok-in{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
-.sok-field{display:flex;align-items:center;gap:.7rem;padding:0 14px 0 18px;border-bottom:1px solid var(--line)}
+.sok-field{display:flex;align-items:center;gap:.7rem;padding:0 14px 0 18px;border-bottom:1px solid #f3d6cf;background:#fdf6f3}
 .sok-field svg{width:22px;height:22px;flex:none;color:var(--accent)}
 .sok-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.1rem;color:var(--ink);padding:18px 0;outline:none}
 .sok-field input::-webkit-search-cancel-button{display:none}
-.sok-close{border:0;background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:.8rem;font-weight:600;padding:.45rem .7rem;cursor:pointer}
-.sok-body{max-height:min(60vh,480px);overflow:auto;padding:8px;animation:sok-drop .2s ease}
+.sok-close{border:0;background:#8a1616;color:#fff;transition:background-color .2s;border-radius:10px;font:inherit;font-size:.8rem;font-weight:600;padding:.45rem .7rem;cursor:pointer}
+.sok-close:hover{background:#6d0f12}.sok-body{max-height:min(60vh,480px);overflow:auto;padding:8px;animation:sok-drop .2s ease}
 .sok-panel:not(.has-q) .sok-body{display:none}
 .sok-panel:not(.has-q) .sok-field{border-bottom:0}
 @keyframes sok-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.sok-head{margin:8px 10px 6px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.sok-head{margin:8px 10px 6px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a1616}
 .sok-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .sok-list a{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:12px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
 .sok-list b{font-weight:600;font-size:1rem}
 .sok-list small{grid-column:1;color:var(--ink-soft);font-size:.88rem;line-height:1.45}
-.sok-list em{grid-row:1;grid-column:2;font-style:normal;font-size:.75rem;font-weight:600;color:var(--accent-deep);background:var(--bg);border-radius:999px;padding:.15rem .6rem;align-self:start;white-space:nowrap}
-.sok-list [aria-selected="true"] a,.sok-list a:hover{background:var(--bg)}
-.sok-list [aria-selected="true"] a{box-shadow:inset 3px 0 0 var(--accent)}
-.sok-list mark{background:rgba(96,97,182,.14);color:inherit;border-radius:3px;padding:0 1px}
+.sok-list em{grid-row:1;grid-column:2;font-style:normal;font-size:.75rem;font-weight:600;color:#8a1616;background:#fdeee9;border-radius:999px;padding:.15rem .6rem;align-self:start;white-space:nowrap}
+.sok-list [aria-selected="true"] a,.sok-list a:hover{background:#fdeee9}
+.sok-list [aria-selected="true"] a{box-shadow:inset 3px 0 0 #8a1616}
+.sok-list mark{background:rgba(196,40,36,.16);color:inherit;border-radius:3px;padding:0 1px}
 .sok-empty{padding:22px 12px;color:var(--ink-soft)}
 .sok-empty a{color:var(--accent-deep);font-weight:600}
 @media (max-width:600px){.sok-panel{margin-top:12px}.sok-body{max-height:calc(100dvh - 120px)}}

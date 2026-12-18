@@ -43,7 +43,7 @@ KARTA = {
     "#9fbcc4": "#e3a595",
     "#d3dcf5": "#f7d3cb",
     "#dce7eb": "#f2dcd3",
-    "#f4f8f9": "#fff6f2",
+    "#f4f8f9": "#ffffff",
     "#0b1a23": "#2a0f10",
     "#4b5f68": "#6b4542",
     # Ljusa blågrå ytor och kodfärger i illustrationerna
@@ -72,7 +72,7 @@ RGBA = {
 
 # Färgvariablerna för hela startsidan
 VARIABLER = """:root{
-  --bg:#fff6f2;
+  --bg:#ffffff;
   --ink:#2a0f10;
   --ink-soft:#6b4542;
   --line:#f2dcd3;
@@ -84,7 +84,7 @@ VARIABLER = """:root{
 
 # Bakgrundsbilden ligger still bakom hela startsidan. Överst syns den helt, längre ner ligger
 # ett ljust lager över den så att texten går att läsa.
-BAKGRUND = """body:has(.hero){background:#fff6f2}
+BAKGRUND = """body:has(.hero){background:#ffffff}
 body:has(.hero) main > :not(.hero){position:relative;background-color:#fff}
 /* Paketen: här syns bilden mellan korten. Rubriken får en vit platta så att de går att läsa */
 /* Paketen: vit bakgrund, utan bild */
@@ -103,10 +103,6 @@ body:has(.hero) #priser .plan.featured{border:3px solid #8a1616}
 body:has(.hero) main > #seo-och-webbdesign{z-index:1;margin-top:0;padding-top:clamp(64px,6vw,90px) !important;border-radius:clamp(28px,5vw,72px) clamp(28px,5vw,72px) 0 0;box-shadow:0 -24px 48px -30px rgba(59,3,6,.35)}
 body:has(.hero) #priser > .wrap > .section-head{background:#fff;border-radius:clamp(18px,2.4vw,28px);padding:clamp(22px,3vw,36px);box-shadow:0 24px 50px -36px rgba(59,3,6,.45)}
 body:has(.hero) footer{position:relative;z-index:0}
-/* Kontaktformuläret: de röda och persikofärgade vågorna (bilder/kontakt-bakgrund-*.webp) som bakgrund.
-   En mörkröd ton till vänster gör den vita texten läsbar, till höger syns bilden fritt */
-body:has(.hero) .contact{background:linear-gradient(100deg,rgba(59,3,6,.95) 0%,rgba(59,3,6,.88) 38%,rgba(59,3,6,.35) 62%,rgba(59,3,6,0) 80%),#3b0306 url(bilder/kontakt-bakgrund-1600.webp) right 35%/cover no-repeat}
-@media (max-width:860px){body:has(.hero) .contact{background:linear-gradient(180deg,rgba(59,3,6,.94) 0%,rgba(59,3,6,.86) 45%,rgba(59,3,6,.55) 100%),#3b0306 url(bilder/kontakt-bakgrund-900.webp) center/cover no-repeat}}
 /* Du äger allt: bilden med det mörkröda bandet (bilder/agande-bakgrund-*.webp) som bakgrund över hela delen */
 body:has(.hero) main > #agande{background:#d6d6d6 url(bilder/agande-bakgrund-1600.webp) center/cover no-repeat}
 @media (max-width:900px){body:has(.hero) main > #agande{background-image:url(bilder/agande-bakgrund-900.webp)}}
@@ -155,23 +151,23 @@ body:has(.hero) #webbdesign-och-utveckling .wi-caret,body:has(.hero) #webbdesign
 body:has(.hero) #webbdesign-och-utveckling .wd-ill-kod{background:#1f0507}
 body:has(.hero) #webbdesign-och-utveckling .wd-ill-kod .k{color:#f1d6cf}body:has(.hero) #webbdesign-och-utveckling .wd-ill-kod .v{color:#e6c7bf}
 /* Omdömet i kundcaset: namn och företag i svart */
-body:has(.hero) #review-name,body:has(.hero) #review-company{color:#000}
+body #review-name,body #review-company{color:#000}
 /* Du äger allt: blocket "Själva sidan" i mörkare vinrött */
 body:has(.hero) .blk-1{--f:#4a0709;--t:#6a1013;--s:#2a0204}
 body:has(.hero) .blk-1 p{color:#f2cfc7}
-/* Kundcaset: det röda bandet (bilder/kund-bakgrund-*.webp, vit bakgrund) går från kant till kant som bordet gjorde,
+/* Kundcaset (startsidan och Tjänster): det röda bandet (bilder/kund-bakgrund-*.webp, vit bakgrund) går från kant till kant som bordet gjorde,
    och laptopen står på det. Skriptet för #kundcase sätter --kx (stagens avstånd till vänsterkanten), --kw (fönstrets bredd)
    och --ky (höjden där laptopens tangentbord är) */
-body:has(.hero) #kundcase .stage.desk{isolation:isolate}
-body:has(.hero) #kundcase .stage.desk::before{content:"";position:absolute;z-index:0;pointer-events:none;left:calc(-1 * var(--kx,0px));width:var(--kw,100vw);aspect-ratio:1830/520;top:calc(var(--ky,75%) - var(--kw,100vw) * .16);background:url(bilder/kund-bakgrund-1600.webp) center/100% 100% no-repeat}
-body:has(.hero) #kundcase .desk-table{display:none}
+body #kundcase .stage.desk{isolation:isolate}
+body #kundcase .stage.desk::before{content:"";position:absolute;z-index:0;pointer-events:none;left:calc(-1 * var(--kx,0px));width:var(--kw,100vw);aspect-ratio:1830/520;top:calc(var(--ky,75%) - var(--kw,100vw) * .16);background:url(bilder/kund-bakgrund-1600.webp) center/100% 100% no-repeat}
+body #kundcase .desk-table{display:none}
 /* Knappen "Läs mer om kundcaset" ligger ovanpå bandets vita bild, annars döljs den */
-body:has(.hero) #kundcase .stage-more{position:relative;z-index:3}
-@media (max-width:900px){body:has(.hero) #kundcase .stage.desk::before{background-image:url(bilder/kund-bakgrund-900.webp);aspect-ratio:1830/1000;top:calc(var(--ky,75%) - var(--kw,100vw) * .3)}}
-/* Längst upp: egen bild (bilder/hem-topp-*.webp), den andra bilden syns bara i paketdelen */
-body:has(.hero) .hero{background:#2a0204 url(bilder/hem-topp-1920.webp) center 30%/cover no-repeat}
-@media (max-width:900px){body:has(.hero) .hero{background-image:url(bilder/hem-topp-1100.webp);background-position:38% center}}
-body:has(.hero) .hero-bg{display:none}
+body #kundcase .stage-more{position:relative;z-index:3}
+@media (max-width:900px){body #kundcase .stage.desk::before{background-image:url(bilder/kund-bakgrund-900.webp);aspect-ratio:1830/1000;top:calc(var(--ky,75%) - var(--kw,100vw) * .3)}}
+/* Längst upp: videon bilder/hem-video-*.mp4 (röda vågor). Medan den laddar syns första bilden ur den */
+body:has(.hero) .hero{background:#2a0204 url(bilder/hem-video-v3-poster.webp) center/cover no-repeat}
+@media (max-width:900px){body:has(.hero) .hero{background-image:url(bilder/hem-video-v3-poster-1100.webp)}}
+body:has(.hero) .hero-bg{display:block;filter:none}
 body:has(.hero) .hero::before{background:radial-gradient(ellipse at center,rgba(42,2,4,.5) 0%,rgba(42,2,4,.32) 60%,rgba(42,2,4,.12) 100%)}
 @media (max-width:900px){body:has(.hero) .hero::before{background:radial-gradient(ellipse at center,rgba(42,2,4,.55) 0%,rgba(42,2,4,.35) 70%,rgba(42,2,4,.2) 100%)}}
 /* Mobil: meny-ikonen i en rund, genomskinlig ruta, vit över bilden högst upp. När topbaren har passerat bilden
@@ -225,9 +221,36 @@ body:has(.hero) .seo-demo[data-aspekt="rubriker"] .kl[data-a~="rubriker"],body:h
 
 # Gäller alla sidor: loggan i svart som på startsidan när man scrollat (inte den blå), och i burgundyrött i sidfoten
 ALLA = """body:not(:has(.hero)) .brand .brand-abi,body:not(:has(.hero)) .brand .brand-s{filter:brightness(0)}
-body .brand-foot .brand-abi,body .brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
+/* Sidfotens logga röd på alla sidor: väljaren är starkare än undersidornas svarta logga (body:not(:has(.hero)) .brand ...) */
+body .foot .brand.brand-foot .brand-abi,body .foot .brand.brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
 body .brand-foot .brand-sub{color:#7a0f14}
-@media (max-width:900px){body:not(:has(.hero)) .nav .nav-tools .menu-btn{border-radius:999px;background:rgba(255,255,255,.72);border:0;box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}}"""
+/* Mobilmenyn: tjänsterna under "Tjänster" får en animation när man håller musen över (eller tabbar till) dem:
+   en ljusrosa bakgrund tonar in, numret och texten glider lite åt höger (utan att bli större) och en pil dyker upp till vänster om dem. På pekskärm syns samma sak när man trycker. */
+@media (max-width:900px){
+  body .nav-links .sub-list a{isolation:isolate;transition:color .2s ease}
+  body .nav .nav-links .sub-list a::before{content:"";display:block;width:auto;height:auto;position:absolute;inset:3px -10px;z-index:-1;border-radius:12px;background:#fdeee9;opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a::after{content:"→";position:absolute;left:4px;right:auto;top:50%;color:#8a1616;font-weight:500;font-size:.72em;line-height:1;opacity:0;transform:translate(-8px,-50%);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a .nr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s ease}
+  body .nav-links .sub-list a .nr + span{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active){color:#8a1616}
+  body .nav .nav-links .sub-list a:is(:hover,:focus-visible,:active)::before{opacity:1;transform:scaleX(1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active)::after{opacity:1;transform:translate(0,-50%)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr{transform:translateX(24px);color:#8a1616}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr + span{transform:translateX(24px)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  body .nav-links .sub-list a::before,body .nav-links .sub-list a::after,body .nav-links .sub-list a .nr,body .nav-links .sub-list a .nr + span{transition:opacity .2s ease;transform:none!important}
+  body .nav-links .sub-list a::after{transform:translate(0,-50%)!important}
+}
+/* Mobil på alla andra sidor (startsidans topp är section.hero; Villkor och Integritetspolicy har en div.hero och räknas hit): samma som på startsidan, bara en rund genomskinlig cirkel runt meny-ikonen (ingen ljus ram runt den).
+   Över en mörk bild högst upp (klassen over-bild) blir cirkeln nästan genomskinlig och ikonen vit, annars ljus cirkel och röd ikon. */
+@media (max-width:900px){
+  body:not(:has(section.hero)) .nav .nav-tools{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn{border:0;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);transition:background-color .3s ease}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:var(--accent);box-shadow:0 6px 0 var(--accent),0 -6px 0 var(--accent);transition:background-color .3s ease,box-shadow .3s ease}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn{background:rgba(255,255,255,.14);box-shadow:none}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+}"""
 
 
 def byt(text):

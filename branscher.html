@@ -187,6 +187,37 @@ html,body{overflow-x:clip}
   .nav-links li:nth-child(n+4):not(:last-child){order:3}
 }
 @media (min-width:901px) and (max-width:1120px){.nav-links{grid-template-columns:repeat(3,78px) auto repeat(3,78px);column-gap:4px}.nav-links li:last-child{margin:0 8px}}
+/* Toppen: bilden (bilder/branscher-topp-*.webp) med rubriken ovanpå, lika hög som startsidans: från sidans överkant till skärmens nederkant.
+   --br-topp = menyn + sidans luft ovanför. Ligger här och inte sist, eftersom scripts/hem-farger.py skriver om sista stilblocket. */
+body .intro{padding-top:0}
+body .intro::before{content:none}
+.br-topp{--br-topp:124px;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;gap:1.1rem;width:100%;min-height:calc(100vh - var(--br-topp));min-height:calc(100svh - var(--br-topp));padding:40px 0 56px;box-sizing:border-box;color:#fff;margin-bottom:clamp(16px,3vw,32px)}
+.br-topp::before{content:"";position:absolute;top:calc(-1 * var(--br-topp));bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(30,2,4,.45) 0%,rgba(30,2,4,.3) 45%,rgba(30,2,4,.6) 100%),#2a0204 url(bilder/branscher-topp-1920.webp) center/cover no-repeat}
+@media (max-width:900px){.br-topp::before{background-image:linear-gradient(180deg,rgba(30,2,4,.45) 0%,rgba(30,2,4,.3) 45%,rgba(30,2,4,.6) 100%),url(bilder/branscher-topp-1000.webp)}}
+@media (max-width:600px){.br-topp{--br-topp:96px}}
+body .intro .br-topp h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;text-transform:none;color:#fff;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+body .intro .br-topp h1 .hl{color:#fff}
+body .br-topp .eyebrow{color:#fff}
+body .br-topp .eyebrow::before{background:#fff}
+.br-ner{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;animation:br-gunga 1.8s ease-in-out infinite}
+.br-ner svg{width:24px;height:24px}
+@keyframes br-gunga{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.br-ner{animation:none}}
+html.over-bild body .nav .brand .brand-abi,html.over-bild body .nav .brand .brand-s{filter:brightness(0) invert(1)}
+html.over-bild body .nav .brand .brand-sub{color:#fff}
+/* Branschknapparna: kort i ett rutnät med nummer, namn och en pil, tydlig hover och fokus */
+body .jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;width:100%;margin:1.2rem 0 0;text-align:left}
+body .jump li{display:flex}
+body .jump a{flex:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem;min-height:56px;padding:.7rem .9rem .7rem .7rem;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:.95rem;line-height:1.25;text-decoration:none;box-shadow:0 1px 2px rgba(59,3,6,.04);transition:border-color .2s,box-shadow .2s,transform .2s,background .2s}
+body .jump a span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fdeee9;color:#8a1616;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+body .jump a b{font-weight:600}
+body .jump a i{font-style:normal;color:#8a1616;opacity:.45;transition:opacity .2s,transform .2s}
+body .jump a:hover,body .jump a:focus-visible{border-color:#8a1616;box-shadow:0 10px 24px -14px rgba(59,3,6,.45);transform:translateY(-2px)}
+body .jump a:hover span,body .jump a:focus-visible span{background:#8a1616;color:#fff}
+body .jump a:hover i,body .jump a:focus-visible i{opacity:1;transform:translateY(2px)}
+body .jump a:focus-visible{outline:2px solid #8a1616;outline-offset:2px}
+@media (max-width:600px){body .jump{grid-template-columns:1fr 1fr;gap:8px}body .jump a{grid-template-columns:auto 1fr;font-size:.88rem;padding:.6rem .65rem .6rem .55rem;gap:.55rem}body .jump a span{width:28px;height:28px;font-size:.72rem}body .jump a i{display:none}}
+@media (prefers-reduced-motion:reduce){body .jump a,body .jump a i{transition:none}body .jump a:hover{transform:none}}
 </style>
 <style>
 /* Undermeny under Tjänster: Webbdesign och SEO */
@@ -520,7 +551,7 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 <style id="hem-farger">
 /* Skapas av scripts/hem-farger.py – ändra där, inte här. Sajtens röda färger (från startsidans bilder) */
 :root{
-  --bg:#fff6f2;
+  --bg:#ffffff;
   --ink:#2a0f10;
   --ink-soft:#6b4542;
   --line:#f2dcd3;
@@ -558,9 +589,36 @@ a.hl-inline:hover,.hl-link:hover,a.hl-inline:focus-visible,.hl-link:focus-visibl
 @media (max-width:900px){:where(html.nav-liten body) .nav .brand{border:1px solid rgba(42,15,16,.09);box-shadow:0 12px 32px -20px rgba(42,15,16,.4)}}
 :where(body) a.hl-inline,:where(body) .hl-link{background-image:linear-gradient(90deg,#fbd0c2,#fbd0c2)}
 body:not(:has(.hero)) .brand .brand-abi,body:not(:has(.hero)) .brand .brand-s{filter:brightness(0)}
-body .brand-foot .brand-abi,body .brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
+/* Sidfotens logga röd på alla sidor: väljaren är starkare än undersidornas svarta logga (body:not(:has(.hero)) .brand ...) */
+body .foot .brand.brand-foot .brand-abi,body .foot .brand.brand-foot .brand-s{filter:brightness(0) invert(10%) sepia(64%) saturate(5200%) hue-rotate(350deg) brightness(82%) contrast(104%)}
 body .brand-foot .brand-sub{color:#7a0f14}
-@media (max-width:900px){body:not(:has(.hero)) .nav .nav-tools .menu-btn{border-radius:999px;background:rgba(255,255,255,.72);border:0;box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}}
+/* Mobilmenyn: tjänsterna under "Tjänster" får en animation när man håller musen över (eller tabbar till) dem:
+   en ljusrosa bakgrund tonar in, numret och texten glider lite åt höger (utan att bli större) och en pil dyker upp till vänster om dem. På pekskärm syns samma sak när man trycker. */
+@media (max-width:900px){
+  body .nav-links .sub-list a{isolation:isolate;transition:color .2s ease}
+  body .nav .nav-links .sub-list a::before{content:"";display:block;width:auto;height:auto;position:absolute;inset:3px -10px;z-index:-1;border-radius:12px;background:#fdeee9;opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a::after{content:"→";position:absolute;left:4px;right:auto;top:50%;color:#8a1616;font-weight:500;font-size:.72em;line-height:1;opacity:0;transform:translate(-8px,-50%);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a .nr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .2s ease}
+  body .nav-links .sub-list a .nr + span{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active){color:#8a1616}
+  body .nav .nav-links .sub-list a:is(:hover,:focus-visible,:active)::before{opacity:1;transform:scaleX(1)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active)::after{opacity:1;transform:translate(0,-50%)}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr{transform:translateX(24px);color:#8a1616}
+  body .nav-links .sub-list a:is(:hover,:focus-visible,:active) .nr + span{transform:translateX(24px)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  body .nav-links .sub-list a::before,body .nav-links .sub-list a::after,body .nav-links .sub-list a .nr,body .nav-links .sub-list a .nr + span{transition:opacity .2s ease;transform:none!important}
+  body .nav-links .sub-list a::after{transform:translate(0,-50%)!important}
+}
+/* Mobil på alla andra sidor (startsidans topp är section.hero; Villkor och Integritetspolicy har en div.hero och räknas hit): samma som på startsidan, bara en rund genomskinlig cirkel runt meny-ikonen (ingen ljus ram runt den).
+   Över en mörk bild högst upp (klassen over-bild) blir cirkeln nästan genomskinlig och ikonen vit, annars ljus cirkel och röd ikon. */
+@media (max-width:900px){
+  body:not(:has(section.hero)) .nav .nav-tools{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn{border:0;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 12px 32px -20px rgba(42,15,16,.4);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);transition:background-color .3s ease}
+  body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:var(--accent);box-shadow:0 6px 0 var(--accent),0 -6px 0 var(--accent);transition:background-color .3s ease,box-shadow .3s ease}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn{background:rgba(255,255,255,.14);box-shadow:none}
+  html.over-bild body:not(:has(section.hero)) .nav .nav-tools .menu-btn span{background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+}
 </style>
 </head>
 <body>
@@ -589,21 +647,24 @@ body .brand-foot .brand-sub{color:#7a0f14}
 
 <main class="wrap page" id="innehall" tabindex="-1">
       <section class="intro">
-        <span class="eyebrow">Branscher · Hemsida för småföretag</span>
-        <h1>Hemsidor för <em class="hl">din bransch.</em></h1>
-        <p>Sabimedia bygger <a href="/hemsida-for-smaforetag">hemsidor åt småföretag</a> och föreningar i elva branscher i hela Sverige, från restaurang och klinik till hantverk och event. Oavsett bransch kostar det från 1&nbsp;500&nbsp;kr med Start, från 2&nbsp;800&nbsp;kr med Business och från 4&nbsp;300&nbsp;kr med Pro, exklusive moms.</p>
+        <div class="br-topp">
+          <span class="eyebrow">Branscher · Hemsida för småföretag</span>
+          <h1>Hemsidor för <em class="hl">din bransch.</em></h1>
+          <a class="br-ner" href="#br-text" aria-label="Till branscherna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        </div>
+        <p id="br-text">Sabimedia bygger <a href="/hemsida-for-smaforetag">hemsidor åt småföretag</a> och föreningar i elva branscher i hela Sverige, från restaurang och klinik till hantverk och event. Oavsett bransch kostar det från 1&nbsp;500&nbsp;kr med Start, från 2&nbsp;800&nbsp;kr med Business och från 4&nbsp;300&nbsp;kr med Pro, exklusive moms.</p>
         <ul class="jump" aria-label="Hoppa till bransch">
-          <li><a href="#mat"><span>01</span>Mat & livsmedel</a></li>
-          <li><a href="#klinik"><span>02</span>Klinik & hälsa</a></li>
-          <li><a href="#hem"><span>03</span>Hem & fastighet</a></li>
-          <li><a href="#hantverk"><span>04</span>Hantverk & bygg</a></li>
-          <li><a href="#butiker"><span>05</span>Butiker & produkter</a></li>
-          <li><a href="#kreativa"><span>06</span>Kreativa tjänster</a></li>
-          <li><a href="#fritid"><span>07</span>Fritid & aktiviteter</a></li>
-          <li><a href="#event"><span>08</span>Event & fest</a></li>
-          <li><a href="#utbildning"><span>09</span>Utbildning & kurser</a></li>
-          <li><a href="#konsult"><span>10</span>Konsult- & företagstjänster</a></li>
-          <li><a href="#personliga"><span>11</span>Personliga tjänster</a></li>
+          <li><a href="#mat"><span>01</span><b>Mat & livsmedel</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#klinik"><span>02</span><b>Klinik & hälsa</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#hem"><span>03</span><b>Hem & fastighet</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#hantverk"><span>04</span><b>Hantverk & bygg</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#butiker"><span>05</span><b>Butiker & produkter</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#kreativa"><span>06</span><b>Kreativa tjänster</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#fritid"><span>07</span><b>Fritid & aktiviteter</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#event"><span>08</span><b>Event & fest</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#utbildning"><span>09</span><b>Utbildning & kurser</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#konsult"><span>10</span><b>Konsult- & företagstjänster</b><i aria-hidden="true">↓</i></a></li>
+          <li><a href="#personliga"><span>11</span><b>Personliga tjänster</b><i aria-hidden="true">↓</i></a></li>
         </ul>
       </section>
 
@@ -738,6 +799,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
       io.observe(el); reset.observe(el);
     }));
 }
+</script>
+<script>
+/* Branscher: loggan blir vit medan den ligger över bilden i toppen */
+(() => { const t = document.querySelector(".br-topp"), b = document.querySelector(".nav .brand"); if (!t || !b) return;
+  let v = false; const k = () => { v = false; document.documentElement.classList.toggle("over-bild", t.getBoundingClientRect().bottom > b.getBoundingClientRect().bottom); };
+  addEventListener("scroll", () => { if (!v) { v = true; requestAnimationFrame(k); } }, { passive: true }); addEventListener("resize", k); k();
+})();
 </script>
 <script src="/sok.js" defer></script>
 <a class="fab-book" id="fab-book" href="/kontakt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Kontakt</a>
