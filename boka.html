@@ -637,6 +637,14 @@ body .foot .brand.brand-foot .brand-abi,body .foot .brand.brand-foot .brand-s{fi
 body .brand-foot .brand-sub{color:#7a0f14}
 /* Mobilmenyn: tjänsterna under "Tjänster" får en animation när man håller musen över (eller tabbar till) dem:
    en ljusrosa bakgrund tonar in, numret och texten glider lite åt höger (utan att bli större) och en pil dyker upp till vänster om dem. På pekskärm syns samma sak när man trycker. */
+/* Undermenyn under Branscher (Alla branscher och Kundcase): en smal ruta rakt under länken, inte listens hela bredd som Tjänster */
+@media (min-width:901px){
+  body .nav .nav-links .has-sub.sub-smal{position:relative}
+  body .nav .has-sub.sub-smal .sub{left:50%;right:auto;width:300px;grid-template-columns:minmax(0,1fr);transform:translate(-50%,6px)}
+  body .nav .nav-links .has-sub>a[aria-current]::after{display:block;right:14px}
+  body .nav .nav-links .sub-list a:is(:hover,:focus-visible) small{opacity:1}
+  body .nav .has-sub.sub-smal:hover .sub,body .nav .has-sub.sub-smal:focus-within .sub{transform:translate(-50%,0)}
+}
 @media (max-width:900px){
   body .nav-links .sub-list a{isolation:isolate;transition:color .2s ease}
   body .nav .nav-links .sub-list a::before{content:"";display:block;width:auto;height:auto;position:absolute;inset:3px -10px;z-index:-1;border-radius:12px;background:#fdeee9;opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
@@ -672,7 +680,7 @@ body .brand-foot .brand-sub{color:#7a0f14}
     <ul class="nav-links" id="nav-links">
       <li><a href="/">Hem</a></li>
       <li class="has-sub"><a href="/alla-tjanster">Tjänster</a><div class="sub" aria-label="Tjänster"><div class="sub-list"><a href="/tjanster"><span class="nr">01</span><span><b>Webbdesign</b><small>Skräddarsydd hemsida till fast engångspris</small></span></a><a href="/seo-tjanst"><span class="nr">02</span><span><b>SEO</b><small>Syns högre på Google och nå fler kunder</small></span></a><a href="/hjalp-med-befintlig-hemsida"><span class="nr">03</span><span><b>Befintlig hemsida</b><small>Ändringar och fixar – från 300 kr/tim exkl. moms</small></span></a><a href="/underhall-hemsida"><span class="nr">04</span><span><b>Underhåll</b><small>Uppdateringsavtal med 4 mindre ändringar per år</small></span></a></div><div class="sub-paket"><p class="sub-rubrik">Webbdesign · 3 paket</p><a href="/priser#paket-start"><span class="nr">01</span><span><b>Start</b><small>Från 1 500 kr exkl. moms</small></span></a><a href="/priser#paket-business"><span class="nr">02</span><span><b>Business</b><small>Från 2 800 kr exkl. moms</small></span></a><a href="/priser#paket-pro"><span class="nr">03</span><span><b>Pro</b><small>Från 4 300 kr exkl. moms</small></span></a><a class="sub-alla" href="/priser">Jämför alla paket →</a></div><div class="sub-seo"><p class="sub-rubrik">SEO · 2 tjänster</p><a href="/seo-tjanst#kunder"><span class="nr">01</span><span><b>SEO för kunder</b><small>Din hemsida är byggd av oss – vi bygger vidare på grunden</small></span></a><a href="/seo-tjanst#inte-kund"><span class="nr">02</span><span><b>SEO för dig som inte är kund</b><small>Hemsida från någon annan – vi börjar med en genomgång</small></span></a><a class="sub-alla" href="/seo-tjanst">Läs om SEO-tjänsten →</a></div><a class="sub-video" href="/alla-tjanster" tabindex="-1" aria-hidden="true"><img src="/bilder/hem-topp-1100.webp" alt="" width="1100" height="733" loading="lazy" decoding="async"><span class="sub-video-txt"><b>Vi bygger hemsidan som jobbar åt dig.</b><small>Se alla tjänster →</small></span></a></div></li>
-      <li><a href="/branscher">Branscher</a></li>
+      <li class="has-sub sub-smal"><a href="/branscher">Branscher</a><div class="sub" aria-label="Branscher"><div class="sub-list"><a href="/branscher"><span class="nr">01</span><span><b>Alla branscher</b><small>Se vad vi bygger för din bransch</small></span></a><a href="/kundcase-cookie-munch"><span class="nr">02</span><span><b>Kundcase</b><small>Cookie Munch: från DM till webbshop</small></span></a></div></div></li>
       <li><a href="/priser">Priser</a></li>
       <li><a href="/om-oss">Om oss</a></li>
       <li><a href="/faq">FAQ</a></li>
@@ -747,7 +755,7 @@ body .brand-foot .brand-sub{color:#7a0f14}
           <article><h3>Vi gör jobbet</h3><p>Du behöver vara så lite inblandad som möjligt. Vi bygger sidan, du läser igenom och säger vad du tycker.</p></article>
           <article><h3>Du bestämmer</h3><p>Du får se ett utkast, säger vad du vill ändra och ger klartecken före lansering.</p></article>
           <article><h3>Du äger resultatet</h3><p>Hemsidan, adressen och webbhotellet tillhör dig, även om du lämnar oss.</p></article>
-          <article><h3>Vi finns kvar</h3><p>Efter lanseringen har du support i 1 månad med Start och 2 månader med Business och Pro.</p></article>
+          <article><h3>Vi finns kvar</h3><p>Efter lanseringen har du support i 30 dagar med Start, 45 dagar med Business och 60 dagar med Pro.</p></article>
         </div>
       </section>
 
@@ -960,8 +968,9 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     if (e.isIntersecting) e.target.classList.add("in");
   }), { rootMargin: "0px 0px -8% 0px" });
   // När ett kort har lämnat skärmen helt nollställs det, så att animationen spelas igen nästa gång
+  // Bara när det lämnat skärmen nedåt: ovanför skärmen skulle nollställningen flytta tillbaka det i bild, så att det börjar skaka
   const reset = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) e.target.classList.remove("in");
+    if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove("in");
   }));
   [".care > .eyebrow", ".care > .sec-h", ".values > *", ".team-wrap > .eyebrow", ".team-wrap > .sec-h", ".team-wrap > .lead", ".team > *"].forEach(sel =>
     document.querySelectorAll(sel).forEach((el, i) => {

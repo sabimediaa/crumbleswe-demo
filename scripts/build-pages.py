@@ -85,7 +85,6 @@ BYGG = '''  <section class="section band" id="anpassa">
           <span class="plan-kicker">Ditt paket</span>
           <ul class="calc-lines" id="anpassa-lines"></ul>
           <p class="calc-price"><strong id="anpassa-total">2 800 kr</strong><span id="anpassa-terms">Engångskostnad · exkl. moms</span></p>
-          <p class="calc-note">Domän och webbhotell betalar du löpande direkt till leverantören. Ingen månadsavgift till oss.</p>
           <div class="calc-btns"><a class="btn btn-accent" id="anpassa-go" href="/kontakt?paket=Business">Skicka förfrågan med detta</a><a class="btn btn-line" href="/boka">Boka samtal</a></div>
         </div>
       </form>
@@ -100,6 +99,8 @@ BYGG = '''  <section class="section band" id="anpassa">
           $("avtal-cost").textContent = "+" + kr(avtal) + "/år";
           let total = +plan.dataset.price;
           const lines = [[plan.value + " (domän och logotyp ingår)", kr(total), true]], utan = [];
+          // Ikryssat: så mycket sänks priset om du tar bort det (−). Urkryssat: så mycket kostar det att lägga till igen (+)
+          form.querySelectorAll("input[name=ingar]").forEach(i => { i.closest(".calc-opt").querySelector(".calc-cost").textContent = (i.checked ? "−" : "+") + kr(+i.dataset.price); });
           form.querySelectorAll("input[name=ingar]:not(:checked)").forEach(i => {
             total -= +i.dataset.price; utan.push(i.value);
             lines.push(["Utan " + i.dataset.label.toLowerCase(), kr(-i.dataset.price), true]);
@@ -110,7 +111,7 @@ BYGG = '''  <section class="section band" id="anpassa">
           if (medSeo) lines.push(["SEO-tjänst", "Offert"]);
           $("anpassa-lines").innerHTML = lines.map(([l, p]) => `<li><span>${esc(l)}</span><span>${p}</span></li>`).join("");
           $("anpassa-total").textContent = (plan.value === "Pro" ? "Från " : "") + kr(total);
-          $("anpassa-terms").textContent = (medAvtal ? "Totalt första året · exkl. moms" : "Engångskostnad · exkl. moms") + (medSeo ? " · SEO tillkommer enligt offert" : "");
+          $("anpassa-terms").textContent = (medAvtal ? "Totalt första året · exkl. moms" : "Engångskostnad · exkl. moms");
           const q = new URLSearchParams({ paket: plan.value });
           if (utan.length) q.set("utan", utan.join(","));
           const till = [medAvtal && "avtal", medSeo && "seo"].filter(Boolean);
@@ -126,7 +127,15 @@ BYGG = '''  <section class="section band" id="anpassa">
   </section>
 '''
 
-PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0">
+PRISPUNKTER = '''<ul class="pris-punkter" id="pris-text">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.500v5M17.500 9.500v5"/></svg><h2>Du betalar en gång</h2><p>Utan abonnemang och utan månadsavgift till Sabimedia.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><h2>Prisvärt, men aldrig slarvigt</h2><p>Innan något publiceras testar vi varje sida i mobil och dator, provar formulär och länkar och korrekturläser texterna.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><h2>Välj det som passar dig</h2><p>Ta det paket som passar din budget och hur ditt företag tar emot kunder.</p></li>
+        </ul>
+        <p class="pris-anpassa"><a class="btn btn-ink" href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></p>
+'''
+
+PRISFRAGOR = '''  <section class="section band" id="vad-kostar">
     <div class="wrap faq-grid">
       <div class="section-head" style="margin:0">
         <span class="eyebrow">Webbyrå · Priser</span>
@@ -147,7 +156,9 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
       </div>
     </div>
   </section>
-  <section class="section" id="tillagg">
+'''
+
+TILLAGG = '''  <section class="section" id="tillagg">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Efter lanseringen</span>
@@ -155,7 +166,7 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
         <p class="lead">Allt här är frivilligt. Du betalar bara för det du väljer, och alla priser är exklusive moms.</p>
       </div>
       <div class="own">
-        <div class="own-card"><span class="tag-name">Frivilligt</span><h3>Uppdateringsavtal</h3><p>Underhåll av hemsidan och temat, plus mindre ändringar 4 gånger per år. Faktureras årsvis.</p><p class="answer-line">Start 700 kr · Business 1 300 kr · Pro 2 100 kr per år</p></div>
+        <div class="own-card"><span class="tag-name">Frivilligt</span><h3>Uppdateringsavtal</h3><p>Vi sköter underhållet och gör 4 mindre ändringar per år. Behöver du mer hjälp utöver dem kostar den 150 kr i timmen i stället för 300 kr. Faktureras årsvis. <a href="/underhall-hemsida#andringar">Vad räknas som en mindre ändring?</a></p><p class="answer-line">Start 700 kr · Business 1 300 kr · Pro 2 100 kr per år</p></div>
         <div class="own-card"><span class="tag-name">Ingår</span><h3>Domän och logotyp</h3><p>Hjälp med domän, webbhotell och e-post och en enklare logotyp med företagsfärger ingår i alla paket. Har du redan det dras 250 kr respektive 300 kr av. <a href="#anpassa">Anpassa ditt paket</a></p></div>
         <div class="own-card"><span class="tag-name">Vid behov</span><h3>Timpris</h3><p>När supportperioden är slut hjälper vi dig per timme.</p><p class="answer-line">300 kr i timmen, 150 kr med uppdateringsavtal</p></div>
       </div>
@@ -165,7 +176,9 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
       </div>
     </div>
   </section>
-  <section class="section band" id="hemsidebyggare">
+'''
+
+BYGGARE = '''  <section class="section" id="hemsidebyggare">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Jämför</span>
@@ -174,13 +187,13 @@ PRISFRAGOR = '''  <section class="section" id="vad-kostar" style="padding-top:0"
       </div>
       <div class="plans two">
         <article class="plan">
-          <div class="plan-head"><span class="plan-kicker">Gör det själv</span><h3>Hemsidebyggare</h3><p>Färdiga mallar som du fyller i på egen hand.</p></div>
-          <ul><li>Oftast en avgift varje månad</li><li>Du bygger och skriver allt själv</li><li>Support via chatt eller hjälpartiklar</li><li>Samma mallar som många andra använder</li></ul>
+          <div class="plan-head"><span class="plan-kicker">Gör det själv</span><h3>Hemsidebyggare</h3><p>Du bygger själv.</p></div>
+          <ul><li>Du väljer en färdig mall och anpassar den på egen hand.</li><li>Du ansvarar själv för design, texter, bilder och struktur.</li><li>Du behöver själv förstå hur verktygen och funktionerna fungerar.</li><li>Hjälp finns oftast via chatt, guider och hjälpartiklar.</li><li>Många andra företag använder samma grundmallar.</li><li>Ofta tillkommer en löpande månadsavgift.</li></ul>
         </article>
         <article class="plan featured">
           <span class="pill">Sabi</span>
-          <div class="plan-head"><span class="plan-kicker">Vi bygger åt dig</span><h3>Sabimedia</h3><p>En hemsida formad efter ditt företag, från 1&nbsp;500&nbsp;kr.</p></div>
-          <ul><li>Fast engångspris, ingen månadsavgift till oss</li><li>Du pratar med Safiya och Warda, inte med en bot</li><li>Vi bygger ditt varumärke tillsammans: dina färger, din logga, dina bilder</li><li>Du äger hemsidan, domänen och webbhotellet</li></ul>
+          <div class="plan-head"><span class="plan-kicker">Vi gör det åt dig</span><h3>Sabimedia</h3><p>Du får en hemsida byggd för din verksamhet.</p></div>
+          <ul><li>Vi lär känna din verksamhet och tar fram en design som passar ditt varumärke.</li><li>Vi sköter det tekniska, från design och mobilanpassning till funktioner och publicering.</li><li>Du behöver inte kunna koda, förstå webbdesign eller lista ut hur allt fungerar.</li><li>Du har direktkontakt med vårt team genom hela processen.</li><li>Vi bygger med dina färger, din logga och ditt innehåll – inte en generisk mall.</li><li>Du äger hemsidan, domänen och webbhotellet. Ingen löpande månadsavgift till oss.</li></ul>
           <a class="btn btn-accent" href="/boka">Boka ett kostnadsfritt samtal</a>
         </article>
       </div>
@@ -245,6 +258,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .case-grid .stage{min-height:0}
 .case-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,36px)}
 #kundcase{scroll-margin-top:60px}
+#ingar.page-first{padding-bottom:clamp(48px,6vw,80px)}#ingar .section-head{margin-bottom:0}
 .plan[id^="paket-"]{scroll-margin-top:110px}
 #hemsidebyggare .plans{margin-bottom:0}
 .calc{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,36px);align-items:start}
@@ -258,7 +272,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .calc-result{position:sticky;top:100px;background:var(--paper);border:2px solid var(--accent);border-radius:var(--radius);padding:26px;display:grid;gap:.8rem;box-shadow:0 30px 60px -34px rgba(15,15,20,.25)}
 .calc-result h2{font-size:2rem}
 .calc-price{display:grid;gap:.15rem;margin:0}
-.calc-price strong{font-family:var(--display);font-size:2.4rem;line-height:1.05;color:var(--accent);letter-spacing:-.04em}
+.calc-price strong{font-weight:800;font-family:var(--display);font-size:2.4rem;line-height:1.05;color:var(--accent);letter-spacing:-.04em}
 .calc-price span,.calc-note{font-size:.88rem;color:var(--ink-soft)}
 .calc-btns{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.calc-result{position:static}}
@@ -267,7 +281,6 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .calc-opt>span:not(.calc-cost){min-width:0;flex:1}
 .calc-opt .calc-cost{flex:none}
 @media (max-width:480px){.calc-opt:has(.calc-cost){flex-wrap:wrap}.calc-opt .calc-cost{padding-left:34px;margin-left:0;width:100%}}
-.calc-opt:has(input[name=ingar]:not(:checked)) .calc-cost{color:var(--ink-soft);text-decoration:line-through}
 .calc-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
 .calc-plans .calc-opt{flex-direction:column;gap:6px}
 .calc-plans .calc-opt input{position:absolute;opacity:0}
@@ -278,7 +291,7 @@ CSS = """/* Undersidor skapade av scripts/build-pages.py */
 .calc-lines{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:.95rem}
 .calc-lines li{display:flex;justify-content:space-between;gap:12px}
 .calc-lines li.off{color:var(--ink-soft);text-decoration:line-through}
-.calc-lines li span:last-child{white-space:nowrap}
+.calc-lines li span:last-child{white-space:nowrap;font-weight:700}
 .calc-save{background:var(--accent-soft);color:var(--accent-deep);border-radius:10px;padding:8px 12px;font-weight:600;margin:0}
 @media (max-width:560px){.calc-plans{grid-template-columns:1fr}}
 .own-card .answer-line{color:var(--ink);font-weight:600;padding-top:.6rem;border-top:1px solid var(--line);margin-top:.2rem}
@@ -323,7 +336,12 @@ body .pris-topp .eyebrow{color:#fff}
 body .pris-topp .eyebrow::before{background:#fff}
 body .pris-topp .intro-down{color:#fff}
 .pris-anpassa{margin:0}
-.pris-anpassa a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pris-anpassa .btn{white-space:normal;text-align:center}
+.pris-punkter{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);text-align:left;scroll-margin-top:110px}
+.pris-punkter li{padding:6px clamp(18px,2.600vw,34px)}.pris-punkter li+li{border-left:1px solid var(--line)}
+.pris-punkter svg{width:32px;height:32px;color:var(--accent)}
+.pris-punkter h2{font-family:var(--display);font-size:1.300rem;line-height:1.3;letter-spacing:-.01em;margin:.7rem 0 .35rem}.pris-punkter p{margin:0;color:var(--ink-soft)}
+@media (max-width:800px){.pris-punkter{grid-template-columns:1fr}.pris-punkter li{padding:20px 0}.pris-punkter li+li{border-left:0;border-top:1px solid var(--line)}}
 html.over-bild body .nav .brand .brand-abi,html.over-bild body .nav .brand .brand-s{filter:brightness(0) invert(1)}
 html.over-bild body .nav .brand .brand-sub{color:#fff}
 .page-first{padding-top:clamp(40px,6vw,72px)!important}
@@ -363,32 +381,30 @@ main0, main1 = src.index('<main id="top"'), src.index("</main>")
 for name, p in PAGES.items():
     url = f"https://sabimedia.se/{name}"
     body = only("".join(section(s) for s in p["parts"]), "bara-priser")
-    if name == "tjanster":  # knapp under ingressen och exemplet direkt efter det som ingår
+    if name == "tjanster":  # knapp under ingressen, sedan webbdesign, arbetsprocessen och kundcaset
         body = re.sub(r'(<p class="lead">.*?</p>\n)', lambda m: m[1] + '        <div class="head-btns"><a class="btn btn-ink" href="#kundcase">Se exempel: Cookie Munch ↓</a></div>\n', body, count=1, flags=re.S)
         cut = body.index("</section>\n") + len("</section>\n")
-        body = body[:cut] + cookie_munch() + WEBBDESIGN + body[cut:]
+        body = body[:cut] + WEBBDESIGN + body[cut:]
+        body = one(body, '  <section class="section" id="agande"', cookie_munch() + '  <section class="section" id="agande"')  # kundcaset ligger precis före "Du äger allt"
         body = one(body, "Vi jobbar med webbdesign i Borås och i hela Sverige. Varje hemsida är byggd för små företag som säljer via Instagram idag och", "Sabimedia skapar hemsidor för företag: design, utveckling, publicering och support till fast engångspris från 1 500 kr exkl. moms, med funktioner som beställning, bokning och betalning. Vi gör webbdesign och webbutveckling för små företag som")
         body = one(body, "ett proffsigare sätt att ta emot beställningar.", "ett proffsigare sätt att ta emot beställningar online.")
     # Kontaktsidan visar exakt samma formulär som startsidan (rubriken blir bara h1)
     if name == "priser":
-        body = one(body, "Vill du köpa hemsida till ditt företag? Sabi media är en webbyrå med fast pris och tydligt innehåll. Prisvärt, men aldrig slarvigt: innan något publiceras testar vi varje sida i mobil och dator, provar formulär och länkar och korrekturläser texterna. Välj den hemsida som passar din budget och hur ditt företag tar emot kunder.", "Start kostar från 1 500 kr, Business från 2 800 kr och Pro från 4 300 kr, exklusive moms. Du betalar en gång, utan abonnemang och utan månadsavgift till Sabimedia. Prisvärt, men aldrig slarvigt: innan något publiceras testar vi varje sida i mobil och dator, provar formulär och länkar och korrekturläser texterna. Välj det paket som passar din budget och hur ditt företag tar emot kunder.") + PRISFRAGOR
+        body += TILLAGG + BYGG + BYGGARE + PRISFRAGOR  # frågorna ligger sist
     body = re.sub(r'<section class="section([^"]*)" id="([^"]+)"( style="padding-top:0")?', r'<section class="section\1 page-first" id="\2"', body, count=1)
     body = re.sub(r'<span class="eyebrow">[^<]*</span>', f'<span class="eyebrow">{p["eyebrow"]}</span>', body, count=1)
     body = re.sub(r"<h2>(.*?)</h2>", lambda m: f'<h1>{p["h1"] or m[1]}</h1>', body, count=1, flags=re.S)
     # Osynlig mellanrubrik så att rubriknivåerna följer varandra (h1, h2, h3)
-    for before, text in (('<div class="features">', "Det här ingår"), ('<div class="plans" id="plans">', "Paketen")):
+    for before, text in (('<div class="plans" id="plans">', "Paketen"),):
         body = body.replace(before, f'<h2 class="only-sr">{text}</h2>\n      {before}', 1)
     if name == "priser":  # knapp högst upp till "Ta bort det du redan har"
         # Toppen: bilden (bilder/priser-topp-*.webp) med rubriken ovanpå, lika hög som startsidans. Texten och länken står under bilden.
         body = re.sub(r'<div class="section-head">\s*(<span class="eyebrow">.*?</span>)\s*(<h1>.*?</h1>)\s*(<p class="lead">.*?</p>)\n',
                       lambda m: '<div class="section-head intro-head">\n        <div class="pris-topp">\n          ' + m[1] + '\n          ' + m[2] + '\n  ' + INTRO_DOWN("#pris-text", "Till texten") + '        </div>\n        '
-                                + m[3].replace('<p class="lead">', '<p class="lead" id="pris-text">') + '\n        <p class="pris-anpassa"><a href="#anpassa">Har du redan domän eller logga? Anpassa paketet ↓</a></p>\n',
+                                + PRISPUNKTER,
                       body, count=1, flags=re.S)
         if 'class="pris-topp"' not in body: raise SystemExit("build-pages: priser-toppen saknas")
         body = body.replace('class="section page-first" id="priser"', 'class="section page-first pris-sida" id="priser"', 1)
-    if name == "priser":  # "Ta bort det du redan har" direkt under paketkorten
-        body = one(body, '  <section class="section" id="vad-kostar" style="padding-top:0">',
-                   BYGG + '  <section class="section" id="vad-kostar">')
     main_tag = '<main id="top" tabindex="-1" class="faq-sida">' if name == "faq" else '<main id="top" tabindex="-1">'  # FAQ har en egen bakgrundsbild
     page = src[:main0] + main_tag + '\n' + body + p["after"] + src[main1:]
 
@@ -444,7 +460,7 @@ if not footer: raise SystemExit("build-pages: sidfoten saknas")
 footer = one(footer[0], '<span id="year"></span>', str(datetime.date.today().year))
 foot_css = "\n".join(re.findall(r"^(?:\.foot[ {][^\n]*|\.brand-foot [^\n]*|\.legal\{[^\n]*)", src, re.M))
 FOOT_CSS = "/* Sidfot från startsidan (scripts/build-pages.py) */\nfooter{border-top:0;padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:1rem}\nfooter a{color:var(--ink-soft)}\n" + foot_css + "\n.legal{margin:0}\n.foot .brand img{height:44px}\n@media (max-width:900px){.foot .brand img{height:28px}}\n</style>\n</head>"
-for name in ("integritetspolicy", "om-oss", "branscher", "boka", "kundcase-cookie-munch"):
+for name in ("integritetspolicy", "om-oss", "branscher", "boka"):
     with open(f"site/{name}.html", encoding="utf-8") as f: page = f.read()
     page, n = re.subn(r"\n<footer>\n.*?\n</footer>\n", lambda m: footer, page, flags=re.S)
     if n != 1: raise SystemExit("build-pages: sidfot i " + name)
@@ -467,6 +483,22 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .plans.two{grid-template-columns:repeat(2,1fr);max-width:820px}
 @media (max-width:900px){.plans.two{grid-template-columns:1fr}}
 .sidor .change-note{margin-top:0;margin-bottom:0}
+/* Prisruta med knapp till vänster, tre korta delar till höger (befintlig hemsida, underhåll) */
+.bh{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bh-pris{background:#3b0306;color:#fff;border-radius:24px;padding:clamp(26px,3.4vw,42px);display:grid;justify-items:start}
+.bh-pris p{margin:0}.bh-fran,.bh-moms{color:#f6d6cc}
+.bh-summa{font-family:"Libre Baskerville","Libre Baskerville Reserv",Georgia,serif;font-weight:700;font-size:clamp(2.700rem,5.400vw,4rem);line-height:1.1;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem;white-space:nowrap}
+.bh-summa span{font-family:var(--body);font-weight:500;font-size:1.200rem;letter-spacing:0}
+.bh-pris .btn{margin-top:clamp(20px,2.600vw,30px);background:#fff;color:#8a1616;box-shadow:none}.bh-pris .btn:hover{background:#fdeee9}
+.bh-pris .btn:focus-visible{outline:3px solid #fff}
+.bh-delar{list-style:none;margin:0;padding:0}
+.bh-delar li{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:20px 0}.bh-delar li+li{border-top:1px solid var(--line)}
+.bh-delar svg{width:30px;height:30px;color:var(--accent);margin-top:2px}
+.bh-delar h2{font-family:var(--display);font-size:1.250rem;line-height:1.3;letter-spacing:-.01em;margin:0 0 .2rem}.bh-delar p{margin:0;color:var(--ink-soft)}
+.bh-ny{margin:clamp(20px,3vw,32px) 0 0}.bh-ny a{color:var(--accent)}
+.bh-nytt p+p{margin-top:.7rem}.bh-nytt .btn{margin-top:1.1rem}
+@media (max-width:900px){.bh{grid-template-columns:1fr}}
+@media (max-width:420px){.bh-pris .btn{width:100%;padding-left:1rem;padding-right:1rem;box-sizing:border-box}}
 .sidor .head-btns{display:flex;flex-wrap:wrap;gap:10px}
 .sidor .trust{margin-top:.4rem}
 .link-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,36px)}
@@ -486,7 +518,7 @@ SIDOR_CSS = """/* Sidor från sidor/ (scripts/build-pages.py) */
 .calc-result{position:sticky;top:100px;background:var(--paper);border:2px solid var(--accent);border-radius:var(--radius);padding:26px;display:grid;gap:.8rem;box-shadow:0 30px 60px -34px rgba(15,15,20,.25)}
 .calc-result h2{font-size:2rem}
 .calc-price{display:grid;gap:.15rem;margin:0}
-.calc-price strong{font-family:var(--display);font-size:2.4rem;line-height:1.05;color:var(--accent);letter-spacing:-.04em}
+.calc-price strong{font-weight:800;font-family:var(--display);font-size:2.4rem;line-height:1.05;color:var(--accent);letter-spacing:-.04em}
 .calc-price span,.calc-note{font-size:.88rem;color:var(--ink-soft)}
 .calc-btns{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.calc-result{position:static}}
@@ -807,7 +839,8 @@ for path in sorted(glob.glob("sidor/*.html")):
              "publisher": {"@id": "https://sabimedia.se/#foretag"}},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Startsida", "item": "https://sabimedia.se/"},
-                {"@type": "ListItem", "position": 2, "name": h1, "item": url}]}]
+                *([{"@type": "ListItem", "position": 2, "name": meta["parent"].split(" | ")[0], "item": "https://sabimedia.se" + meta["parent"].split(" | ")[1]}] if "parent" in meta else []),
+                {"@type": "ListItem", "position": 3 if "parent" in meta else 2, "name": h1, "item": url}]}]
     qa = re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body, re.S)
     if qa:
         data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -816,6 +849,9 @@ for path in sorted(glob.glob("sidor/*.html")):
                       lambda x: "\n".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>" for d in data), page, flags=re.S)
     if n != 1: raise SystemExit("build-pages: JSON-LD i " + slug)
     page = one(page, '<li><a href="/" aria-current="page">Hem</a></li>', '<li><a href="/">Hem</a></li>')
+    if slug == "kundcase-cookie-munch":  # Kundcase ligger under Branscher i menyn
+        page = one(page, '<a href="/kundcase-cookie-munch"><span class="nr">', '<a href="/kundcase-cookie-munch" aria-current="page"><span class="nr">')
+        page = one(page, '<li class="has-sub sub-smal"><a href="/branscher">', '<li class="has-sub sub-smal"><a href="/branscher" aria-current="true">')
     if slug == "alla-tjanster":  # Tjänster i menyn leder hit
         page = one(page, '<li class="has-sub"><a href="/alla-tjanster">', '<li class="has-sub"><a href="/alla-tjanster" aria-current="page">')
     page = one(page, "</style>\n</head>", CSS.replace("</style>\n</head>", "") + SIDOR_CSS)
@@ -860,7 +896,7 @@ open("site/404.html", "w", encoding="utf-8").write(page)
 # titel, så att sidorna inte konkurrerar om samma sökning. Titlar och beskrivningar ska också vara unika.
 # Sökordet för sidorna i sidor/ står i rubrikkommentaren (keyword:), för Tjänster–Kontakt i PAGES och för resten här.
 KEYWORDS = {"index": "prisvärd webbyrå", "boka": "boka samtal om hemsida", "branscher": "hemsida för din bransch",
-            "om-oss": "om Sabimedia", "kundcase-cookie-munch": "webbshop till hembageri",
+            "om-oss": "om Sabimedia",
             "integritetspolicy": "integritetspolicy", "villkor": "villkor för din hemsida"}
 KEYWORDS.update({n: p["keyword"] for n, p in PAGES.items()})
 for path in sorted(glob.glob("sidor/*.html")):
