@@ -11,7 +11,7 @@ import re
 
 FIL = "sabimedia.html"
 # Övriga sidor med egen CSS får samma färger (men inte startsidans bilder och sektionsregler i BAKGRUND)
-ANDRA = ["om-oss.html", "boka.html", "branscher.html", "integritetspolicy.html", "villkor.html", "kundcase-cookie-munch.html"]
+ANDRA = ["om-oss.html", "boka.html", "branscher.html", "integritetspolicy.html", "villkor.html"]
 
 # Blå färg -> färg från bilden
 KARTA = {
@@ -226,6 +226,14 @@ body .foot .brand.brand-foot .brand-abi,body .foot .brand.brand-foot .brand-s{fi
 body .brand-foot .brand-sub{color:#7a0f14}
 /* Mobilmenyn: tjänsterna under "Tjänster" får en animation när man håller musen över (eller tabbar till) dem:
    en ljusrosa bakgrund tonar in, numret och texten glider lite åt höger (utan att bli större) och en pil dyker upp till vänster om dem. På pekskärm syns samma sak när man trycker. */
+/* Undermenyn under Branscher (Alla branscher och Kundcase): en smal ruta rakt under länken, inte listens hela bredd som Tjänster */
+@media (min-width:901px){
+  body .nav .nav-links .has-sub.sub-smal{position:relative}
+  body .nav .has-sub.sub-smal .sub{left:50%;right:auto;width:300px;grid-template-columns:minmax(0,1fr);transform:translate(-50%,6px)}
+  body .nav .nav-links .has-sub>a[aria-current]::after{display:block;right:14px}
+  body .nav .nav-links .sub-list a:is(:hover,:focus-visible) small{opacity:1}
+  body .nav .has-sub.sub-smal:hover .sub,body .nav .has-sub.sub-smal:focus-within .sub{transform:translate(-50%,0)}
+}
 @media (max-width:900px){
   body .nav-links .sub-list a{isolation:isolate;transition:color .2s ease}
   body .nav .nav-links .sub-list a::before{content:"";display:block;width:auto;height:auto;position:absolute;inset:3px -10px;z-index:-1;border-radius:12px;background:#fdeee9;opacity:0;transform:scaleX(.94);transform-origin:left center;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1)}

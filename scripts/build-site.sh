@@ -18,13 +18,13 @@ cp villkor.html site/villkor.html
 cp om-oss.html site/om-oss.html
 cp branscher.html site/branscher.html
 cp boka.html site/boka.html
-cp kundcase-cookie-munch.html site/kundcase-cookie-munch.html
 cp favicon.ico robots.txt sitemap.xml sok.js llms.txt site/
 cp bilder/sabi-logo.png bilder/sabi-logo-bla.png bilder/cookiemunch-desktop.jpg bilder/cookiemunch-mobil.jpg bilder/cookiemunch-logo.webp \
    bilder/exempel-kladbutik.jpg bilder/exempel-restaurang.jpg bilder/exempel-stadforetag.jpg bilder/safiya.jpg bilder/safiya-v2.jpg \
    bilder/favicon.svg bilder/favicon-32.png bilder/favicon-96.png bilder/favicon-192.png bilder/apple-touch-icon.png bilder/ikon-512.png bilder/delningsbild.jpg site/bilder/
 # Mindre WebP-storlekar som används via srcset
 cp bilder/{sabi-logo,sabi-logo-bla,cookiemunch-desktop,cookiemunch-hel,cookiemunch-mobil-hel,cookiemunch-mobil,cookiemunch-logo,exempel-kladbutik,exempel-restaurang,exempel-stadforetag,safiya,safiya-v2}-[0-9]*.webp site/bilder/
+cp bilder/cookiemunch-kaka-*.webp site/bilder/
 cp bilder/hero-video-1280.mp4 bilder/hero-video-1920.mp4 bilder/hero-video-poster.webp site/bilder/
 cp bilder/kontakt-kvarter.webp bilder/kontakt-kvarter-900.webp bilder/hem-topp-1920.webp bilder/hem-topp-1100.webp bilder/hem-video-v3-1920.mp4 bilder/hem-video-v3-1100.mp4 bilder/hem-video-v3-poster.webp bilder/hem-video-v3-poster-1100.webp bilder/kund-bakgrund-1600.webp bilder/kund-bakgrund-900.webp bilder/agande-bakgrund-1600.webp bilder/agande-bakgrund-900.webp bilder/nasta-steg-bakgrund-1600.webp bilder/nasta-steg-bakgrund-900.webp bilder/kontakt-bakgrund-1600.webp bilder/kontakt-bakgrund-900.webp bilder/varfor-bild-900.webp bilder/varfor-bild-560.webp bilder/om-oss-topp-v3-1920.webp bilder/om-oss-topp-v3-1000.webp bilder/priser-topp-1920.webp bilder/priser-topp-1000.webp bilder/branscher-topp-1920.webp bilder/branscher-topp-1000.webp bilder/faq-redo-1400.webp bilder/faq-redo-800.webp bilder/faq-bakgrund-1920.webp bilder/faq-bakgrund-1000.webp bilder/tjanster-topp-1920.webp bilder/tjanster-topp-1000.webp site/bilder/
 
